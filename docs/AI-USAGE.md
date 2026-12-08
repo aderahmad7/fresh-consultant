@@ -100,6 +100,90 @@ Confirmed by the developer on 2026-12-08; the dates of the original assistance w
 - `page.php` is present in the current workspace inventory. Entry 5 records that it was absent during that earlier inspection; it does not describe its current state.
 - Developer-reported browser testing and PHP lint are recorded as activities only. Their outcomes require the developer's test notes or a new verification run before being reported as passing.
 
+## Entry 7: Phase 4 demo data seeding
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 4, Step 4.7 — Data Model and Admin Management.
+- **Contribution category:** AI-generated implementation and documentation.
+- **AI tool:** Codex (current workspace assistant).
+- **Task and files:** Inspected the actual companion plugin and planning documents; authored `demo-data/trainings.php`, `demo-data/seed.php`, and `demo-data/README.md`; updated this log.
+- **Developer contribution:** Implemented the plugin, training CPT, taxonomies, native meta boxes, post meta handling, REST certification validation, and one manually published training, as reported in the task request. Developer review and seeder execution are pending.
+- **Verification status:** PHP lint and static dataset checks are reported in the task response. Codex did not execute the seeder or change a WordPress database. No browser/runtime outcome is claimed.
+- **Known limitation:** The requested 12 records per certification status do not meet the catalog acceptance criterion of at least 13 per status for page-2 testing.
+
+## Entry 8: Shared demo import and WordPress Admin interface
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 4, Step 4.7 enhancement.
+- **Contribution category:** AI-generated implementation and documentation.
+- **AI tool:** Codex (current workspace assistant).
+- **Task and files:** Moved the canonical dataset into the companion plugin, expanded it to 26 records, added a shared demo import service and a Tools admin page, reduced `demo-data/seed.php` to a WP-CLI wrapper, kept a compatibility dataset entry point, and updated `demo-data/README.md` and this log.
+- **Developer contribution:** Requested reviewer-friendly one-click import and preservation of developer-owned CPT, taxonomy, Meta Box, and validation code. Developer review and runtime testing are pending.
+- **Verification status:** PHP lint and static checks are reported in the task response. Codex did not execute an import, alter the database, use WordPress Admin, or claim runtime acceptance.
+- **Known limits:** Existing completed demo posts are skipped even if manually edited or moved to Trash. Incomplete records and an abandoned import lock need deliberate administrator review and recovery.
+
+## Entry 9: Final seeder corrections
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 4, Step 4.7 final review.
+- **Contribution category:** AI-generated implementation correction and documentation.
+- **AI tool:** Codex (current workspace assistant).
+- **Task and files:** Added POST-only handling to `includes/demo-admin.php`; replaced the option-based import lock with a MySQL/MariaDB connection-owned named lock in `includes/demo-seeder.php`; mapped method slugs explicitly in the canonical dataset; updated `demo-data/README.md` and this log.
+- **Developer contribution:** Reviewed the prior implementation with ChatGPT assistance and requested three corrections identified through that review: HTTP POST enforcement, atomic import locking, and method slug consistency. Runtime verification was pending at the time of this entry.
+- **Verification status:** PHP lint and static review are reported in the task response. Codex did not run an import or alter the database.
+- **Known limit:** Database reconnect during one record can release the named lock and leave a partial draft. Ownership is checked before each record and before release; interrupted imports still require review.
+
+## Entry 10: Phase 3 and Phase 4 review and confirmed testing
+
+- **Date recorded:** 2026-12-09 (Asia/Makassar). Individual test dates were not supplied.
+- **Development phases:** Phase 3 — Custom Theme Foundation; Phase 4 — Data Model and Admin Management.
+- **Evidence:** Developer confirmation in the Step 4.9 documentation request; current theme/plugin source inspection; local Git commit `930eb50` (`feat: implement custom WordPress theme foundation`). The test results below are developer-reported, not tests rerun by Codex in this documentation task.
+
+### Phase 3 status
+
+- **Manual implementation with AI-assisted guidance:** The developer built the Classic Theme foundation, metadata, `index.php`, `functions.php`, setup and enqueue code, header, navigation, and `page.php` using ChatGPT guidance and example code. The developer configured navigation and reported browser testing and PHP lint. This is developer-applied, AI-assisted work; example-derived code is not described as fully independent implementation.
+- **AI-generated implementation:** Codex implemented the shared footer, 404 template, and their scoped CSS as recorded in Entries 4–5. The developer subsequently reviewed the Phase 3 work; the exact review findings, browser pages, viewport sizes, and any manual source corrections were not supplied.
+- **Version control:** The developer made Phase 3 commit `930eb50`. Codex did not make the commit or push. The commit verifies a theme foundation snapshot, not passing acceptance tests for every theme page.
+- **Verification limit:** Earlier Entry 6 accurately recorded the evidence available at that time. This update confirms that developer review and testing occurred, but does not turn unspecified browser checks into a detailed pass claim.
+
+### Phase 4 implementation attribution
+
+- **Manual implementation with AI-assisted guidance:** The developer initialized `fresh-training-core`; registered the `training` CPT, activation/deactivation hooks, and four taxonomies; created and managed taxonomy terms; implemented the native Meta Box with eight fields, post meta storage, sanitization, date validation, nonce and capability checks, autosave/revision guards, the REST single-certification rule, and Quick Edit certification restrictions. ChatGPT supplied WordPress explanations, example code, architecture and security guidance. The developer applied and integrated that guidance; these source edits are not attributed to direct ChatGPT file modification.
+- **AI-assisted guidance and review:** ChatGPT explained CPTs, taxonomies, Post Meta, Meta Boxes, hooks, and WordPress APIs; drafted Codex prompts and testing guidance; and performed static seeder review. Its review identified the POST enforcement, atomic lock, and method slug corrections in Entry 9.
+- **AI-generated implementation:** Codex authored the dummy dataset, WP-CLI wrapper, shared import service, Tools one-click import page, 26-record expansion, POST enforcement, database named lock, explicit method slug mapping, and seeder usage documentation, as detailed in Entries 7–9.
+- **Manual corrections:** The developer's term creation/management and integration work are confirmed. No specific developer-authored source correction to Codex's seeder was identified; Entry 9 corrections were implemented by Codex following the developer's ChatGPT-assisted review. The existing Offline term label may be adjusted by the developer in Admin, but that change is not claimed as completed.
+
+### Developer-confirmed manual testing
+
+| Area | Confirmed result |
+| --- | --- |
+| First WP-CLI demo import | 26 created, 0 skipped, 0 failed |
+| Subsequent WordPress Admin import | 0 created, 26 skipped, 0 failed |
+| Training CRUD and integration | Create, frontend read, title update, taxonomy update, metadata update, move to Trash, restore, and permanent delete: passed |
+| PHP lint | 10 of 10 PHP files passed, per developer report |
+| Plugin activation and taxonomy consistency | Passed, per developer report |
+| Final integration checklist | 12 of 12 passed, per developer report; checklist item details were not supplied |
+
+The two completed import runs demonstrate **sequential idempotency for existing complete demo records**. They do not establish concurrent-import safety or behavior on a fresh reviewer installation. Codex did not run either import in this documentation task.
+
+### Developer-confirmed database snapshot
+
+- Published training: **27** total — **1 manual** and **26 demo**.
+- Certification status: **14 Sertifikasi** and **13 Nonsertifikasi**.
+- Method terms: **12 Offline**, **8 Online**, and **7 Hybrid**.
+- `fresh-training-core` active at version **1.0.0**.
+
+These are a reported snapshot after integration testing, not live counts independently queried by Codex. The 26 demo records provide at least 13 per certification status for the planned 12-item pagination test; catalog pagination itself is not claimed as tested here.
+
+### Pending Phase 9 quality assurance
+
+- Concurrent demo imports; negative capability checks; invalid nonce rejection; and HTTP method rejection with status 405.
+- First-time dashboard import on an empty WordPress installation and compatibility in the reviewer's environment.
+- Certification validation paths outside the REST API.
+- Recheck date validation and administrator feedback for invalid input.
+
+No claim is made that all security mechanisms have been tested or that the pending acceptance criteria have passed.
+
 ## Future updates
 
 Add dated entries distinguishing AI-generated implementation, AI-assisted guidance, manual implementation, and manual corrections. Record concrete files/tasks and actual test outcomes. Do not mark developer review, fixes, or acceptance complete without confirmation. Git operations remain under developer control.
