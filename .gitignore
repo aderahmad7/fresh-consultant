@@ -1,0 +1,36 @@
+# Private design references
+/references/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+wp-config.php
+
+# Editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies
+node_modules/
+vendor/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.cache
+
+# Local database backups
+/backups/
+*.sql
+*.sql.gz
+
+# WordPress runtime files
+/wp-admin/
+/wp-includes/
+/wp-content/uploads/

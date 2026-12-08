@@ -1,0 +1,76 @@
+# Acceptance Criteria
+
+Phase 1 planning reviewed based on developer confirmation on 2026-12-08 (Asia/Makassar). All boxes remain pending. This is a future manual test plan, not a report of passing application tests. Reviewed behavior follows ARCHITECTURE.md; planning approval does not establish runtime, security, or responsive test results.
+
+## Installation
+
+- [ ] On a documented fresh LocalWP site, install/activate the companion plugin and theme without PHP fatal errors.
+- [ ] Follow README steps to configure permalinks and registration page; archive, single, and registration URLs load successfully.
+- [ ] Deactivate the plugin: theme avoids fatal errors and explains the missing dependency to the administrator.
+
+## Training catalog
+
+- [ ] With at least 13 published records per certification status, each section shows exactly 12 on page 1 and remaining records on page 2; drafts/private items never appear.
+- [ ] Each card shows the correct title, photo/fallback, method, category, location, and date and opens its matching detail page.
+- [ ] Search using a known training title returns matching content; an unmatched query shows an explicit empty state.
+- [ ] Test category, method, certification, and location separately, then together: every displayed result satisfies all selected criteria and its section status.
+- [ ] Selecting certified status does not leak records into the non-certified section; reset restores both sections.
+- [ ] Each sorting option produces its documented order, including ties and records without dates.
+- [ ] Changing one section page leaves the other page unchanged and preserves search/filter/sort selections; changing criteria resets both page counters.
+- [ ] Zero, negative, nonnumeric, and out-of-range page values produce controlled results without warnings or broken links.
+- [ ] Reset clears criteria/page counters; with no published training, both sections show a useful empty state.
+
+## Training detail
+
+- [ ] Edit a published training in admin: title, overview, photo, certificate, dates, terms, curriculum, requirements, facilities, methods, and schedule update in the correct places.
+- [ ] Anchor links reach their matching headings; absent optional sections do not leave dead anchors.
+- [ ] Curriculum opens/closes using pointer and keyboard; expanded state is exposed to assistive technology.
+- [ ] Schedule columns remain date/venue/city and match saved rows; malformed admin input produces an actionable validation message.
+- [ ] Main CTA opens registration with the correct selected training; quick form submits through its own source value.
+- [ ] Related section shows at most three published category matches, excludes the current training, and handles no matches without broken cards.
+
+## Registration
+
+- [ ] Full form shows three steps with accurate progress; Back/Next preserve all input values and validation focuses the first invalid field.
+- [ ] Confirmation displays the entered values safely and allows returning to edit before final submission.
+- [ ] Full form rejects missing title/company/contact fields and a missing, zero, negative, decimal, or nonnumeric participant count; quick form allows omitted participant count.
+- [ ] Quick form enforces the six required fields visible in the detail reference, including message.
+- [ ] General requests save without training_id; selected-training requests save a validated ID and server-derived title.
+- [ ] Invalid email, malformed phone, over-limit text, and unpublished/nonexistent training IDs are rejected server-side with no registration saved.
+- [ ] Bypassing/disabling JavaScript does not bypass server validation; the all-fields fallback can submit valid data.
+- [ ] Validation errors retain safe entered values and show actionable messages without placing PII in URLs.
+- [ ] Valid guest and logged-in submissions each create the expected private record with all intended metadata and correct quick/full source.
+- [ ] Success appears only after successful persistence; simulated storage failure displays an error and leaves no incomplete record.
+- [ ] Refresh after success does not resubmit the POST; repeated-click protection is checked without claiming full duplicate prevention.
+
+## Admin management
+
+- [ ] Administrator can create, read, update, and delete training and taxonomy terms using native WordPress Admin.
+- [ ] Meta boxes save valid data; reject invalid dates/end-before-start and malformed schedule rows; preserve unrelated metadata.
+- [ ] Certification classification follows the reviewed single-status policy; missing/conflicting status is prevented or explicitly reported.
+- [ ] Administrator can inspect and delete private registration records; unauthorized roles cannot list, read, edit, or delete them through direct URLs.
+
+## Responsive design
+
+- [ ] At 375, 768, and 1440 CSS-pixel widths, all three pages have readable content and no document-level horizontal overflow; schedule scrolling, if used, stays inside its wrapper.
+- [ ] Desktop catalog uses three card columns; narrow screens reduce columns and keep controls usable.
+- [ ] Detail columns and registration panel stack without obscuring forms, headings, or CTAs.
+- [ ] Mobile navigation, anchors, accordion, and form steps work with keyboard and touch; focus remains visible and controls have accessible names.
+- [ ] Compare desktop pages to all three references for layout, hierarchy, color, spacing, and image proportions; document asset-related deviations.
+- [ ] Added motion respects reduced-motion preference; validation and success/error status are perceivable without color alone.
+
+## Security
+
+- [ ] Missing/invalid submission and meta-box nonces cause rejection without writes; unauthorized admin operations fail capability checks.
+- [ ] HTML/script payloads in public fields, metadata, and search values never execute in public or admin output.
+- [ ] Crafted query/sort parameters cannot change allowed query behavior or expose drafts/private records.
+- [ ] Guest requests to registration singles, archives, search, feeds, REST routes, and sitemaps expose no registration/contact data.
+- [ ] Personal data and internal errors are absent from redirect URLs, public messages, tracked files, and application debug output.
+
+## Repository and documentation
+
+- [ ] README documents exact tested environment, installation, plugin/theme activation, page setup, demo data, known limitations, and AI usage.
+- [ ] AI-USAGE.md records actual assistance and confirmed manual corrections/tests, with unfinished work still marked pending.
+- [ ] Repository contains no WordPress Core/runtime, credentials, real registration data, or unapproved reference screenshots.
+- [ ] Replacement asset sources/licenses and visual deviations are recorded in ASSET-AUDIT.md before distribution.
+- [ ] Developer manages authentic Git history and GitHub submission; no AI commit/push occurs without explicit instruction.
