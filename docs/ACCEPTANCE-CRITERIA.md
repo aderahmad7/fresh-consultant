@@ -26,20 +26,21 @@ Phase 1 planning reviewed based on developer confirmation on 2026-12-08 (Asia/Ma
 - [ ] Anchor links reach their matching headings; absent optional sections do not leave dead anchors.
 - [ ] Curriculum opens/closes using pointer and keyboard; expanded state is exposed to assistive technology.
 - [ ] Schedule columns remain date/venue/city and match saved rows; malformed admin input produces an actionable validation message.
-- [ ] Main CTA opens registration with the correct selected training; quick form submits through its own source value.
+- [ ] Main CTA reaches the sidebar enrollment form; once Phase 7 is implemented, submission validates the current published training ID and stores its server-derived canonical title with `registration_type=enrollment`.
 - [ ] Related section shows at most three published category matches, excludes the current training, and handles no matches without broken cards.
 
-## Registration
+## Enrollment and training request
 
-- [ ] Full form shows three steps with accurate progress; Back/Next preserve all input values and validation focuses the first invalid field.
+- [ ] Training request form shows three steps with accurate progress; Back/Next preserve all input values and validation focuses the first invalid field.
 - [ ] Confirmation displays the entered values safely and allows returning to edit before final submission.
-- [ ] Full form rejects missing title/company/contact fields and a missing, zero, negative, decimal, or nonnumeric participant count; quick form allows omitted participant count.
+- [ ] Training request rejects missing title/company/contact fields and a missing, zero, negative, decimal, or nonnumeric participant count; enrollment does not require participant count.
 - [ ] Quick form enforces the six required fields visible in the detail reference, including message.
-- [ ] General requests save without training_id; selected-training requests save a validated ID and server-derived title.
+- [ ] Training requests save with `registration_type=training_request`, sanitized free-text title, and no `training_id`; enrollment saves with `registration_type=enrollment`, a validated published training ID, and server-derived title.
 - [ ] Invalid email, malformed phone, over-limit text, and unpublished/nonexistent training IDs are rejected server-side with no registration saved.
 - [ ] Bypassing/disabling JavaScript does not bypass server validation; the all-fields fallback can submit valid data.
 - [ ] Validation errors retain safe entered values and show actionable messages without placing PII in URLs.
-- [ ] Valid guest and logged-in submissions each create the expected private record with all intended metadata and correct quick/full source.
+- [ ] Valid guest and logged-in submissions each create the expected private record with all intended metadata, correct semantic type, and server-controlled quick/full origin if retained.
+- [ ] The published `registration` Page is reachable from the catalog CTA and configured primary menu; its template never depends on a `training_id` query parameter. Missing or non-public Page states produce no broken fallback links.
 - [ ] Success appears only after successful persistence; simulated storage failure displays an error and leaves no incomplete record.
 - [ ] Refresh after success does not resubmit the POST; repeated-click protection is checked without claiming full duplicate prevention.
 
@@ -49,6 +50,7 @@ Phase 1 planning reviewed based on developer confirmation on 2026-12-08 (Asia/Ma
 - [ ] Meta boxes save valid data; reject invalid dates/end-before-start and malformed schedule rows; preserve unrelated metadata.
 - [ ] Certification classification follows the reviewed single-status policy; missing/conflicting status is prevented or explicitly reported.
 - [ ] Administrator can inspect and delete private registration records; unauthorized roles cannot list, read, edit, or delete them through direct URLs.
+- [ ] Administrator can review training requests and manually create a training when approved; submitting a request never creates or publishes a `training` post automatically.
 
 ## Responsive design
 

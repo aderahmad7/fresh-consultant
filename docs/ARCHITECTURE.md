@@ -1,12 +1,12 @@
 # Architecture
 
-Status: Phase 1 planning reviewed based on developer confirmation on 2026-12-08 (Asia/Makassar). No runtime, theme, or plugin created; all application acceptance tests remain pending.
+Status: Phase 5 frontend and page implementation completed through Step 5.8, with developer-reported manual verification (19/19 after the business-flow correction). The training CPT, taxonomies, metadata, demo importer, and catalog/detail/request presentation exist. Search/filter/pagination and registration processing remain planned. This status does not mark the master acceptance criteria complete.
 
 ## Confirmed planning decisions
 
-The developer approved the Classic Theme and companion plugin, CPTs `training` and `fc_registration`, all four training taxonomies, exactly one certification status per training, native meta boxes with simple textareas, the metadata formats below, plugin-owned query helpers, independent pagination, up to three related trainings by category, optional `training_id` for general registration, private registration storage, and the designed form validation and security requirements. These decisions and validation limits are reviewed; remaining route and environment choices are setup decisions.
+The developer approved the Classic Theme and companion plugin, CPTs `training` and `fc_registration`, all four training taxonomies, exactly one certification status per training, native meta boxes with simple textareas, the metadata formats below, plugin-owned query helpers, independent pagination, up to three related trainings by category, and private registration storage. After Step 5.7, the developer clarified two distinct flows: enrollment for an existing training and a free-text training request without `training_id`. Submission, validation, and security implementation remain Phase 7 work.
 
-The companion plugin directory is `fresh-training-core` and its main file is `fresh-training-core.php`. Prioritize core user flows before edge cases and additional features; avoid overengineering. Environment versions and exact routes remain setup decisions. Phase 2 starts only on developer instruction.
+The companion plugin directory is `plugin/fresh-training-core` and its main file is `fresh-training-core.php`. The developer uses LocalWP and has configured the WordPress Page with slug `registration` and the primary navigation item. Prioritize core user flows before edge cases and additional features; avoid overengineering.
 
 Initial visuals use a text-based logo, neutral image placeholders, inline SVG dummy icons, CSS gradients/decorative shapes, and system fonts. Do not search for or download external assets at this stage. Main visuals may be replaced during UI refinement if time permits and usage permission is clear. Do not create certification logos or unverified certification claims. See ASSET-AUDIT.md.
 
@@ -37,8 +37,8 @@ Developer owns theme foundation, plugin/backend/security/integration/testing, pl
 
 | Entity | Storage and behavior |
 | --- | --- |
-| training | Public CPT; title = training name, content = overview, featured image = training photo; published items only on public queries |
-| fc_registration | Non-public CPT with authorized admin UI; no public archive/single/search/feed/REST exposure; private post status; internal record title must avoid contact details |
+| training | Public CPT for administrator-published training; title = training name, content = overview, featured image = training photo; published items only on public queries. A request never creates or publishes this CPT automatically. |
+| fc_registration | Planned non-public CPT for enrollment and training requests with authorized admin UI; no public archive/single/search/feed/REST exposure; private post status; internal record title must avoid contact details |
 | training_category | Training category taxonomy |
 | training_method | Delivery mode taxonomy, e.g. online/offline |
 | training_certification | Certification classification; certified/non-certified terms, exactly one per training |
@@ -62,22 +62,22 @@ Use simple native meta boxes, not repeater interfaces. Schedule date labels may 
 
 | Key | Meaning and validation |
 | --- | --- |
-| training_id | Optional for general requests; when supplied must resolve to an existing published training; never trust a hidden field |
-| training_title | Required; derive canonical title server-side for selected training; sanitized free text for general requests; snapshot for admin history |
-| participant_count | Required positive integer for full form; optional for quick form |
+| registration_type | Server-controlled semantic value: `enrollment` or `training_request`; validate independently from form origin |
+| training_id | Required for enrollment and validated against an existing published training; absent for training requests; never trust a hidden field |
+| training_title | Required; derive canonical title server-side for enrollment; sanitized free text for training requests; snapshot for admin history |
+| participant_count | Required positive integer for training requests; not part of the current enrollment preview |
 | company_name | Required in both forms |
 | contact_name / contact_email / contact_phone | Required; valid email; phone kept as text with reasonable permitted characters and digit count |
-| message | Required in quick form per screenshot; optional in full form |
-| registration_source | Server-controlled allowlisted quick/full value, never arbitrary client text |
+| message | Required in enrollment per screenshot; optional in training requests |
+| registration_source | Optional server-controlled origin value (`quick`/`full`), distinct from `registration_type`; never arbitrary client text |
 
 Reviewed limits: names/company/title 200 characters, email 254, phone 40 with 7–15 digits, message 2,000; participant count 1–10,000. Store only relevant fields. No public participant list or registration detail endpoint.
 
 ## User flows and catalog queries
 
-- Catalog -> apply GET search/filter/sort -> open a card -> detail -> full registration with selected training, or submit quick form directly.
-- General registration -> free-text training request -> contact details -> confirmation -> submit -> result notification.
-- Admin -> create terms and training -> enter metadata/photo -> publish -> inspect public output; separately inspect/delete private registrations.
-- Proposed routes: training archive from CPT, training single from CPT, and a WordPress page with registration template. Exact slugs remain a setup decision.
+- Catalog -> apply GET search/filter/sort -> open a card -> detail -> anchor to the sidebar enrollment form for that published training.
+- Catalog or primary navigation -> published WordPress Page with slug `registration` -> free-text training request -> contact details -> confirmation -> submit -> result notification. The Page has no `training_id` dependency.
+- Admin -> create terms and training -> enter metadata/photo -> publish -> inspect public output; separately review private requests and enrollments. Admin may manually create a training after approving a request; no automatic creation or publication occurs.
 - Plugin query helper builds two WP_Query instances with 12 posts each and separate positive integer parameters, e.g. certified_page and noncertified_page. Shared search/taxonomy/sort state is allowlisted; intersect certification filter with section status rather than overwrite it. Use deterministic ID tie-breaking; proposed missing-date items appear last in date sorting. Reset both counters on changed criteria; preserve the other section counter on pagination; invalid/out-of-range pages receive a clear empty/reset state.
 
 ## Form submission flow
@@ -95,18 +95,18 @@ flowchart TD
     H -->|Yes| I[Safe redirect to success notification]
 ```
 
-The full form is one form with three fieldsets controlled by JS: step 1 training title/count/company; proposed step 2 name/email/phone/message; proposed step 3 escaped summary, Back, and Submit. Validate visible fields before Next and all inputs server-side. Keep field values in the DOM across steps; do not disable submitted fields accidentally. Provide a usable all-fields fallback when JS is unavailable.
+The training request is one form with three fieldsets controlled by JS: step 1 free-text training title/count/company; proposed step 2 name/email/phone/message; proposed step 3 escaped summary, Back, and Submit. The detail sidebar is a separate single-step enrollment form with a validated training ID and server-derived title. Validate visible fields before Next and all inputs server-side. Keep field values in the DOM across request steps; do not disable submitted fields accidentally. Provide a usable all-fields fallback when JS is unavailable.
 
 Use admin_post and admin_post_nopriv actions. Reviewed validation failure handling renders the public form with safe values/errors in the response; never put personal data in query strings. Redirect after successful storage to avoid refresh resubmission. Disable repeated clicks as a UX measure; this is not a guarantee of idempotency. Do not show success until post and required metadata writes succeed; clean up incomplete records on failure. Response must not expose internal errors or private record IDs. No email delivery is assumed.
 
-## Proposed repository structure
+## Current repository structure and planned components
 
 ```text
 fresh-consultant/
   AGENTS.md
   .gitignore
-  README.md                         # later installation/use instructions
-  docs/                             # current planning documents
+  docs/                             # requirements, architecture, acceptance, assets, design, AI disclosure
+  demo-data/                        # WP-CLI entry point and usage guide
   references/                       # local only, not distributable
   theme/fresh-consultant/
     style.css
@@ -114,23 +114,35 @@ fresh-consultant/
     index.php
     header.php
     footer.php
+    page.php
+    404.php
     archive-training.php
     single-training.php
     page-registration.php
-    template-parts/
-    assets/css/
-    assets/js/
-    assets/images/
+    template-parts/training-card.php
+    inc/theme-setup.php
+    inc/enqueue.php
+    assets/css/main.css
+    assets/css/catalog.css
+    assets/css/training-detail.css
+    assets/css/registration.css
+    assets/js/main.js
   plugin/fresh-training-core/
     fresh-training-core.php
-    includes/                       # CPTs, taxonomies, meta boxes, queries, registrations
+    includes/post-types.php
+    includes/taxonomies.php
+    includes/meta-boxes.php
+    includes/admin.php
+    includes/demo-seeder.php
+    includes/demo-admin.php
+    demo-data/trainings.php
 ```
 
-Only docs exist at this stage; the tree is a proposal, not generated files.
+The listed files exist in the current workspace. The WordPress Page and assigned navigation menu are database configuration performed by the developer, not repository files. `fc_registration` registration, private storage, submission handlers, and dedicated query helpers for Phase 6 are planned; they are not represented by current plugin files. The existing demo-data files serve import and review, not public registration.
 
 ## Local development strategy
 
-Developer creates a LocalWP site in Phase 2 and confirms PHP/WordPress/database versions. Keep WordPress runtime outside the repository. Connect theme and plugin directories to wp-content/themes and wp-content/plugins using Windows directory junctions if suitable, or copy files with a documented synchronization step. Confirm exact paths and existing targets before creating links. No links or installations are performed in Phase 1. Exclude runtime, database dumps, credentials, private submissions, and unapproved references from submission. Document activation, permalink refresh, registration page assignment, and safe demo content in the later README.
+The developer created the LocalWP site and connected theme and plugin directories to WordPress using directory junctions. WordPress runtime stays outside the repository. Exclude runtime, database dumps, credentials, private submissions, and unapproved references from submission. Phase 10 still needs installation and configuration instructions in the final README, including activation, permalink refresh, Page/menu setup, and safe demo content.
 
 ## Security and trade-offs
 

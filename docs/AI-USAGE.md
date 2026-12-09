@@ -184,6 +184,118 @@ These are a reported snapshot after integration testing, not live counts indepen
 
 No claim is made that all security mechanisms have been tested or that the pending acceptance criteria have passed.
 
+## Entry 11: Phase 5 design system foundation
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 5, Step 5.1 — Design System and Global Styling.
+- **Contribution category:** AI-generated CSS and documentation.
+- **AI tool:** Codex (current workspace assistant).
+- **Task and files:** Visually inspected all three local reference PNGs, read the project documents and current theme source, added global tokens and narrowly scoped reusable styles to `theme/fresh-consultant/assets/css/main.css`, created `docs/DESIGN-SYSTEM.md`, and updated this log.
+- **Developer contribution:** Supplied the phase scope and existing theme/plugin foundation. The developer later confirmed manual browser regression testing with 10/10 checks passed, including desktop and a 393 × 852 mobile viewport. Individual check descriptions were not supplied.
+- **Verification status:** Static CSS/source review and diff checks are reported in the task response. No browser, responsive viewport, or WordPress runtime test was performed by Codex.
+- **Limits:** Chosen colors, spacing, and type sizes are estimates from screenshots; no external assets or fonts were acquired.
+
+## Entry 12: Phase 5 shared header and navigation
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 5, Step 5.2 — Header and Navigation Finalization.
+- **Contribution category:** AI-generated implementation and documentation.
+- **AI tool:** Codex (current workspace assistant).
+- **Task and files:** Visually reviewed the three local references and existing theme files; updated `header.php` for escaped branding, an explicit primary menu fallback, and a mobile navigation button; updated `assets/css/main.css` for shared header styling, mobile navigation, and narrow fallback-page/footer layout corrections; implemented the menu interaction in `assets/js/main.js`; updated `docs/DESIGN-SYSTEM.md` and this log.
+- **Developer contribution:** Implemented the original header and menu integration and confirmed the Step 5.1 browser regression result above. The developer later confirmed 16/16 Step 5.2 manual header/navigation checks passed. Check-by-check details were not supplied.
+- **Verification status:** `php -l` passed for `header.php`; static CSS/source and diff checks passed. A JavaScript syntax check could not run because Node.js was not available in the current shell. Codex did not test these changes in a browser or modify WordPress menu settings.
+- **Limits:** No verified contact destination or additional brand assets were supplied, so the reference contact CTA and search action remain deferred. Header colors and dimensions are visual estimates.
+
+## Entry 13: Phase 5 training card foundation
+
+- **Date recorded:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 5, Step 5.3.
+- **Contribution category:** Manual implementation with AI-assisted guidance.
+- **Developer contribution:** The developer authored `template-parts/training-card.php` with ChatGPT guidance. It already retrieved the post title, permalink, thumbnail fallback, four taxonomies, and training dates, with conditional output and escaping. The developer confirmed PHP lint passed. Codex did not author the original card or rerun that earlier lint result.
+
+## Entry 14: Phase 5 training catalog presentation
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 5, Step 5.4.
+- **Contribution category:** AI-generated frontend implementation and documentation; refinement of developer-authored component.
+- **AI tool:** Codex (current workspace assistant).
+- **Task and files:** Inspected all three local designs, project documents, theme and plugin code; created `archive-training.php` and `assets/css/catalog.css`; updated `inc/enqueue.php`; refined the existing `template-parts/training-card.php` for strict Indonesian date formatting, card layout data, thumbnail alternatives, badges and accessible detail action; updated `docs/DESIGN-SYSTEM.md` and this log.
+- **Developer contribution:** Supplied the original training card and confirmed the earlier card lint and Step 5.2 manual test results. The developer later confirmed Step 5.4 catalog testing passed 16/16 checks: the catalog displayed 12 certified and 12 noncertified trainings, and PHP lint passed for `archive-training.php`, `training-card.php`, and `enqueue.php`. Individual test steps were not supplied.
+- **Pending functionality:** Search, taxonomy filtering, sorting, and independent pagination are Phase 6 work. The visible controls are disabled and identified as a preview; no pagination links are presented. The archive currently shows only the 12 newest posts in each section. Dedicated single-training presentation is also future work.
+- **Asset limits:** The original hero and card photographs were not supplied separately. A CSS gradient and neutral image placeholder are used without external downloads or certification marks.
+- **Verification:** PHP lint and static checks are reported in the Step 5.4 response. Codex did not query the local database or test the catalog in a browser.
+
+ChatGPT later performed a static review of `archive-training.php`, `training-card.php`, `catalog.css`, and `enqueue.php` and reported no issue blocking the next step. This was a code review, not a runtime test or a source edit by ChatGPT.
+
+## Entry 15: Phase 5 single training presentation
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 5, Step 5.5.
+- **Contribution category:** AI-generated frontend implementation and documentation.
+- **AI tool:** Codex (current workspace assistant).
+- **Task and files:** Inspected the actual design, theme, plugin metadata fields, and demo-data formats; created `single-training.php` and `assets/css/training-detail.css`; conditionally enqueued the detail stylesheet in `inc/enqueue.php`; updated `docs/DESIGN-SYSTEM.md` and this log.
+- **Architecture and styling decisions:** Used the main WordPress Loop, guarded optional sections and their anchors, parsed newline metadata and three-cell schedule rows, used native `<details>` for curriculum groups, and queried up to three other published trainings sharing a category. Related cards reuse the developer-founded card template and existing catalog stylesheet.
+- **Developer contribution:** Confirmed Step 5.4 manual testing and requested this scoped detail implementation. The developer later confirmed Step 5.5 manual testing passed 22/22 checks, including desktop/tablet/mobile layouts, accordion, section navigation, dynamic metadata, related trainings, no horizontal overflow or runtime errors, and no catalog/header/footer regression. The developer also confirmed PHP lint passed for both changed PHP files. This is developer-reported testing, not a Codex browser run.
+- **Pending functionality and limits:** Registration buttons and the quick form are disabled previews. The full registration page, backend, validation, and success handling are future work. No source detail photograph or verified registration destination was supplied. Malformed schedule rows are withheld with a visible correction message. Schedule date labels are shown as saved text; top-level ISO dates are strictly formatted in Indonesian.
+- **Verification:** PHP lint and static checks are recorded in the Step 5.5 response. No WordPress runtime or browser test by Codex is claimed.
+
+ChatGPT later performed a static review of `single-training.php`, `training-detail.css`, and `enqueue.php`. No `training-detail.js` was created because the curriculum uses native HTML `<details>/<summary>`; a syntax check for that nonexistent file is not applicable.
+
+## Entry 16: Phase 5 registration page preview
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 5, Step 5.6.
+- **Contribution category:** AI-generated frontend implementation and documentation.
+- **AI tool:** Codex (current workspace assistant).
+- **Task and files:** Visually inspected the three references, reviewed project requirements and actual theme/plugin code, created `page-registration.php` and `assets/css/registration.css`, conditionally enqueued the stylesheet in `inc/enqueue.php`, and updated `docs/DESIGN-SYSTEM.md` and this log.
+- **Design and architecture decisions:** Used a selectable WordPress Page template with a recommended `registration` slug, a two-column panel and three-step progress preview. The screenshot supplies step one only; contact fields and confirmation structure come from the reviewed architecture. Field names and IDs prepare later integration without a fixed training ID, destination URL, or registration handler.
+- **Preview safety:** Every form field is in a disabled fieldset; buttons use `type="button"`; no submission endpoint, success state, personal-data storage, or query-string transport was added. Steps two and three are hidden until interaction work is authorized.
+- **Asset and functionality limits:** The worker image is unavailable, so the left panel uses a CSS gradient and decorative shapes with a visible placeholder note. Dynamic training selection, multi-step interaction, validation, and backend submission remain for Step 5.7 and Phase 7.
+- **Verification:** PHP lint and static checks are reported in the Step 5.6 response. Codex has not run browser or WordPress runtime testing for this page.
+
+## Entry 17: Step 5.7 manual registration integration
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Contribution category:** Manual implementation with AI-assisted guidance.
+- **Developer contribution:** Created the WordPress Page with slug `registration`, connected the detail CTA through a dynamic URL with `training_id`, validated the selected training, and displayed its database title in the Page template. These edits were made manually by the developer with ChatGPT guidance and examples, not independently authored by Codex.
+- **Confirmed testing before the Step 5.8 correction:** The developer reported 14/14 manual integration checks passed and PHP lint passed for `single-training.php` and `page-registration.php` (2/2). Those checks covered the former flow and are not post-correction test evidence.
+
+## Entry 18: Step 5.8 business-flow correction
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Contribution category:** Developer-approved scope correction, ChatGPT-assisted analysis, and Codex-generated frontend and documentation changes.
+- **Decision and attribution:** The developer and ChatGPT found that Step 5.7 incorrectly treated the dedicated Page as enrollment for an existing catalog training. The developer approved distinct participant enrollment in the detail sidebar and free-text training requests on the `registration` Page. This is an approved project interpretation, not an independently verified employer requirement.
+- **Codex work:** Changed `single-training.php` to anchor its hero CTA to the disabled enrollment sidebar and removed the detail-to-Page training URL; changed `page-registration.php` to a free-text three-step request preview without `training_id`; added a conditional request CTA to `archive-training.php` and a conditional fallback navigation link in `header.php`; added small scoped rules to `catalog.css` and `training-detail.css`; updated `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/ACCEPTANCE-CRITERIA.md`, and `docs/DESIGN-SYSTEM.md`.
+- **Deferred work:** `fc_registration`, `registration_type`, server-side validation, submission, private persistence, and admin review implementation remain Phase 7 work. The developer must update the configured WordPress menu and review the Page title in Admin. No database or plugin changes were made by Codex in this step.
+- **Verification:** Static review, changed-file PHP lint, and `git diff --check` are reported in the Step 5.8 response. No post-correction browser or WordPress runtime pass is claimed.
+
+## Entry 19: Phase 5 documentation finalization
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 5, Step 5.9, documentation only.
+- **Contribution category:** Developer-authored implementation and testing; ChatGPT-assisted learning, implementation guidance, static review, and business-process analysis; Codex-generated scoped frontend implementation and documentation.
+- **Developer contribution:** Built the theme foundation, original header/navigation, and training card; manually implemented Step 5.3 and the Step 5.7 Page/selected-training integration with ChatGPT guidance and examples; configured the WordPress Page (`registration`, titled “Pengajuan Pelatihan”) and primary navigation item; reviewed the business-flow correction; and performed the manual tests listed below. The Step 5.7 code was not independently implemented by Codex. The training card originated with the developer and was later refined by Codex in Step 5.4.
+- **ChatGPT contribution:** Explained WordPress and frontend concepts, supplied implementation guidance and examples, helped plan developer-owned components, performed static code review, and helped identify and correct the enrollment-versus-training-request interpretation. The developer reported a ChatGPT audit of 11 files that identified stale Phase 5 documentation status, fallback-menu wording, and implementation-versus-plan descriptions addressed in this finalization. The individual audited file list and check-by-check results were not provided for this entry, so the audit is recorded as static review rather than independent browser or acceptance testing.
+- **Codex contribution:** Implemented the scoped design-system CSS, shared-header finalization, catalog presentation, single-training presentation, registration Page preview, and Step 5.8 frontend correction as recorded in Entries 11–18. In this Step 5.9 task, Codex changed only `docs/AI-USAGE.md`, `docs/DESIGN-SYSTEM.md`, `docs/ARCHITECTURE.md`, and `docs/REQUIREMENTS.md` to reconcile their status, source tree, flows, test evidence, and pending work.
+- **Manual correction:** Step 5.7 routed detail enrollment to the Page with a selected training ID. After review with ChatGPT, the developer approved a distinct sidebar enrollment flow and free-text training request Page. Codex made the scoped Step 5.8 source changes; the developer then updated the Page title/menu configuration and verified the corrected flow. A training request does not create or publish a training post automatically.
+
+### Developer-confirmed Phase 5 testing
+
+| Step | Result reported by developer | Scope note |
+| --- | --- | --- |
+| 5.1 | 10/10 passed | Design-system browser regression checks |
+| 5.2 | 16/16 passed | Header/navigation checks, PHP lint, and JavaScript syntax check |
+| 5.3 | PHP lint passed | Developer-authored card; rendering checked during Step 5.4 |
+| 5.4 | 16/16 passed | Catalog checks |
+| 5.5 | 22/22 passed | Single-training checks |
+| 5.6 | PHP lint passed | Registration Page browser rendering checked during Step 5.7 |
+| 5.7 | 14/14 passed | Former selected-training Page flow, **before** the business-process correction; PHP lint passed for 2/2 files |
+| 5.8 | 19/19 passed | Corrected enrollment and training-request flows; PHP lint passed for all four changed PHP files |
+
+For Step 5.8, the developer confirmed the Page title and `registration` slug, menu and catalog request links, catalog-to-Page route, detail CTA anchor to the sidebar rather than the Page, canonical sidebar training title, disabled sidebar and request forms, free-text request title without `training_id` or the former error, and desktop (1440px), tablet (768px), and mobile (375px or 393px) rendering. The developer also reported no horizontal overflow, runtime error, or catalog/detail/header/footer regression. These are developer-reported checks; Codex did not independently run a browser session. The Step 5.7 result cannot be used as post-correction evidence.
+
+The forms remain disabled previews. Phase 6 catalog interactions, Phase 7 submission/validation/private records, Phase 8 visual refinement, Phase 9 comprehensive QA/security testing, and Phase 10 installation documentation/final submission are pending. No Phase 5 commit or push is claimed.
+
 ## Future updates
 
 Add dated entries distinguishing AI-generated implementation, AI-assisted guidance, manual implementation, and manual corrections. Record concrete files/tasks and actual test outcomes. Do not mark developer review, fixes, or acceptance complete without confirmation. Git operations remain under developer control.

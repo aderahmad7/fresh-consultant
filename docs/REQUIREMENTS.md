@@ -1,6 +1,6 @@
 # Requirements
 
-Status: Phase 1 planning reviewed based on developer confirmation on 2026-12-08 (Asia/Makassar). No application is implemented; application acceptance tests remain pending.
+Status: Phase 5 frontend and page implementation is complete through Step 5.8. The developer confirmed 19/19 manual checks after approving the enrollment/training-request correction. Submission and later-phase functionality remain pending; this is not a blanket pass of the master acceptance criteria.
 
 ## Project overview
 
@@ -19,10 +19,12 @@ Build a functional, responsive Fresh Consultant WordPress Classic Theme and comp
 | --- | --- | --- |
 | Shared layout | Logo, navigation, search icon, contact CTA; navy footer with address, contact, badges, social icons | Reusable header/footer and responsive navigation |
 | Catalog | Dark photo hero; search; category, method, certification, location and sorting controls; white certified section and pale-blue non-certified section; three-column cards and separate pagination | Dynamic cards; search and combined filters; sorting; maximum 12 cards per section per page; independent pagination; empty state and reset |
-| Detail | Title/photo hero, certificate banner and registration CTA; date/method/location strip; six section links; content beside quick form; grouped curriculum, lists, schedule table, three related cards | Dynamic training content; anchor navigation; accessible accordion; quick submission; related recommendations |
-| Registration | Two-column panel with worker image; three-part progress indicator; only step 1 visible: training title, participant count, company name | Three steps: training information, contact information, confirmation; preserve inputs between steps; frontend and server validation; private persistence; success/error notifications |
+| Detail | Title/photo hero, certificate banner and registration CTA; date/method/location strip; six section links; content beside quick form; grouped curriculum, lists, schedule table, three related cards | Dynamic training content; hero CTA anchors to the single-step participant enrollment form for the current training; accessible accordion; related recommendations |
+| Training request | Two-column panel with worker image; three-part progress indicator; only step 1 visible: training title, participant count, company name | Independent three-step training request with a free-text title and no training ID; preserve inputs between steps; frontend and server validation; private persistence; success/error notifications |
 
 Quick form visually marks name, company, email, phone, training title, and message as required. Step 1 visibly marks company only; other required rules are reviewed in ARCHITECTURE.md. Step 2 and step 3 layouts are proposed, not supplied designs.
+
+The developer approved this business-process interpretation after Step 5.7: enrollment applies to an existing published `training`, while the `registration` Page accepts a new training request. The request requires participant count and company name. Both future records belong in the planned non-public `fc_registration` CPT with distinct `registration_type` values. Administrators review requests and manually create training posts when appropriate; a request never creates or publishes a training automatically. This is developer-approved project scope, not an independently confirmed company requirement. Submission, validation, and private storage remain Phase 7 work.
 
 ## Non-functional requirements
 
@@ -55,4 +57,12 @@ Out of scope: payment, accounts/member portal, LMS/course delivery, automated ce
 6. Reviewed related items: up to three published trainings sharing a category, excluding the current item; no unrelated fallback unless approved.
 7. Step navigation retains values within the current page. Reload/browser-close recovery is not required; avoid persistent browser storage of contact data.
 8. Time budget is tight for the requested scope. Use simple native meta boxes and focused manual acceptance tests; do not silently drop features.
-9. Environment versions, exact routes, content, and navigation destinations remain setup/content choices. Field rules, metadata formats, taxonomy policy, and temporary asset choices are reviewed. Phase 1 planning is ready for Phase 2 — Development Environment & Git Setup, which begins only on developer instruction. Environment readiness has not been tested.
+9. The developer configured LocalWP, the WordPress Page with slug `registration` and title “Pengajuan Pelatihan”, and the primary navigation item. Field rules, metadata formats, taxonomy policy, and temporary asset choices remain the reviewed scope; future functionality still requires implementation and testing.
+
+## Pending work after Phase 5
+
+- **Phase 6:** Working search, combined taxonomy filtering, sorting, reset, empty states, and independent pagination for the two catalog sections.
+- **Phase 7:** Single-step enrollment and three-step training-request interaction; submission handlers, server-side validation, nonces, private `fc_registration` storage, administrator access/review, and success/error notifications. Requests must not automatically create or publish `training` posts.
+- **Phase 8:** Responsive refinement, closer visual consistency with the references, and improvements using only available or authorized assets.
+- **Phase 9:** Comprehensive functional and security QA, regression testing, and bug fixing.
+- **Phase 10:** Tested installation documentation, final AI disclosure review, and developer-controlled submission.
