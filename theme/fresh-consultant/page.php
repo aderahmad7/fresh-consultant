@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The template for displaying all pages.
+ * Template untuk menampilkan halaman WordPress.
  *
  * @package Fresh_Consultant
  */

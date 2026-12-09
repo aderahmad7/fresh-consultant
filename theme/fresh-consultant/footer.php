@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The shared site footer.
+ * Footer bersama untuk seluruh halaman.
  *
  * @package Fresh_Consultant
  */

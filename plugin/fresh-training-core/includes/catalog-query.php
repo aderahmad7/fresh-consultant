@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Training catalog query helpers.
+ * Fungsi bantu query katalog pelatihan.
  *
  * @package Fresh_Training_Core
  */
@@ -106,21 +106,21 @@ function fc_get_catalog_query_args(
         'nonsertifikasi',
     ];
 
-    // Prevent queries for unsupported sections.
+    // Mencegah query untuk section yang tidak didukung.
     if (!in_array($section, $allowed_sections, true)) {
         $args['post__in'] = [0];
 
         return $args;
     }
 
-    // Apply independent pagination.
+    // Menerapkan pagination independen.
     $page_key = $section === 'sertifikasi'
         ? 'certified_page'
         : 'noncertified_page';
 
     $args['paged'] = $state[$page_key];
 
-    // Prevent results in a conflicting certification section.
+    // Mencegah hasil muncul pada section sertifikasi yang bertentangan.
     if (
         $state['certification'] !== '' &&
         $state['certification'] !== $section
@@ -130,12 +130,12 @@ function fc_get_catalog_query_args(
         return $args;
     }
 
-    // Search keyword.
+    // Menerapkan kata kunci pencarian.
     if ($state['q'] !== '') {
         $args['s'] = $state['q'];
     }
 
-    // Each catalog section has a mandatory certification filter.
+    // Setiap section katalog wajib memakai filter sertifikasi.
     $tax_query = [
         'relation' => 'AND',
         [
@@ -167,7 +167,7 @@ function fc_get_catalog_query_args(
 
     $args['tax_query'] = $tax_query;
 
-    // Apply catalog sorting.
+    // Menerapkan pengurutan katalog.
     switch ($state['sort']) {
         case 'title_asc':
             $args['orderby'] = [
@@ -194,7 +194,7 @@ function fc_get_catalog_query_args(
 }
 
 /**
- * Sort catalog trainings by their optional start date.
+ * Mengurutkan pelatihan berdasarkan tanggal mulai yang bersifat opsional.
  */
 function fc_catalog_start_date_orderby(
     string $orderby,
@@ -233,7 +233,7 @@ add_filter(
 );
 
 /**
- * Build a pagination URL while preserving catalog state.
+ * Membuat URL pagination sambil mempertahankan state katalog.
  */
 function fc_get_catalog_page_url(
     array $state,
@@ -259,7 +259,7 @@ function fc_get_catalog_page_url(
         return '';
     }
 
-    // Change only the selected section's page.
+    // Mengubah nomor halaman hanya pada section yang dipilih.
     $state[$page_keys[$section]] = $page;
 
     $allowed_keys = [

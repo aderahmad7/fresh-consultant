@@ -1,127 +1,108 @@
-# Fresh Consultant design system
+# Design System Fresh Consultant
 
-## Status final Phase 8
+## Status visual dan pengujian
 
-**Phase 9 QA update:** The developer later confirmed fresh empty-catalog and plain-permalink behavior, dependency fallback/navigation, both form submission paths, and responsive regression at 1440px and 375px on the separate QA site. See `QA-REPORT.md` for environment and limits. The Phase 8 visual history below remains intact; Codex did not independently perform browser testing.
+Developer mengonfirmasi Step 8.6 lulus 30/30 dan Step 8.7 lulus 27/27. Matriks responsif mencakup katalog, detail, dan pengajuan pada 1440, 1024, 768, 393, dan 375 CSS px: 15/15 kombinasi lulus. Navigasi keyboard, fokus terlihat, menu mobile/Escape, reduced motion, zoom 200%, fungsi utama tanpa JavaScript, dan cross-browser smoke test juga dilaporkan lulus; nama/versi browser tidak diberikan. Ini hasil developer, bukan browser test Codex. Phase 9 kemudian mengonfirmasi katalog kosong, plain permalink, fallback/dependency menu, kedua alur form, serta regresi 1440px/375px pada QA terpisah; lihat `QA-REPORT.md`.
 
-Developer mengonfirmasi Step 8.6 lulus 30/30 dan Step 8.7 lulus 27/27. Matriks responsif Step 8.7 mencakup katalog, detail, dan pengajuan pada 1440, 1024, 768, 393, serta 375 CSS px; seluruh 15 kombinasi lulus. Navigasi keyboard, fokus terlihat, menu mobile/Escape, reduced motion, zoom 200%, fungsi utama tanpa JavaScript, dan cross-browser smoke test juga dikonfirmasi lulus tanpa rincian nama/versi browser. Ini adalah hasil developer, bukan browser test independen Codex. Catatan pending di bawah merekam status pada saat masing-masing step dikerjakan.
+Developer memilih navbar putih konsisten pada semua halaman walau Design1.1 berbeda. Header sticky memakai ambang 6px, transisi `transform` 250ms, dan idle delay 300ms. Beranda/Pelatihan memakai anchor lokal di katalog; dari halaman lain menuju root/archive dengan anchor. State GET search/filter/sort/pagination tetap dikelola form dan helper URL, bukan animasi navbar. Breakpoint: menu mobile 800px, detail/request bertumpuk 900px, field request satu kolom 600px, grid kartu tiga→dua→satu pada 1000px/640px. Section/detail/feedback memakai offset scroll untuk header sticky dan Admin Bar.
 
-Keputusan developer mempertahankan navbar putih pada seluruh halaman meskipun Design1.1 memakai tampilan header yang berbeda. Header sticky memakai ambang gerak 6px, `transform` 250ms, dan idle delay 300ms. Beranda dan Pelatihan memakai anchor lokal ketika pengunjung sudah berada di katalog; dari halaman lain tautan menuju root atau archive dengan anchor. State GET katalog untuk search, filter, sort, dan pagination tetap dikelola oleh form serta URL pagination, bukan oleh animasi navbar. Breakpoint utama: menu mobile pada 800px, panel detail/pengajuan bertumpuk pada 900px, field pengajuan satu kolom pada 600px, dan grid kartu katalog berkurang dari tiga ke dua lalu satu kolom pada 1000px/640px. Section/detail/feedback memakai offset scroll untuk header sticky dan Admin Bar.
+Enam WebP lokal digunakan sesuai `ASSET-AUDIT.md`; featured image WordPress didahulukan dari gambar default. `training_certificate` tetap opsional setelah koreksi manual developer dan banner detail hanya muncul bila ada nilainya. Request mempertahankan tiga tahap, validasi, old input, ringkasan teks aman, notifikasi dismissible, fallback tanpa JavaScript, dan animasi sekitar 200ms yang dimatikan pada reduced motion. Hak redistribusi aset serta identitas/afiliasi konten contoh masih perlu dibuktikan.
 
-Enam aset WebP lokal sudah dipakai sesuai `ASSET-AUDIT.md`; featured image WordPress tetap mendahului gambar training default. Metadata `training_certificate` tetap opsional sesudah koreksi manual developer; banner detail hanya muncul bila nilainya tersedia. Halaman pengajuan mempertahankan progres tiga tahap, validasi, old input, ringkasan teks aman, notifikasi yang dapat ditutup, fallback tanpa JavaScript, serta animasi sekitar 200ms yang dihentikan pada reduced motion. Hak redistribusi aset dan kesesuaian identitas/afiliasi pada konten contoh masih perlu dipastikan sebelum publikasi.
+## Riwayat penyempurnaan Phase 8
 
-## Pembaruan Phase 8, Step 8.6
+### Step 8.6 — halaman pengajuan
 
-- Developer mengonfirmasi Step 8.5 lulus 27/27 checklist manual. Hasil ini berlaku untuk halaman detail sebelum perubahan Step 8.6.
-- Panel pengajuan tetap dua kolom pada desktop dan bertumpuk pada tablet/mobile. Jarak atas, tinggi minimum panel promosi, posisi ilustrasi pekerja, jarak field/tombol, indikator tahap, ringkasan konfirmasi, serta offset notifikasi dari sticky header dirapikan. Detailnya tercatat pada bagian antarmuka training request di bawah.
-- PHP dan JavaScript form tidak berubah. Pemeriksaan browser Step 8.6 yang sebelumnya menunggu developer kemudian dikonfirmasi lulus 30/30; pemeriksaan responsif dan aksesibilitas Step 8.7 lulus 27/27.
+Developer sudah mengonfirmasi Step 8.5 27/27 sebelum perubahan ini. Panel dua kolom desktop bertumpuk pada tablet/mobile. Codex merapikan jarak atas, tinggi minimum panel promosi, ilustrasi, field/tombol, indikator tahap, ringkasan, dan offset notifikasi. PHP/JavaScript form tidak berubah. Developer kemudian mengonfirmasi Step 8.6 30/30 dan Step 8.7 27/27.
 
-## Pembaruan Phase 8, Step 8.5
+### Step 8.5 — halaman detail
 
-- Developer mengonfirmasi Step 8.4 lulus 26/26 checklist manual. Hasil ini mencakup perubahan katalog/navbar pada tahap sebelumnya, bukan pengujian browser Step 8.5.
-- Hero detail memakai proporsi kolom teks/gambar yang lebih seimbang, judul dengan line-height lebih rapat, banner sertifikat yang tetap bersumber hanya dari metadata, serta crop gambar yang menyesuaikan layar kecil. Featured image tetap mendahului gambar default lokal.
-- Section pelatihan dan target enrollment memakai `scroll-margin-top: 112px`, dengan offset lebih besar saat Admin Bar desktop/tablet tampil. Navigasi section tetap berupa anchor native yang dapat digulir horizontal; smooth scrolling dan reduced-motion mengikuti aturan bersama Step 8.4 tanpa listener baru.
-- Overview dibatasi untuk panjang baris yang lebih nyaman. Jarak heading, konten, dan metadata dirapikan. Accordion tetap memakai `<details>/<summary>` native, dengan chevron CSS yang berubah arah saat terbuka dan tanpa transisi pada reduced motion. Tabel jadwal tetap menggulir di container berlabel, bukan pada halaman.
-- Judul kanonis di form enrollment kini berupa teks read-only yang membungkus beberapa baris, tanpa `name` dan tanpa input yang dapat diedit. Hidden `training_id`, nama field POST, nonce, validasi, old input, feedback, serta perilaku dismiss tetap sama. Field masukan memakai kontras teks yang lebih kuat.
-- Related trainings tetap memakai kartu dan grid katalog Step 8.4; query dan empty state tidak berubah. Developer kemudian mengonfirmasi Step 8.5 lulus 27/27 pemeriksaan manual.
+Developer telah mengonfirmasi Step 8.4 26/26 sebelumnya. Hero detail menyeimbangkan kolom, merapatkan line-height judul, mempertahankan banner dari metadata, dan menyesuaikan crop gambar kecil. Featured image tetap diprioritaskan. Target section/enrollment memakai `scroll-margin-top: 112px` dan offset lebih besar untuk Admin Bar; navigasi anchor dapat digulir horizontal. Smooth scroll dan reduced motion mengikuti aturan bersama tanpa listener baru.
 
-## Pembaruan Phase 8, Step 8.4
+Panjang baris overview, jarak heading/konten/metadata, accordion native `<details>/<summary>` dengan chevron CSS, serta tabel jadwal dalam wrapper berlabel dirapikan. Judul kanonis pada form enrollment menjadi teks read-only multiline tanpa atribut `name`; hidden `training_id`, nama POST, nonce, validasi, old input, feedback, dan dismiss tetap. Related training tetap memakai kartu/grid katalog tanpa perubahan query/empty state. Developer kemudian mengonfirmasi Step 8.5 27/27.
 
-- Sesuai keputusan developer, seluruh halaman kini memakai navbar putih dengan logo biru (filter CSS pada logo WebP putih bila tidak ada custom logo WordPress), teks gelap, dan penanda menu aktif biru. Ini sengaja berbeda dari navbar transparan Design1.1. Header katalog kembali berada dalam alur layout biasa; foto hero dan overlay gelap tetap dipakai.
-- Header memakai `position: sticky`; `main.js` menambah class state untuk menggeser header ke atas saat scroll turun yang berarti (ambang 6px), menampilkannya segera saat scroll naik atau setelah idle 300ms. CSS memakai `transform` 250ms `ease`, tanpa mengubah tinggi layout. Menu mobile terbuka, fokus keyboard, dan interaksi pointer pada menu mempertahankan header terlihat. Tanpa JavaScript, header tetap tampak. Motion CSS dinonaktifkan pada preferensi reduced motion.
-- Pada archive training, Beranda menuju `#catalog-top` dan Pelatihan menuju `#daftar-pelatihan` tanpa reload. Dari halaman lain, Beranda tetap menuju root URL yang melakukan redirect ke archive, dan Pelatihan menuju permalink archive dengan fragment. Penyesuaian berlaku pada menu WordPress primary yang memiliki tujuan Beranda/Pelatihan serta fallback menu. Item Pelatihan menjadi aktif pada archive; Beranda tidak ikut aktif. Native anchor tetap berfungsi tanpa JavaScript; smooth scroll CSS hanya aktif bila reduced motion tidak diminta.
-- Target `#daftar-pelatihan` berada di awal discovery, sebelum search/filter dan kedua section. `scroll-margin-top` menyediakan ruang untuk sticky header. Search, filter, sort, reset, query, dan independent pagination tidak berubah. Hero sedikit dipendekkan setelah header tidak lagi overlay; jarak discovery/section dan proporsi gambar kartu disesuaikan terbatas.
-- Developer melaporkan Step 8.2–8.3 lulus 25/25 dan Step 8.4 lulus 26/26 pemeriksaan manual. Hasil Step 8.4 mencakup menu WordPress, sticky header, dan navigasi katalog yang diuji developer.
+### Step 8.4 — katalog dan navbar
 
-## Pembaruan visual Phase 8, Steps 8.2–8.3
+Navbar putih memakai logo yang tampak biru melalui filter CSS pada WebP putih bila tidak ada custom logo WordPress, teks gelap, dan item aktif biru. Ini keputusan developer yang berbeda dari navbar transparan Design1.1. Header kembali ke alur biasa di atas foto hero gelap. `main.js` menambah class untuk menggeser sticky header saat scroll turun bermakna, menampilkan saat naik/idle, serta menjaga header terlihat ketika menu terbuka, fokus, atau pointer berinteraksi. Tanpa JavaScript header tetap terlihat; reduced motion meniadakan transisi.
 
-- Root URL memakai `front-page.php` untuk redirect sementara (`302`) ke permalink archive `training` ketika CPT tersedia. Archive `/pelatihan/` tetap menjadi katalog utama dan satu-satunya template/query katalog. Jika plugin/CPT tidak tersedia atau halaman sedang preview, theme menampilkan fallback sederhana tanpa redirect.
-- Pada Step 8.2–8.3, header katalog sempat memakai margin negatif untuk menumpang pada hero. Pendekatan tersebut diganti oleh keputusan navbar putih Step 8.4. Custom logo WordPress kini diprioritaskan pada semua halaman; fallback WebP putih diberi filter CSS agar tampak biru pada header terang. Teks nama situs digunakan jika berkas logo tidak ada.
-- Hero katalog memakai foto lokal dengan overlay gelap; gradient lama tetap menjadi fallback. Featured image WordPress tetap mendahului foto default umum pada kartu/detail. Panel pengajuan memakai ilustrasi lokal transparan, dengan teks fallback jika berkas tidak ada.
-- Footer menampilkan komposisi identitas dan logo contoh dari referensi, disertai keterangan bahwa informasi dan afiliasi belum diverifikasi. Nomor dan email contoh adalah teks biasa, bukan tautan komunikasi aktif. Sumber dan hak penggunaan enam aset belum dikonfirmasi; lihat `ASSET-AUDIT.md`.
-- Nilai crop, kontras, tinggi panel, dan proporsi merupakan estimasi dari referensi desktop. Developer kemudian mengonfirmasi pemeriksaan responsif Step 8.7 lulus; Codex tidak menguji browser secara independen.
+Di archive, Beranda ke `#catalog-top` dan Pelatihan ke `#daftar-pelatihan` tanpa reload. Dari halaman lain tautan memakai root/archive dengan fragment. Ini berlaku pada menu WordPress yang cocok dan fallback. Pelatihan menjadi item aktif di archive, Beranda tidak. Anchor native tetap berfungsi tanpa JavaScript. Target discovery `#daftar-pelatihan` diberi scroll margin; search/filter/sort/reset/query/pagination tidak berubah. Hero sedikit dipendekkan dan jarak section/proporsi gambar kartu disesuaikan. Developer melaporkan Steps 8.2–8.3 25/25 dan Step 8.4 26/26 lulus.
 
-Status: Komponen katalog, detail, dan kedua form telah aktif; penyempurnaan visual Phase 8 selesai dan diuji developer sampai Step 8.7. Token visual masih merupakan estimasi dari tiga referensi PNG lokal, bukan spesifikasi brand. Hasil browser berasal dari developer; Codex tidak menjalankan browser testing secara independen.
+### Steps 8.2–8.3 — beranda dan aset
 
-## Visual observations
+`front-page.php` melakukan redirect sementara 302 ke archive `training` ketika CPT/URL tersedia; `/pelatihan/` tetap satu-satunya katalog/query. Preview atau ketiadaan plugin/CPT memakai fallback tanpa redirect. Header katalog sempat memakai margin negatif overlay hero, kemudian diganti navbar putih pada Step 8.4. Custom logo WordPress selalu didahulukan; WebP putih difilter agar biru pada header terang, lalu teks nama situs bila berkas hilang.
 
-| Pattern | Observed in references | Implementation choice |
+Hero memakai foto lokal dengan gradient fallback. Kartu/detail memakai featured image lalu foto default umum, kemudian placeholder. Panel request memakai ilustrasi lokal transparan dengan fallback teks. Footer memakai identitas dan logo contoh referensi dengan penanda informasi/afiliasi belum diverifikasi; nomor/email contoh adalah teks biasa tanpa tautan komunikasi aktif. Crop, kontras, tinggi panel, dan proporsi merupakan estimasi desktop. Developer kemudian menguji responsivitas Step 8.7; Codex tidak menguji browser sendiri.
+
+## Observasi referensi dan pilihan desain
+
+| Pola | Observasi tiga referensi desktop | Pilihan implementasi |
 | --- | --- | --- |
-| Color | White and very pale blue surfaces, saturated blue actions, dark navy footer and registration panel, charcoal text, light gray borders | Central `--fc-color-*` tokens; exact hex values are estimates |
-| Type | Large bold page titles, smaller bold section headings, regular body copy, muted supporting copy | System font stack and opt-in `.fc-title`, `.fc-section-title`, `.fc-lead` |
-| Width | Wide centered desktop content with generous side margins | `1200px` maximum container, `24px` desktop and `20px` mobile gutters; estimated |
-| Spacing | Broad vertical separation between sections; tighter spacing inside cards/forms | A small 4–64px spacing token set; estimated |
-| Shape | Pill buttons and inputs; softly rounded cards and image corners | Pill, small, and card radius tokens |
-| Edges | Thin pale borders on controls; soft card shadows | Border and shadow tokens |
+| Warna | Latar putih/biru sangat muda, aksi biru, footer/panel request navy, teks charcoal, border abu muda | Token `--fc-color-*`; nilai hex merupakan estimasi |
+| Tipografi | Judul halaman besar/tebal, heading section lebih kecil/tebal, isi normal, keterangan lebih redup | System font dan class opt-in `.fc-title`, `.fc-section-title`, `.fc-lead` |
+| Lebar | Konten desktop lebar di tengah dengan margin samping | Container maksimum 1200px, gutter desktop 24px dan mobile 20px; estimasi |
+| Spacing | Jarak antarseksi luas, isi kartu/form lebih rapat | Token 4–64px; estimasi |
+| Bentuk | Tombol/input pill, kartu dan gambar membulat | Token radius pill/kecil/kartu |
+| Border/shadow | Border kontrol tipis pucat, bayangan kartu lembut | Token border dan shadow |
 
-The catalog has a dark photographic hero, then search/filter controls and white card grids on white and pale-blue sections. The detail page uses a two-column hero, metadata strip, section navigation, content plus a side form, and pale content panels. The registration page uses a navy/blue visual panel beside a white multi-step form, with green progress indication. All three share the header and navy footer. Only desktop references are supplied; tablet and mobile layouts are inferred from the content structure.
+Katalog memakai hero foto gelap, kontrol pencarian/filter, lalu grid putih pada section putih/biru pucat. Detail memakai hero dua kolom, strip metadata, navigasi section, konten dengan form samping, serta panel ringan. Request memakai panel visual navy/biru berdampingan dengan form putih bertahap dan indikator hijau. Header/footer navy bersama; hanya desain desktop tersedia, sehingga tablet/mobile disimpulkan dari struktur.
 
-## Tokens and use
+## Token dan penggunaannya
 
-| Token | Chosen value | Intended use |
+| Token | Nilai | Fungsi |
 | --- | --- | --- |
-| `--fc-color-navy` | `#03112d` | Dark panel/footer family |
-| `--fc-color-ink` | `#17213a` | Headings |
-| `--fc-color-text` | `#333d50` | Body copy |
-| `--fc-color-muted` | `#667287` | Supporting copy |
-| `--fc-color-blue` / `--fc-color-blue-hover` | `#2155a8` / `#174486` | Primary action and hover |
-| `--fc-color-blue-soft` / `--fc-color-subtle` | `#e8eef8` / `#f6f8fc` | Tinted sections and panels |
-| `--fc-color-border` | `#dce2eb` | Control borders |
-| `--fc-container-width` | `1200px` | Shared maximum content width |
-| `--fc-gutter` | `24px`, then `20px` at `600px` | Side spacing |
-| `--fc-space-1` to `--fc-space-16` | `4`, `8`, `12`, `16`, `24`, `32`, `48`, `64px` | Repeated spacing values |
-| `--fc-radius-sm`, `--fc-radius-card`, `--fc-radius-pill` | `10px`, `20px`, `999px` | Panels, cards, pill controls |
+| `--fc-color-navy` | `#03112d` | Footer/panel gelap |
+| `--fc-color-ink` | `#17213a` | Heading |
+| `--fc-color-text` | `#333d50` | Isi |
+| `--fc-color-muted` | `#667287` | Keterangan |
+| `--fc-color-blue` / `--fc-color-blue-hover` | `#2155a8` / `#174486` | Aksi utama/hover |
+| `--fc-color-blue-soft` / `--fc-color-subtle` | `#e8eef8` / `#f6f8fc` | Section/panel berwarna lembut |
+| `--fc-color-border` | `#dce2eb` | Border kontrol |
+| `--fc-container-width` | `1200px` | Lebar konten maksimum |
+| `--fc-gutter` | `24px`, lalu `20px` pada 600px | Jarak samping |
+| `--fc-space-1` sampai `--fc-space-16` | 4, 8, 12, 16, 24, 32, 48, 64px | Jarak berulang |
+| `--fc-radius-sm` / `--fc-radius-card` / `--fc-radius-pill` | 10px / 20px / 999px | Panel/kartu/kontrol pill |
 
-`--fc-font-body` uses local system fonts. No font file or exact original family was supplied. Body text starts at `16px` with `1.6` line height. Opt-in page titles scale from `2rem` to `3rem`; section titles from `1.5rem` to `2.25rem`. Existing header/footer and 404 typography remain scoped to their components.
+`--fc-font-body` menggunakan system font lokal; file font/keluarga asli tidak tersedia. Isi dimulai 16px dengan line-height 1.6. Judul halaman opt-in 2–3rem dan heading section 1.5–2.25rem. Tipografi header/footer/404 tetap terarah pada komponen masing-masing.
 
-## Components and layout
+## Komponen dan layout bersama
 
-- `.fc-container` centers page content. The existing `.site-main` page template uses the same width and vertical padding.
-- `.fc-button` is the primary pill action; `.fc-button--outline` is its neutral variant. Templates apply these classes explicitly.
-- `.fc-field-label`, `.fc-field`, and `.fc-field-error` form an opt-in field pattern. Validation messages must still be rendered by the relevant form implementation.
-- `.fc-title`, `.fc-section-title`, and `.fc-lead` are opt-in text roles. The existing `page.php` heading receives a narrowly scoped rule.
-- The shared footer keeps its existing grid breakpoints at `900px` and `600px`. The design foundation changes its gutter at `600px`; component-specific layouts can use these breakpoints when implemented.
-- The shared header uses a white surface, pale lower border, text, supplied logo, or WordPress custom logo on the left, and the `primary` WordPress menu on the right. Its `1200px` maximum width and side gutters align with the footer. The catalog photograph and dark overlay remain below the shared white header.
-- At `800px` and below, JavaScript adds an enhancement class and a button reveals the menu. Without JavaScript, links remain visible. The button updates its accessible name and `aria-expanded`; Escape closes the menu and returns focus. The menu returns to its desktop state on viewport change. Reduced-motion preference disables the link color transition.
-- The header references show a search icon and a blue contact action, but no verified destination or search interaction is available. They are deferred. The fallback menu shows Home, the training archive when its URL exists, and “Ajukan Pelatihan” when the published, publicly viewable, unprotected Page with slug `registration` is available. The developer configured the corresponding item in the assigned primary menu through WordPress Admin.
-- A flex body keeps the shared footer at the viewport bottom on short pages. Only a direct, classless `main` (the current fallback `index.php`) receives centered width and padding; future classed full-width catalog layouts remain free to define their own width.
-- Focus outlines are visible for keyboard navigation. Button transitions are disabled under `prefers-reduced-motion: reduce`.
+- `.fc-container` memusatkan konten; `.site-main` pada Page memakai lebar/padding vertikal yang sama.
+- `.fc-button` adalah aksi pill utama, `.fc-button--outline` variasi netral. Template memakainya secara eksplisit.
+- `.fc-field-label`, `.fc-field`, `.fc-field-error` merupakan pola field opt-in; pesan validasi tetap perlu dirender implementasi form.
+- `.fc-title`, `.fc-section-title`, `.fc-lead` adalah peran teks opt-in. Heading `page.php` mendapat aturan spesifik.
+- Footer grid tetap memakai breakpoint 900/600px; gutter dasar berubah pada 600px. Header putih, border bawah pucat, logo/custom logo, dan menu `primary` memakai lebar maksimum 1200px dan gutter yang selaras.
+- Pada ≤800px, JavaScript menambah class enhancement dan tombol membuka menu. Tanpa JavaScript tautan tetap terlihat. Tombol memperbarui accessible name dan `aria-expanded`; Escape menutup dan memulihkan fokus. Perubahan viewport mengembalikan kondisi desktop; reduced motion meniadakan transisi warna.
+- Referensi header menampilkan ikon search dan CTA kontak biru, tetapi tujuan/aksi yang terverifikasi belum ada; ditunda. Fallback menu memuat Beranda, archive training bila tersedia, dan “Ajukan Pelatihan” bila Page `registration` terbit, publik, tanpa password. Developer mengatur item primary serupa melalui Admin.
+- Flex body menahan footer di dasar viewport pada halaman pendek. Hanya `main` langsung tanpa class pada fallback `index.php` yang diberi lebar/padding terpusat; katalog full-width menentukan layout sendiri.
+- Focus outline terlihat untuk keyboard; transisi tombol dimatikan pada `prefers-reduced-motion: reduce`. Reset dasar dibatasi box-sizing, margin/flex body, media responsif, dan font form turunan; tidak menata ulang class Gutenberg atau Admin Bar. Footer/404 tetap ada.
 
-The base styles are limited to box sizing, body margin and flex layout, responsive media bounds, and inherited form fonts. They do not restyle Gutenberg block classes or the WordPress Admin Bar. Footer and 404 rules remain in place. Future components should prefer these tokens without adding broad selectors that affect editor output.
+## Komponen katalog (Steps 5.4 dan 6.5)
 
-## Catalog components (Steps 5.4 and 6.5)
+- Foto hero lokal dengan overlay gelap dan garis heading biru memiliki gradient navy fallback; Step 8.4 mengurangi tingginya setelah header kembali ke alur biasa.
+- Discovery memuat search lebar dan lima kontrol ringkas. Form GET aktif mencari dengan `q` dan menggabungkan slug term kategori, metode, sertifikasi, serta lokasi dengan sort allowlist. Nilai valid tetap terpilih setelah submit; select aktif berwarna biru muda. Reset menuju archive tanpa parameter. Pilihan term berasal dari WordPress; jika lookup gagal, opsi umum tetap ada.
+- Dua section memakai latar putih/biru pucat dan grid tiga kolom di atas 1000px, dua kolom pada tablet, satu pada ≤640px. Breakpoint ini disimpulkan karena tidak ada referensi mobile.
+- `.training-card` reusable memiliki area gambar 4:5, pill metode, badge klasifikasi, judul/kategori/lokasi/tanggal dinamis, dan tautan detail. CSS menjadi fallback gambar; stylesheet kartu dipakai archive dan detail terkait.
+- Tiap section maksimal 12 training terbit per halaman dengan pagination sendiri: previous/next, jendela lima angka, penanda halaman aktif, ringkasan hasil, target minimal 44px yang membungkus pada layar sempit. State filter/halaman section lain bertahan; submit filter mereset dua counter.
+- Empty state halaman pertama menjelaskan hasil kosong/konflik sertifikasi. Halaman di luar rentang memberi tautan ke halaman pertama dengan filter tetap tanpa mengklaim total yang tidak pasti. Kontrol memiliki focus outline. Hero juga menaut Page request terbit bila ada.
+- Developer melaporkan Step 6.5 21/21 setelah koreksi manual ringkasan out-of-range dan Step 6.6 26/26 lulus, termasuk tanpa JavaScript dan tanpa regresi header/footer/mobile. Katalog kosong dan plain permalink kemudian diuji pada Phase 9; Codex tidak menguji browser.
 
-- The training archive uses the developer-supplied local photograph with a dark overlay and blue heading rule; the navy gradient remains its fallback. Step 8.4 reduced the hero height after returning the header to normal flow.
-- The discovery area mirrors the reference's wide search field and five compact controls. The active GET form searches by `q` and combines category, method, certification, and location term-slug filters with one allowlisted sort choice. Selected controls retain validated state after submission; active selects use a blue-tinted treatment. A visible reset link returns to the archive URL without catalog parameters. Taxonomy choices come from registered WordPress terms; missing or failed term lookups leave the generic option available.
-- Two catalog sections use separate white and pale-blue surfaces and a card grid with three columns above `1000px`, two through tablet widths, and one at `640px` or below. These breakpoints are inferred because no mobile reference was supplied.
-- `.training-card` is a reusable horizontal card with a `4:5` image area, method pill over the image, certification classification badge, dynamic title/category/location/date, and a detail link. Its image fallback is local CSS. The card stylesheet is loaded for both the archive and training singles so related cards can reuse it.
-- Each section shows up to 12 published trainings per page and has its own pagination control. The interface includes previous/next links, a bounded five-number window, a current-page indication, visible-result information, and 44px minimum link targets that wrap on narrow screens. Pagination preserves filters and the other section's page. Filter submission resets both page counters to 1.
-- Page-1 empty results show a relevant no-results or conflicting-certification message. An out-of-range page has a first-page recovery link that preserves active criteria; its summary avoids claiming an unreliable total. Focus outlines cover active controls, reset, pagination, and recovery links. Detail links use WordPress permalinks and open the single training template. The catalog hero also links to the published training-request Page when available.
+## Komponen detail pelatihan (Step 5.5)
 
-The developer reported Step 6.5 frontend checks passed 21/21 after manually correcting the out-of-range summary, and Step 6.6 functional/integration checks passed 26/26. The checks included no-JavaScript interaction and no observed header/footer/mobile-navigation regression. Fresh empty-catalog and plain-permalink behavior were later tested in Phase 9; no independent Codex browser test is claimed.
+Hero mengikuti Design1.2 dengan kolom teks/gambar membulat. Featured image dipakai bila ada, lalu gambar default lokal, lalu placeholder CSS. Banner sertifikat hanya dari `training_certificate`, bukan klaim tambahan. Strip fakta menampilkan tanggal/term yang tersedia; navigasi hanya menaut section berisi konten. Anchor dan grup kurikulum `<details>/<summary>` bekerja tanpa JavaScript; Step 8.5 menambah offset header dan chevron CSS.
 
-## Training detail components (Step 5.5)
+Artikel dan form enrollment aktif menjadi dua kolom desktop, satu pada ≤900px. Jadwal bergulir dalam region berlabel. CTA hero menuju sidebar; form POST satu tahap dengan nonce, judul kanonis read-only multiline, feedback sukses/error dismissible dan fokus terlihat. Foto default adalah ilustrasi umum, bukan dokumentasi pelatihan terkait. Proporsi/spacing adalah estimasi desktop; developer mengonfirmasi Step 8.5 27/27.
 
-- The single training hero follows Design1.2's text and rounded media columns. The existing featured image is used when present; otherwise the developer-supplied local default image appears, followed by a CSS placeholder if the file is absent. A certificate banner appears only from `training_certificate`, without adding a certification claim.
-- A light fact strip displays available dates and taxonomy labels. A horizontal section navigation links only to sections that have content. Native anchor jumps and `<details>/<summary>` curriculum groups work without JavaScript; Step 8.5 adds sticky-header offsets and a CSS chevron.
-- Area konten menempatkan artikel dan form enrollment aktif dalam dua kolom di desktop, lalu satu kolom pada `900px`. Tabel jadwal dapat digulir dalam region berlabel pada layar sempit. Related trainings memakai komponen kartu yang sama.
-- CTA hero menuju form enrollment di sidebar. Form satu tahap ini mengirim POST dengan nonce, menampilkan judul pelatihan kanonis dalam blok teks read-only multiline, serta feedback sukses/error. Notifikasi dapat ditutup dengan tombol yang memiliki label aksesibel dan fokus terlihat.
-- Foto default yang disediakan developer adalah ilustrasi umum, bukan dokumentasi pelatihan tersebut. Layout, tipografi, dan spacing tetap merupakan estimasi dari screenshot desktop; developer kemudian mengonfirmasi Step 8.5 lulus 27/27.
+## Antarmuka training request
 
-## Antarmuka training request (aktif pada Phase 7)
+Design1.3 hanya menampilkan tahap pertama: panel visual navy/biru di kiri, form putih di kanan, progress tiga bagian dengan bagian pertama hijau, judul/jumlah peserta berdampingan, perusahaan selebar panel, tombol Selanjutnya biru di kanan. Breadcrumb atau tahap lanjut tidak tampak pada referensi.
 
-- Design1.3 shows only step one: a navy/blue visual panel on the left and a white form panel on the right, a three-part progress bar with the first part green, the training title and participant count side by side, a full-width company field, and a blue Next button aligned right. No breadcrumb or later-step screens are visible.
-- The page uses `page-registration.php` as a selectable WordPress Page template. The Page slug remains `registration`, which also activates WordPress's slug template fallback. Its visitor-facing purpose is a training request with a free-text title, independent of a training ID, fixed page ID, or domain. Catalog and fallback navigation link to its published permalink when available.
-- Panel promosi memakai ilustrasi pekerja WebP lokal yang diberikan developer; gradasi navy dan cincin dekoratif tetap menjadi latar. Jika berkas gambar tidak tersedia, teks fallback tampil. Sumber dan hak redistribusi aset masih perlu dikonfirmasi sebelum submission.
-- Indikator tiga tahap memperlihatkan status aktif, selesai, dan belum aktif serta memperbarui `aria-current="step"`. Tahap kebutuhan dan kontak divalidasi sebelum maju; tombol Kembali mempertahankan input. Tahap konfirmasi menampilkan nilai aktual dengan `textContent`, sehingga markup input tidak dirender sebagai HTML. Fokus berpindah ke tahap aktif, termasuk setelah validasi gagal atau notifikasi ditutup. Koreksi fokus dismiss yang terakhir diterapkan manual oleh developer setelah static review ChatGPT.
-- Animasi masuk memakai fade dan pergeseran horizontal sekitar 10px selama 200ms, dengan arah yang mengikuti maju/kembali. Transisi progress halus; `prefers-reduced-motion: reduce` menonaktifkan animasi. Tanpa JavaScript, seluruh field kebutuhan/kontak dan tombol kirim tetap terlihat serta memakai validasi native browser.
-- Feedback sukses/error memiliki warna, teks, dan role yang sesuai. Tombol tutup hanya muncul dengan JavaScript dan tidak mereset input atau mengirim request. Input lama dari flash ditampilkan kembali setelah error, sedangkan hasil sukses memulai form kosong pada tahap pertama.
-- Panel bertumpuk pada `900px` dan field menjadi satu kolom pada `600px`. Pada Step 8.6 jarak dari navbar, tinggi minimum panel promosi, ukuran ilustrasi, ruang antarfield, dan jarak tombol dirapikan tanpa tinggi tetap pada shell; tinggi panel mengikuti isi tahap yang aktif. Di layar sempit ilustrasi diperkecil agar form lebih cepat terjangkau. Label tahap aktif pada teks ringkasan tetap tersedia untuk pembaca layar dan JavaScript, tetapi disembunyikan secara visual karena label yang sama sudah ada pada indikator tahap. Ringkasan konfirmasi membungkus nilai panjang dan mempertahankan baris pesan multiline. Notifikasi memiliki `scroll-margin-top` untuk header sticky dan Admin Bar; fokus dan reduced-motion tetap berlaku. Breakpoint dan ukuran ini adalah estimasi dari referensi desktop, bukan hasil browser test Step 8.6.
+`page-registration.php` adalah template Page yang dapat dipilih. Slug `registration` juga memicu fallback template WordPress. Tujuan halaman adalah request judul bebas tanpa training ID, Page ID/domain tetap; CTA katalog dan menu fallback memakai permalink Page terbit bila ada. Panel promosi memakai ilustrasi lokal, gradient navy, dan lingkaran dekoratif; teks fallback muncul jika file hilang. Izin aset belum jelas.
 
-Hasil 19/19 pada Step 5.8 menguji preview saat itu; kedua form telah diaktifkan sesudahnya. Developer mengonfirmasi Step 7.6 enrollment 26/26, Step 7.7 request 40/40 setelah koreksi fokus manual, dan Step 7.8 pengujian fungsional/keamanan 30/30. Pengujian ini tidak menghilangkan kebutuhan penyempurnaan responsif dan visual Phase 8 atau QA lebih luas pada Phase 9.
+Indikator tahap memperbarui `aria-current="step"`. Kebutuhan/kontak divalidasi sebelum maju, tombol Kembali mempertahankan input, konfirmasi memakai `textContent` agar markup input tidak dirender HTML. Fokus mengikuti tahap/validasi/notifikasi; koreksi fokus dismiss dibuat manual oleh developer setelah static review ChatGPT. Animasi masuk bergeser sekitar 10px selama 200ms sesuai arah, dengan reduced motion. Tanpa JavaScript semua field dan submit tampak dengan validasi native.
 
-Developer mengonfirmasi Step 8.2–8.3 lulus 25/25, Step 8.4 lulus 26/26, dan Step 8.5 lulus 27/27. Developer juga mengosongkan nilai default `training_certificate` pada dataset demo dan membersihkan metadata sementara pada record demo yang sudah diimpor dengan panduan ChatGPT; delapan pemeriksaan tambahan lulus. Field metadata tetap opsional, taxonomy sertifikasi dan banner kondisional tetap ada, dan jumlah training terbit tetap 27. Setelah perubahan CSS Step 8.6, developer mengonfirmasi 30/30 pemeriksaan Step 8.6 dan 27/27 pemeriksaan Step 8.7 lulus.
+Feedback memakai teks, warna, dan role; tombol tutup hanya muncul saat JavaScript aktif dan tidak mengubah input. Flash error memulihkan nilai, sukses memulai form kosong. Panel bertumpuk ≤900px dan field satu kolom ≤600px; Step 8.6 merapikan jarak/navbar/ilustrasi/tombol, menjaga tinggi panel mengikuti konten. Label tahap aktif tetap bagi pembaca layar dan JS tetapi disembunyikan visual saat redundan. Ringkasan membungkus teks panjang/multiline; notifikasi punya scroll margin untuk header/Admin Bar. Nilai breakpoint dari estimasi referensi desktop.
 
-## Assets and limits
+Step 5.8 19/19 menguji preview saat itu; kedua form baru aktif pada Phase 7. Developer kemudian mengonfirmasi enrollment Step 7.6 26/26, request Step 7.7 40/40 setelah koreksi fokus, dan Step 7.8 30/30. Pada Phase 8 developer mengonfirmasi Steps 8.2–8.3 25/25, 8.4 26/26, 8.5 27/27, koreksi metadata sertifikat tambahan 8/8, 8.6 30/30, dan 8.7 27/27. Developer mengosongkan default `training_certificate` dataset serta membersihkan metadata sementara pada data demo dengan panduan ChatGPT; taxonomy/banner kondisional tetap, jumlah training terbit saat itu 27.
 
-The three reference screenshots are local visual references only and are not page assets. Six developer-supplied WebP files were integrated in Steps 8.2–8.3; their origin and redistribution rights remain unconfirmed as detailed in `ASSET-AUDIT.md`. The footer labels reference information as unverified. System fonts and local SVG/CSS treatments remain in use. Exact spacing, colors, and font metrics remain estimates.
+## Aset dan batas visual
+
+Tiga PNG lokal hanya referensi, bukan aset halaman. Enam WebP yang diberikan developer diintegrasikan pada Steps 8.2–8.3, tetapi sumber dan hak redistribusi spesifik belum dikonfirmasi; lihat `ASSET-AUDIT.md`. Footer menandai informasi referensi sebagai belum terverifikasi. System font dan SVG/CSS lokal tetap digunakan. Spacing, warna, dan metrik font persis merupakan estimasi.

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Theme functions and definitions.
+ * Fungsi dan konfigurasi theme.
  *
  * @package Fresh_Consultant
  */

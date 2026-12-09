@@ -1,345 +1,263 @@
-# AI Usage Log
+# Catatan Penggunaan AI
 
-Work evidenced by the conversation or explicitly confirmed by the developer is recorded. Dates use Asia/Makassar. Planning review does not imply implementation or passing application tests. Earlier entries preserve their status at the time; the review confirmation below supersedes their pending planning-review status.
+Pekerjaan yang dicatat berasal dari percakapan atau konfirmasi eksplisit developer. Tanggal menggunakan zona Asia/Makassar. Review perencanaan tidak berarti implementasi atau kelulusan pengujian aplikasi. Status tiap entry dipertahankan sesuai bukti pada waktunya; pembaruan berikutnya melengkapi status yang dahulu masih pending.
 
-## Entry 1: Context alignment
+## Entry 1: Penyelarasan konteks
 
-- **Date:** 2026-12-08.
-- **Development phase:** Phase 1 — Requirement Analysis and System Design.
-- **AI tool:** Codex (current workspace assistant).
-- **Task:** Read root AGENTS.md, inspect the project structure, and explain development rules in Indonesian.
-- **AI contribution:** Read instructions and enumerated folders/files; summarized project goals, stack, responsibilities, modes, source/Git restrictions, and current phase; identified PNG versus WEBP filename discrepancy.
-- **Developer contribution:** Supplied project instructions/context and requested read-only inspection.
-- **Manual corrections:** Not yet reported or confirmed.
-- **Verification status:** File reading and structure inspection performed by AI. No application implementation or runtime testing performed. Developer review pending.
+- **Tanggal:** 2026-12-08.
+- **Tahap:** Phase 1 — Analisis Kebutuhan dan Desain Sistem.
+- **Alat AI:** Codex, asisten workspace saat itu.
+- **Tugas dan kontribusi Codex:** Membaca AGENTS.md, memeriksa struktur project, lalu menjelaskan aturan pengembangan dalam bahasa Indonesia. Codex merangkum tujuan, stack, pembagian tanggung jawab, mode kerja, batas perubahan source/Git, dan fase aktif; juga menemukan perbedaan nama ekstensi PNG dan WEBP.
+- **Developer:** Menyediakan instruksi dan konteks serta meminta pemeriksaan read-only.
+- **Koreksi manual:** Belum dilaporkan atau dikonfirmasi saat entry dibuat.
+- **Verifikasi saat itu:** Codex membaca file dan memeriksa struktur. Belum ada implementasi aplikasi atau pengujian runtime; review developer masih pending.
 
-## Entry 2: Planning documentation and visual audit
+## Entry 2: Dokumen perencanaan dan audit visual
 
-- **Date:** 2026-12-08.
-- **Development phase:** Phase 1 — Requirement Analysis and System Design.
-- **AI tool:** Codex (current workspace assistant).
-- **Task:** Analyze the supplied Phase 1 brief and designs; create five English technical planning documents.
-- **AI contribution:** Visually inspected all three local reference PNGs; inventoried available/missing assets; drafted REQUIREMENTS.md, ARCHITECTURE.md, ACCEPTANCE-CRITERIA.md, ASSET-AUDIT.md, and this log. Distinguished developer-reported company requirements, developer scope, observed design details, and proposed behavior. Proposed simple metadata formats, query state, form rules, private storage, and security/test criteria.
-- **Developer contribution:** Supplied the technical-test constraints, functional scope, CPT/taxonomy/meta names, architecture direction, environment plan, and explicit documentation-only authorization. No developer implementation/review/testing is inferred.
-- **Manual corrections:** Not yet performed or reported. AI-authored proposals remain pending developer review.
-- **Verification status:** AI performed visual inspection, workspace asset inventory, and document existence/content checks. No theme/plugin implementation, WordPress installation, runtime/security/responsive testing, or developer acceptance has occurred. Checklist items are pending.
+- **Tanggal:** 2026-12-08.
+- **Tahap:** Phase 1 — Analisis Kebutuhan dan Desain Sistem.
+- **Alat AI:** Codex.
+- **Kontribusi Codex:** Memeriksa ketiga PNG referensi secara visual, menginventaris aset tersedia/hilang, dan menyusun REQUIREMENTS.md, ARCHITECTURE.md, ACCEPTANCE-CRITERIA.md, ASSET-AUDIT.md, serta catatan ini. Codex membedakan requirement perusahaan yang dilaporkan developer, scope developer, observasi desain, dan usulan perilaku. Usulannya mencakup format metadata sederhana, state query, aturan form, penyimpanan privat, keamanan, dan pengujian.
+- **Developer:** Menyediakan batas technical test, scope fungsi, nama CPT/taxonomy/meta, arah arsitektur, rencana environment, dan izin khusus dokumentasi. Implementasi atau pengujian developer tidak disimpulkan dari permintaan itu.
+- **Koreksi manual dan verifikasi saat itu:** Belum ada koreksi yang dilaporkan. Codex memeriksa gambar, inventaris workspace, dan isi dokumen; belum ada theme/plugin, instalasi WordPress, atau pengujian runtime, keamanan, dan responsivitas. Checklist masih pending.
 
-## ChatGPT planning provenance
+## Asal panduan perencanaan ChatGPT
 
-Confirmed by the developer on 2026-12-08; the dates of the original assistance were not supplied.
+Dikonfirmasi developer pada 2026-12-08; tanggal bantuan awal tidak diberikan. ChatGPT membantu pembelajaran dasar WordPress, analisis requirement/desain, arsitektur, model data, pilihan stack, roadmap, pembagian tanggung jawab manusia–AI, penyusunan instruksi AGENTS.md, dan review dokumen Phase 1. Developer mengonfirmasi bantuan tersebut serta menyetujui keputusan aset, penamaan, arsitektur, validasi, dan keamanan. Konfirmasi ini tidak berarti ChatGPT mengubah source secara langsung atau menjalankan aplikasi. Implementasi, koreksi manual, dan pengujian aplikasi belum terbukti pada tahap tersebut.
 
-- **AI tool:** ChatGPT.
-- **Contribution category:** AI-assisted learning, guidance, planning, and review.
-- **Confirmed assistance:** WordPress fundamentals; requirement analysis; design analysis; system architecture and data model; tech stack selection; development roadmap; human–AI responsibility allocation; drafting AGENTS.md instructions; and review of Phase 1 documentation.
-- **Developer contribution:** Confirmed the assistance and approved Phase 1 planning with the asset, naming, architecture, validation, and security decisions documented in this update.
-- **Implementation/testing:** No ChatGPT source code implementation or runtime testing is claimed. Manual source implementation, manual corrections, and application testing are not established by this confirmation.
+## Entry 3: Finalisasi review Phase 1
 
-## Entry 3: Phase 1 review finalization
+- **Tanggal:** 2026-12-08.
+- **Tahap:** Phase 1.
+- **Kategori:** Dokumentasi yang diubah Codex berdasarkan keputusan developer; tidak ada implementasi source aplikasi.
+- **Kontribusi Codex:** Memperbarui AGENTS.md dan lima dokumen perencanaan agar sesuai nama PNG, penamaan `fresh-training-core`, kebijakan aset sementara, arsitektur yang direview, serta asal panduan ChatGPT.
+- **Developer:** Mereview perencanaan dengan bantuan ChatGPT, mengonfirmasi keputusan, dan mengizinkan finalisasi dokumentasi saja. Tidak ada koreksi source manual yang dilaporkan untuk tugas ini.
+- **Verifikasi saat itu:** Konsistensi dokumen dan keberadaan referensi diperiksa. Semua acceptance checklist aplikasi masih pending; belum ada instalasi WordPress, pembuatan theme/plugin, pengujian runtime, atau commit oleh Codex. Phase 2 belum dimulai.
 
-- **Date:** 2026-12-08.
-- **Development phase:** Phase 1 — Requirement Analysis and System Design.
-- **AI tool:** Codex (current workspace assistant).
-- **Contribution category:** AI-generated documentation edits based on developer-confirmed decisions; no application source implementation.
-- **Task and files:** Updated AGENTS.md and all five planning documents under docs/ to align PNG reference names, `fresh-training-core` naming, approved temporary assets, reviewed architecture, and confirmed ChatGPT provenance.
-- **Developer contribution:** Reviewed planning with ChatGPT assistance, confirmed decisions, and authorized documentation-only finalization.
-- **Manual corrections:** No manual source corrections reported in this task.
-- **Verification status:** Documentation consistency and reference-file checks only. All application acceptance checkboxes remain pending. No WordPress installation, theme/plugin creation, runtime testing, or Git commit performed. Phase 2 has not started.
+## Entry 4: Implementasi footer bersama
 
-## Entry 4: Shared footer implementation
+- **Tanggal:** 2026-12-08; Phase 3 Step 3.7.
+- **Kategori:** Implementasi langsung oleh Codex.
+- **Kontribusi Codex:** Memeriksa tiga PNG, membuat `theme/fresh-consultant/footer.php`, mengganti pemanggilan footer di `index.php`, serta menambahkan CSS footer responsif terarah ke `assets/css/main.css`. Logo memakai teks nama situs WordPress, menu footer hanya tampil bila dikonfigurasi, dan ikon informasi memakai SVG inline. Detail alamat, sertifikasi, serta kontak diberi penanda sementara; tautan sosial dan badge tanpa tujuan/klaim terverifikasi dihilangkan. Tidak memakai aset eksternal.
+- **Developer:** Menyediakan foundation theme, header/navigasi, environment LocalWP, dan permintaan implementasi terbatas. Review serta koreksi manual masih pending saat itu.
+- **Verifikasi saat itu:** Pemeriksaan struktur statis dan PHP lint dicatat pada respons tugas. Codex belum menguji browser atau runtime WordPress.
 
-- **Date:** 2026-12-08.
-- **Development phase:** Phase 3, Step 3.7 — Custom Theme Foundation.
-- **AI tool:** Codex (current workspace assistant).
-- **Contribution category:** AI-generated implementation.
-- **Task and files:** Visually inspected all three PNG references; created `theme/fresh-consultant/footer.php`; changed only the footer call in `index.php`; appended scoped responsive footer styles to `assets/css/main.css`.
-- **Implementation decisions:** Used the WordPress site name as a text logo, the registered footer menu only when assigned, an inline SVG information icon, and explicit temporary text for unverified address, certification, and contact details. Omitted social links and badges because destinations and claims are unverified. No external assets were used.
-- **Developer contribution:** Supplied the theme foundation, header/navigation, LocalWP environment, and this scoped implementation request. Developer review and manual correction are pending.
-- **Verification status:** Static structure and PHP lint results are recorded in the task response. Browser and WordPress runtime testing have not been performed by AI.
+## Entry 5: Template 404
 
-## Entry 5: Basic 404 page template
+- **Tanggal:** 2026-12-08; Phase 3 Step 3.8.
+- **Kategori:** Implementasi langsung oleh Codex.
+- **Kontribusi Codex:** Membuat `404.php` dan CSS 404 terarah pada `main.css`. Template memakai header/footer bersama, teks pengunjung berbahasa Indonesia, URL beranda dinamis, tanpa aset eksternal; status HTTP tetap ditangani WordPress Core.
+- **Developer:** Menyediakan foundation dan permintaan terbatas. `page.php` dilaporkan dibuat developer, tetapi belum ada pada workspace yang diperiksa saat itu dan tidak diubah Codex. Review/koreksi manual masih pending.
+- **Verifikasi saat itu:** PHP lint dan pemeriksaan statis dicatat pada respons tugas; Codex belum menguji browser/runtime.
 
-- **Date:** 2026-12-08.
-- **Development phase:** Phase 3, Step 3.8 — Basic Page Templates.
-- **AI tool:** Codex (current workspace assistant).
-- **Contribution category:** AI-generated implementation.
-- **Task and files:** Created `theme/fresh-consultant/404.php` and appended scoped 404 styles to `theme/fresh-consultant/assets/css/main.css`.
-- **Implementation decisions:** Used shared header and footer templates, Indonesian visitor copy, a dynamically generated home URL, and no external assets. HTTP status remains under WordPress Core control.
-- **Developer contribution:** Supplied the theme foundation and scoped request. Developer review and manual correction are pending. A developer-created `page.php` was reported but was not present in the inspected workspace; it was not changed.
-- **Verification status:** PHP lint and static checks are recorded in the task response. Browser and WordPress runtime testing have not been performed by AI.
+## Entry 6: Ringkasan kontribusi Phase 2 dan 3
 
-## Entry 6: Phase 2 and Phase 3 contribution summary
+- **Tanggal pencatatan:** 2026-12-08; tanggal masing-masing pekerjaan tidak diberikan.
+- **Dasar atribusi:** Konfirmasi developer dalam permintaan finalisasi dokumentasi Phase 3, ditambah pekerjaan Codex pada Entry 4–5. Tidak berarti setiap tindakan developer diverifikasi secara independen.
 
-- **Date recorded:** 2026-12-08 (Asia/Makassar). The dates of individual setup and implementation steps were not supplied.
-- **Scope:** Phase 2 — Development Environment and Git Setup; Phase 3 — Custom Theme Foundation.
-- **Source of attribution:** Developer confirmation in the Phase 3 documentation finalization request, supplemented by the Codex work recorded in Entries 4–5. This entry updates the project record without claiming independent verification of every developer action.
+### Implementasi dan operasi manual developer
 
-### Manual implementation and operations by the developer
+- Menginstal dan mengonfigurasi LocalWP, membuat situs WordPress, memperbaiki kendala router LocalWP, serta menyiapkan workspace dan directory junction.
+- Menginisialisasi Git, membuat repository GitHub, dan melakukan initial push. Codex tidak melakukan operasi Git tersebut.
+- Membuat struktur Classic Theme, metadata theme, `index.php`, `functions.php`, setup, dan enqueue dengan contoh/panduan ChatGPT. Ini implementasi manual developer yang dibantu AI, bukan karya mandiri sepenuhnya.
+- Membuat `header.php`, navbar, dan `page.php` dengan panduan ChatGPT; mengatur menu melalui WordPress Admin.
+- Melakukan browser testing dan PHP lint menurut konfirmasi developer. Halaman, perintah, hasil, viewport, dan koreksi spesifik belum diberikan saat entry ini dibuat, sehingga belum dicatat sebagai lulus acceptance.
 
-- Installed and configured LocalWP, created the WordPress site, troubleshot the LocalWP router, and prepared the workspace and directory junction.
-- Initialized Git, created the GitHub repository, and performed the initial push. These were developer operations; Codex did not perform Git writes.
-- Created the custom Classic Theme structure. Implemented theme metadata, `index.php`, `functions.php`, theme setup, and asset enqueue logic using ChatGPT examples and guidance. These are developer-applied, AI-assisted implementations, not fully independent manual implementations.
-- Implemented `header.php`, the navigation bar, and `page.php` with ChatGPT guidance. Configured the navigation menu in WordPress Admin.
-- Performed browser testing and PHP lint, as confirmed by the developer. Specific tested pages, commands, results, viewport sizes, and fixes were not supplied, so no pass result or application acceptance is recorded here.
+### Panduan ChatGPT dan implementasi Codex
 
-### AI-assisted guidance by ChatGPT
+ChatGPT memandu setup environment, menjelaskan konsep WordPress melalui contoh kode, membantu troubleshooting working directory WP-CLI, masalah static analysis VS Code, dan rendering `index.php` yang terduplikasi. ChatGPT juga memandu foundation/header/navbar/page, menyusun prompt footer/404, acceptance criteria, serta panduan uji. Developer menerapkan contoh itu; ChatGPT tidak diklaim mengubah source langsung.
 
-- Guided environment setup and explained WordPress concepts with example code.
-- Helped troubleshoot the WP-CLI working directory and identify a VS Code static analysis issue and duplicate `index.php` rendering.
-- Guided implementation of the theme foundation, header, navigation bar, and `page.php`; drafted the footer and 404 implementation prompts, acceptance criteria, and testing guidance.
-- ChatGPT provided guidance and examples; the developer applied the theme foundation and developer-owned components. This record does not attribute those source edits to direct ChatGPT file modification.
+Codex mengimplementasikan footer bersama, integrasinya, CSS responsif, template 404, CSS terkait, serta catatan AI. Detail dan verifikasi statis/PHP lint ada pada Entry 4–5. Codex tidak melakukan browser/runtime testing untuk pekerjaan tersebut.
 
-### AI-generated implementation by Codex
+### Batas koreksi dan verifikasi saat itu
 
-- Implemented the shared `footer.php`, integrated it through `index.php`, and added scoped responsive footer CSS.
-- Implemented `404.php` and its scoped responsive CSS.
-- Authored and updated AI usage documentation. Entries 4–5 contain the implementation details and the PHP lint/static checks Codex actually ran. Codex did not run browser or WordPress runtime tests for those entries.
+Troubleshooting dan identifikasi masalah oleh developer dikonfirmasi, tetapi koreksi kode spesifik beserta penulisnya belum dijelaskan; tidak ada koreksi yang dikarang. `page.php` sudah ada saat inventaris entry ini, sedangkan Entry 5 mencatat ketiadaannya pada pemeriksaan lebih awal. Laporan aktivitas browser dan lint developer belum mencakup hasil rinci.
 
-### Manual corrections and verification limits
+## Entry 7: Seeding data demo Phase 4
 
-- Developer troubleshooting and issue identification are confirmed, but exact manual code corrections and their authorship were not specified. No specific correction is claimed.
-- `page.php` is present in the current workspace inventory. Entry 5 records that it was absent during that earlier inspection; it does not describe its current state.
-- Developer-reported browser testing and PHP lint are recorded as activities only. Their outcomes require the developer's test notes or a new verification run before being reported as passing.
+- **Tanggal:** 2026-12-09; Phase 4 Step 4.7.
+- **Kategori:** Implementasi dan dokumentasi oleh Codex.
+- **Kontribusi Codex:** Memeriksa plugin serta dokumen perencanaan aktual, lalu membuat `demo-data/trainings.php`, `demo-data/seed.php`, `demo-data/README.md`, dan memperbarui catatan ini.
+- **Developer:** Sudah membuat plugin, CPT `training`, taxonomy, Meta Box native, Post Meta, validasi sertifikasi REST, dan satu pelatihan manual terbit menurut permintaan. Review dan eksekusi seeder belum dilakukan saat itu.
+- **Verifikasi dan batas saat itu:** PHP lint serta pemeriksaan dataset statis ada pada respons tugas. Codex tidak menjalankan seeder, mengubah database, atau mengklaim hasil runtime. Dua belas record per status sertifikasi belum memenuhi kriteria minimal 13 untuk menguji halaman kedua.
 
-## Entry 7: Phase 4 demo data seeding
+## Entry 8: Layanan import demo bersama dan antarmuka Admin
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 4, Step 4.7 — Data Model and Admin Management.
-- **Contribution category:** AI-generated implementation and documentation.
-- **AI tool:** Codex (current workspace assistant).
-- **Task and files:** Inspected the actual companion plugin and planning documents; authored `demo-data/trainings.php`, `demo-data/seed.php`, and `demo-data/README.md`; updated this log.
-- **Developer contribution:** Implemented the plugin, training CPT, taxonomies, native meta boxes, post meta handling, REST certification validation, and one manually published training, as reported in the task request. Developer review and seeder execution are pending.
-- **Verification status:** PHP lint and static dataset checks are reported in the task response. Codex did not execute the seeder or change a WordPress database. No browser/runtime outcome is claimed.
-- **Known limitation:** The requested 12 records per certification status do not meet the catalog acceptance criterion of at least 13 per status for page-2 testing.
+- **Tanggal:** 2026-12-09; pengembangan Step 4.7.
+- **Kategori:** Implementasi dan dokumentasi oleh Codex.
+- **Kontribusi Codex:** Memindahkan dataset kanonis ke plugin, menambahkannya menjadi 26 record, membuat layanan import bersama dan halaman Tools, menyederhanakan `demo-data/seed.php` menjadi wrapper WP-CLI, mempertahankan jalur dataset kompatibilitas, serta memperbarui README dan catatan ini.
+- **Developer:** Meminta import satu klik bagi reviewer sambil mempertahankan CPT, taxonomy, Meta Box, dan validasi milik developer. Review/runtime test masih pending saat itu.
+- **Verifikasi dan batas saat itu:** PHP lint/pemeriksaan statis dicatat pada respons. Codex tidak menjalankan import, menggunakan Admin, atau mengubah database. Post demo lengkap yang sudah ada dilewati meskipun diedit atau dipindah ke Trash; record tidak lengkap dan lock import yang tertinggal memerlukan review/pemulihan Admin.
 
-## Entry 8: Shared demo import and WordPress Admin interface
+## Entry 9: Koreksi akhir seeder
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 4, Step 4.7 enhancement.
-- **Contribution category:** AI-generated implementation and documentation.
-- **AI tool:** Codex (current workspace assistant).
-- **Task and files:** Moved the canonical dataset into the companion plugin, expanded it to 26 records, added a shared demo import service and a Tools admin page, reduced `demo-data/seed.php` to a WP-CLI wrapper, kept a compatibility dataset entry point, and updated `demo-data/README.md` and this log.
-- **Developer contribution:** Requested reviewer-friendly one-click import and preservation of developer-owned CPT, taxonomy, Meta Box, and validation code. Developer review and runtime testing are pending.
-- **Verification status:** PHP lint and static checks are reported in the task response. Codex did not execute an import, alter the database, use WordPress Admin, or claim runtime acceptance.
-- **Known limits:** Existing completed demo posts are skipped even if manually edited or moved to Trash. Incomplete records and an abandoned import lock need deliberate administrator review and recovery.
+- **Tanggal:** 2026-12-09; review akhir Step 4.7.
+- **Kategori:** Koreksi implementasi dan dokumentasi oleh Codex setelah review developer dengan bantuan ChatGPT.
+- **Kontribusi Codex:** Membatasi `includes/demo-admin.php` ke POST; mengganti option lock dengan named lock MySQL/MariaDB milik koneksi pada `includes/demo-seeder.php`; memetakan slug metode secara eksplisit pada dataset; memperbarui README dan catatan ini.
+- **Developer dan ChatGPT:** Review bersama menemukan kebutuhan penegakan POST, lock atomik, dan konsistensi slug. Pengujian runtime masih pending pada saat entry.
+- **Verifikasi dan batas saat itu:** PHP lint/review statis ada pada respons. Codex tidak menjalankan import/database. Reconnect database saat satu record diproses dapat melepas lock dan meninggalkan draft parsial; ownership diperiksa sebelum tiap record dan release, tetapi import terputus tetap perlu ditinjau.
 
-## Entry 9: Final seeder corrections
+## Entry 10: Review Phase 3–4 dan hasil uji terkonfirmasi
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 4, Step 4.7 final review.
-- **Contribution category:** AI-generated implementation correction and documentation.
-- **AI tool:** Codex (current workspace assistant).
-- **Task and files:** Added POST-only handling to `includes/demo-admin.php`; replaced the option-based import lock with a MySQL/MariaDB connection-owned named lock in `includes/demo-seeder.php`; mapped method slugs explicitly in the canonical dataset; updated `demo-data/README.md` and this log.
-- **Developer contribution:** Reviewed the prior implementation with ChatGPT assistance and requested three corrections identified through that review: HTTP POST enforcement, atomic import locking, and method slug consistency. Runtime verification was pending at the time of this entry.
-- **Verification status:** PHP lint and static review are reported in the task response. Codex did not run an import or alter the database.
-- **Known limit:** Database reconnect during one record can release the named lock and leave a partial draft. Ownership is checked before each record and before release; interrupted imports still require review.
+- **Tanggal pencatatan:** 2026-12-09; tanggal uji per langkah tidak diberikan.
+- **Dasar:** Konfirmasi developer pada permintaan Step 4.9, pemeriksaan source, dan commit lokal `930eb50` (`feat: implement custom WordPress theme foundation`). Hasil uji di bawah berasal dari developer, tidak dijalankan ulang Codex.
 
-## Entry 10: Phase 3 and Phase 4 review and confirmed testing
+### Status Phase 3
 
-- **Date recorded:** 2026-12-09 (Asia/Makassar). Individual test dates were not supplied.
-- **Development phases:** Phase 3 — Custom Theme Foundation; Phase 4 — Data Model and Admin Management.
-- **Evidence:** Developer confirmation in the Step 4.9 documentation request; current theme/plugin source inspection; local Git commit `930eb50` (`feat: implement custom WordPress theme foundation`). The test results below are developer-reported, not tests rerun by Codex in this documentation task.
+Developer membuat foundation Classic Theme, metadata, index/functions/setup/enqueue, header/navbar, dan page dengan panduan serta contoh ChatGPT; juga mengatur menu dan melaporkan browser testing/PHP lint. Kode berdasarkan contoh AI tetap diatribusikan sebagai implementasi manual dengan panduan AI. Codex membuat footer, 404, dan CSS terarah sebagaimana Entry 4–5. Developer kemudian mereview pekerjaan Phase 3, tetapi detail halaman, viewport, temuan, atau koreksi manual tidak diberikan. Developer membuat commit `930eb50`; Codex tidak melakukan commit/push. Commit ini membuktikan snapshot foundation, bukan seluruh acceptance test.
 
-### Phase 3 status
+### Atribusi implementasi Phase 4
 
-- **Manual implementation with AI-assisted guidance:** The developer built the Classic Theme foundation, metadata, `index.php`, `functions.php`, setup and enqueue code, header, navigation, and `page.php` using ChatGPT guidance and example code. The developer configured navigation and reported browser testing and PHP lint. This is developer-applied, AI-assisted work; example-derived code is not described as fully independent implementation.
-- **AI-generated implementation:** Codex implemented the shared footer, 404 template, and their scoped CSS as recorded in Entries 4–5. The developer subsequently reviewed the Phase 3 work; the exact review findings, browser pages, viewport sizes, and any manual source corrections were not supplied.
-- **Version control:** The developer made Phase 3 commit `930eb50`. Codex did not make the commit or push. The commit verifies a theme foundation snapshot, not passing acceptance tests for every theme page.
-- **Verification limit:** Earlier Entry 6 accurately recorded the evidence available at that time. This update confirms that developer review and testing occurred, but does not turn unspecified browser checks into a detailed pass claim.
+Developer secara manual, dengan panduan/contoh ChatGPT, menginisialisasi `fresh-training-core`; mendaftarkan CPT `training`, hook aktivasi/deaktivasi, empat taxonomy, term; membuat Meta Box dengan delapan field, penyimpanan/sanitasi/validasi Post Meta dan tanggal, nonce/capability check, guard autosave/revision, aturan sertifikasi REST, serta pembatasan Quick Edit. ChatGPT menjelaskan API/konsep WordPress, menyusun prompt/uji, dan melakukan static review seeder yang menemukan tiga koreksi Entry 9. Codex membuat dataset, wrapper WP-CLI, layanan import, halaman Admin, perluasan 26 record, penegakan POST, named lock, pemetaan slug, dan dokumentasi. Tidak ada koreksi source seeder oleh developer yang diidentifikasi; label term Offline boleh diubah developer melalui Admin, tetapi tidak diklaim sudah dilakukan.
 
-### Phase 4 implementation attribution
+### Pengujian manual yang dikonfirmasi developer
 
-- **Manual implementation with AI-assisted guidance:** The developer initialized `fresh-training-core`; registered the `training` CPT, activation/deactivation hooks, and four taxonomies; created and managed taxonomy terms; implemented the native Meta Box with eight fields, post meta storage, sanitization, date validation, nonce and capability checks, autosave/revision guards, the REST single-certification rule, and Quick Edit certification restrictions. ChatGPT supplied WordPress explanations, example code, architecture and security guidance. The developer applied and integrated that guidance; these source edits are not attributed to direct ChatGPT file modification.
-- **AI-assisted guidance and review:** ChatGPT explained CPTs, taxonomies, Post Meta, Meta Boxes, hooks, and WordPress APIs; drafted Codex prompts and testing guidance; and performed static seeder review. Its review identified the POST enforcement, atomic lock, and method slug corrections in Entry 9.
-- **AI-generated implementation:** Codex authored the dummy dataset, WP-CLI wrapper, shared import service, Tools one-click import page, 26-record expansion, POST enforcement, database named lock, explicit method slug mapping, and seeder usage documentation, as detailed in Entries 7–9.
-- **Manual corrections:** The developer's term creation/management and integration work are confirmed. No specific developer-authored source correction to Codex's seeder was identified; Entry 9 corrections were implemented by Codex following the developer's ChatGPT-assisted review. The existing Offline term label may be adjusted by the developer in Admin, but that change is not claimed as completed.
-
-### Developer-confirmed manual testing
-
-| Area | Confirmed result |
+| Area | Hasil |
 | --- | --- |
-| First WP-CLI demo import | 26 created, 0 skipped, 0 failed |
-| Subsequent WordPress Admin import | 0 created, 26 skipped, 0 failed |
-| Training CRUD and integration | Create, frontend read, title update, taxonomy update, metadata update, move to Trash, restore, and permanent delete: passed |
-| PHP lint | 10 of 10 PHP files passed, per developer report |
-| Plugin activation and taxonomy consistency | Passed, per developer report |
-| Final integration checklist | 12 of 12 passed, per developer report; checklist item details were not supplied |
+| Import demo pertama melalui WP-CLI | 26 created, 0 skipped, 0 failed |
+| Import ulang melalui WordPress Admin | 0 created, 26 skipped, 0 failed |
+| CRUD dan integrasi pelatihan | Create, read frontend, update judul/taxonomy/metadata, Trash, Restore, dan hapus permanen: lulus |
+| PHP lint | 10/10 file PHP lulus menurut developer |
+| Aktivasi plugin dan konsistensi taxonomy | Lulus menurut developer |
+| Checklist integrasi akhir | 12/12 lulus menurut developer; rincian tiap butir belum diberikan |
 
-The two completed import runs demonstrate **sequential idempotency for existing complete demo records**. They do not establish concurrent-import safety or behavior on a fresh reviewer installation. Codex did not run either import in this documentation task.
+Dua import berurutan membuktikan idempotency berurutan untuk demo lengkap yang ada, bukan keamanan import concurrent atau hasil pada instalasi reviewer baru. Codex tidak menjalankan import pada tugas dokumentasi ini.
 
-### Developer-confirmed database snapshot
+### Snapshot database yang dilaporkan developer
 
-- Published training: **27** total — **1 manual** and **26 demo**.
-- Certification status: **14 Sertifikasi** and **13 Nonsertifikasi**.
-- Method terms: **12 Offline**, **8 Online**, and **7 Hybrid**.
-- `fresh-training-core` active at version **1.0.0**.
+Total **27 training terbit**: 1 manual dan 26 demo; **14 Sertifikasi**, **13 Nonsertifikasi**; metode **12 Offline**, **8 Online**, **7 Hybrid**. Plugin `fresh-training-core` aktif versi **1.0.0**. Ini snapshot yang dilaporkan, bukan query langsung oleh Codex. Dua puluh enam record demo memenuhi minimal 13 per status untuk rencana pagination 12 item; pagination katalog belum diklaim diuji dalam entry ini.
 
-These are a reported snapshot after integration testing, not live counts independently queried by Codex. The 26 demo records provide at least 13 per certification status for the planned 12-item pagination test; catalog pagination itself is not claimed as tested here.
+### QA Phase 9 yang masih pending saat Entry 10
 
-### Pending Phase 9 quality assurance
+Import concurrent, negative capability, nonce invalid, penolakan metode HTTP 405, import pertama melalui dashboard pada WordPress kosong, kompatibilitas environment reviewer, validasi sertifikasi di luar REST, serta pengujian ulang tanggal/feedback Admin. Tidak ada klaim bahwa semua mekanisme keamanan atau acceptance criteria sudah lulus pada waktu itu.
+## Entry 11: Fondasi design system Phase 5
 
-- Concurrent demo imports; negative capability checks; invalid nonce rejection; and HTTP method rejection with status 405.
-- First-time dashboard import on an empty WordPress installation and compatibility in the reviewer's environment.
-- Certification validation paths outside the REST API.
-- Recheck date validation and administrator feedback for invalid input.
+- **Tanggal:** 2026-12-09; Phase 5 Step 5.1.
+- **Kategori:** CSS dan dokumentasi yang dibuat Codex.
+- **Kontribusi Codex:** Memeriksa tiga PNG, dokumen project, dan source theme; menambahkan token global serta style reusable yang terarah pada `theme/fresh-consultant/assets/css/main.css`, membuat `docs/DESIGN-SYSTEM.md`, dan memperbarui catatan ini.
+- **Developer:** Menyediakan scope dan foundation. Developer kemudian mengonfirmasi 10/10 pemeriksaan regresi browser manual lulus, termasuk desktop dan viewport mobile 393 × 852; rincian tiap butir tidak diberikan.
+- **Verifikasi dan batas:** Review CSS/source statis serta diff tercatat pada respons tugas. Codex tidak menjalankan browser, viewport responsif, atau runtime WordPress. Warna, spacing, dan ukuran font merupakan estimasi screenshot; tidak ada aset/font eksternal yang diunduh.
 
-No claim is made that all security mechanisms have been tested or that the pending acceptance criteria have passed.
+## Entry 12: Header dan navigasi bersama Phase 5
 
-## Entry 11: Phase 5 design system foundation
+- **Tanggal:** 2026-12-09; Step 5.2.
+- **Kategori:** Implementasi dan dokumentasi oleh Codex atas foundation developer.
+- **Kontribusi Codex:** Memeriksa referensi/source; memperbarui `header.php` untuk branding yang di-escape, fallback menu primary, dan tombol mobile; menyesuaikan `main.css` untuk header/menu dan layout sempit; membuat interaksi pada `main.js`; memperbarui DESIGN-SYSTEM.md dan log ini.
+- **Developer:** Membuat header/menu awal serta mengonfirmasi uji Step 5.1. Developer kemudian melaporkan 16/16 pemeriksaan manual Step 5.2 lulus; rincian per butir tidak diberikan.
+- **Verifikasi dan batas saat itu:** `php -l` pada header, review CSS/source/diff lulus. `node --check` tidak dapat dijalankan karena Node.js tidak tersedia. Codex tidak menguji browser atau mengubah menu WordPress. Tujuan kontak dan aset brand tambahan belum terverifikasi; CTA kontak/search dari referensi ditunda. Warna/dimensi merupakan estimasi.
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 5, Step 5.1 — Design System and Global Styling.
-- **Contribution category:** AI-generated CSS and documentation.
-- **AI tool:** Codex (current workspace assistant).
-- **Task and files:** Visually inspected all three local reference PNGs, read the project documents and current theme source, added global tokens and narrowly scoped reusable styles to `theme/fresh-consultant/assets/css/main.css`, created `docs/DESIGN-SYSTEM.md`, and updated this log.
-- **Developer contribution:** Supplied the phase scope and existing theme/plugin foundation. The developer later confirmed manual browser regression testing with 10/10 checks passed, including desktop and a 393 × 852 mobile viewport. Individual check descriptions were not supplied.
-- **Verification status:** Static CSS/source review and diff checks are reported in the task response. No browser, responsive viewport, or WordPress runtime test was performed by Codex.
-- **Limits:** Chosen colors, spacing, and type sizes are estimates from screenshots; no external assets or fonts were acquired.
+## Entry 13: Fondasi kartu pelatihan
 
-## Entry 12: Phase 5 shared header and navigation
+- **Tanggal pencatatan:** 2026-12-09; Step 5.3.
+- **Kategori:** Implementasi manual developer dengan panduan ChatGPT.
+- **Developer:** Menulis `template-parts/training-card.php` yang mengambil judul, permalink, thumbnail/fallback, empat taxonomy, dan tanggal, dengan output kondisional serta escaping. PHP lint dikonfirmasi lulus. Codex tidak membuat kartu awal atau menjalankan ulang lint saat itu.
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 5, Step 5.2 — Header and Navigation Finalization.
-- **Contribution category:** AI-generated implementation and documentation.
-- **AI tool:** Codex (current workspace assistant).
-- **Task and files:** Visually reviewed the three local references and existing theme files; updated `header.php` for escaped branding, an explicit primary menu fallback, and a mobile navigation button; updated `assets/css/main.css` for shared header styling, mobile navigation, and narrow fallback-page/footer layout corrections; implemented the menu interaction in `assets/js/main.js`; updated `docs/DESIGN-SYSTEM.md` and this log.
-- **Developer contribution:** Implemented the original header and menu integration and confirmed the Step 5.1 browser regression result above. The developer later confirmed 16/16 Step 5.2 manual header/navigation checks passed. Check-by-check details were not supplied.
-- **Verification status:** `php -l` passed for `header.php`; static CSS/source and diff checks passed. A JavaScript syntax check could not run because Node.js was not available in the current shell. Codex did not test these changes in a browser or modify WordPress menu settings.
-- **Limits:** No verified contact destination or additional brand assets were supplied, so the reference contact CTA and search action remain deferred. Header colors and dimensions are visual estimates.
+## Entry 14: Tampilan katalog pelatihan
 
-## Entry 13: Phase 5 training card foundation
+- **Tanggal:** 2026-12-09; Step 5.4.
+- **Kategori:** Implementasi frontend dan dokumentasi oleh Codex; penyempurnaan komponen awal developer.
+- **Kontribusi Codex:** Memeriksa desain/dokumen/source; membuat `archive-training.php` dan `assets/css/catalog.css`, memperbarui `inc/enqueue.php`, serta menyempurnakan `template-parts/training-card.php` untuk tanggal Indonesia yang ketat, data layout, alternatif thumbnail, badge, dan aksi detail aksesibel. DESIGN-SYSTEM.md dan log ini ikut diperbarui.
+- **Developer:** Menyediakan kartu awal dan hasil lint/Step 5.2. Developer kemudian mengonfirmasi 16/16 uji katalog lulus: 12 sertifikasi dan 12 nonsertifikasi tampil, serta PHP lint pada archive/card/enqueue lulus. Langkah uji individual tidak diberikan.
+- **Status/batas saat itu:** Search, taxonomy filter, sort, dan independent pagination masih pekerjaan Phase 6; kontrol terlihat sebagai preview disabled, tanpa tautan pagination, dengan 12 post terbaru tiap section. Detail khusus juga belum dibuat. Foto hero/kartu asli tidak tersedia; dipakai gradient dan placeholder netral, tanpa unduhan atau logo sertifikasi.
+- **Verifikasi:** PHP lint dan pemeriksaan statis ada pada respons Step 5.4. Codex tidak meng-query database atau menguji browser. ChatGPT kemudian melakukan static review empat file katalog dan tidak menemukan penghalang ke langkah berikutnya; itu bukan runtime test atau perubahan source oleh ChatGPT.
 
-- **Date recorded:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 5, Step 5.3.
-- **Contribution category:** Manual implementation with AI-assisted guidance.
-- **Developer contribution:** The developer authored `template-parts/training-card.php` with ChatGPT guidance. It already retrieved the post title, permalink, thumbnail fallback, four taxonomies, and training dates, with conditional output and escaping. The developer confirmed PHP lint passed. Codex did not author the original card or rerun that earlier lint result.
+## Entry 15: Tampilan detail pelatihan
 
-## Entry 14: Phase 5 training catalog presentation
+- **Tanggal:** 2026-12-09; Step 5.5.
+- **Kategori:** Implementasi frontend dan dokumentasi oleh Codex.
+- **Kontribusi Codex:** Memeriksa desain, theme, field plugin, dan format demo; membuat `single-training.php` serta `training-detail.css`, menambahkan conditional enqueue di `inc/enqueue.php`, dan memperbarui DESIGN-SYSTEM.md/log. Implementasi memakai WordPress Loop, section/anchor kondisional, metadata multiline dan jadwal tiga kolom, `<details>` native untuk kurikulum, serta maksimal tiga pelatihan terbit terkait satu kategori. Kartu terkait memakai komponen developer dan CSS katalog.
+- **Developer:** Mengonfirmasi uji Step 5.4 lalu 22/22 uji Step 5.5 lulus: desktop/tablet/mobile, accordion, navigasi section, metadata, related, tanpa overflow/error/regresi katalog/header/footer. PHP lint kedua file PHP juga dilaporkan lulus. Ini pengujian developer, bukan browser Codex.
+- **Batas saat itu:** Tombol pendaftaran dan quick form masih preview disabled; backend/validasi/sukses menyusul. Foto detail asli dan tujuan pendaftaran belum terverifikasi. Baris jadwal malformed disembunyikan dengan pesan koreksi; label jadwal memakai teks tersimpan, sedangkan tanggal ISO utama diformat ketat. Codex hanya menjalankan lint/review statis yang tercatat. ChatGPT kemudian mereview source detail secara statis. Tidak ada `training-detail.js` karena kurikulum memakai HTML native; syntax check file tersebut tidak relevan.
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 5, Step 5.4.
-- **Contribution category:** AI-generated frontend implementation and documentation; refinement of developer-authored component.
-- **AI tool:** Codex (current workspace assistant).
-- **Task and files:** Inspected all three local designs, project documents, theme and plugin code; created `archive-training.php` and `assets/css/catalog.css`; updated `inc/enqueue.php`; refined the existing `template-parts/training-card.php` for strict Indonesian date formatting, card layout data, thumbnail alternatives, badges and accessible detail action; updated `docs/DESIGN-SYSTEM.md` and this log.
-- **Developer contribution:** Supplied the original training card and confirmed the earlier card lint and Step 5.2 manual test results. The developer later confirmed Step 5.4 catalog testing passed 16/16 checks: the catalog displayed 12 certified and 12 noncertified trainings, and PHP lint passed for `archive-training.php`, `training-card.php`, and `enqueue.php`. Individual test steps were not supplied.
-- **Pending functionality:** Search, taxonomy filtering, sorting, and independent pagination are Phase 6 work. The visible controls are disabled and identified as a preview; no pagination links are presented. The archive currently shows only the 12 newest posts in each section. Dedicated single-training presentation is also future work.
-- **Asset limits:** The original hero and card photographs were not supplied separately. A CSS gradient and neutral image placeholder are used without external downloads or certification marks.
-- **Verification:** PHP lint and static checks are reported in the Step 5.4 response. Codex did not query the local database or test the catalog in a browser.
+## Entry 16: Preview halaman pengajuan
 
-ChatGPT later performed a static review of `archive-training.php`, `training-card.php`, `catalog.css`, and `enqueue.php` and reported no issue blocking the next step. This was a code review, not a runtime test or a source edit by ChatGPT.
+- **Tanggal:** 2026-12-09; Step 5.6.
+- **Kategori:** Implementasi frontend dan dokumentasi oleh Codex.
+- **Kontribusi Codex:** Memeriksa referensi/source, membuat `page-registration.php` dan `registration.css`, menambahkan enqueue kondisional, serta memperbarui DESIGN-SYSTEM.md/log. Template Page dapat dipilih dengan slug yang disarankan `registration`; panel dua kolom dan indikator tiga tahap disiapkan. Referensi hanya menampilkan tahap pertama; field kontak/ringkasan berasal dari arsitektur yang direview. Nama field/ID disiapkan tanpa ID training, URL tujuan, atau handler tetap.
+- **Keamanan preview:** Field berada dalam fieldset disabled dan tombol bertipe `button`; tidak ada endpoint, status sukses, penyimpanan data pribadi, atau transport query string. Tahap kedua/ketiga disembunyikan hingga interaksi diizinkan.
+- **Batas/verifikasi saat itu:** Gambar pekerja belum tersedia; gradient/dekorasi CSS dengan catatan placeholder dipakai. Interaksi, validasi, dan backend masih pending. PHP lint/review statis dicatat pada respons; Codex tidak menjalankan browser/WordPress.
 
-## Entry 15: Phase 5 single training presentation
+## Entry 17: Integrasi registration manual Step 5.7
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 5, Step 5.5.
-- **Contribution category:** AI-generated frontend implementation and documentation.
-- **AI tool:** Codex (current workspace assistant).
-- **Task and files:** Inspected the actual design, theme, plugin metadata fields, and demo-data formats; created `single-training.php` and `assets/css/training-detail.css`; conditionally enqueued the detail stylesheet in `inc/enqueue.php`; updated `docs/DESIGN-SYSTEM.md` and this log.
-- **Architecture and styling decisions:** Used the main WordPress Loop, guarded optional sections and their anchors, parsed newline metadata and three-cell schedule rows, used native `<details>` for curriculum groups, and queried up to three other published trainings sharing a category. Related cards reuse the developer-founded card template and existing catalog stylesheet.
-- **Developer contribution:** Confirmed Step 5.4 manual testing and requested this scoped detail implementation. The developer later confirmed Step 5.5 manual testing passed 22/22 checks, including desktop/tablet/mobile layouts, accordion, section navigation, dynamic metadata, related trainings, no horizontal overflow or runtime errors, and no catalog/header/footer regression. The developer also confirmed PHP lint passed for both changed PHP files. This is developer-reported testing, not a Codex browser run.
-- **Pending functionality and limits:** Registration buttons and the quick form are disabled previews. The full registration page, backend, validation, and success handling are future work. No source detail photograph or verified registration destination was supplied. Malformed schedule rows are withheld with a visible correction message. Schedule date labels are shown as saved text; top-level ISO dates are strictly formatted in Indonesian.
-- **Verification:** PHP lint and static checks are recorded in the Step 5.5 response. No WordPress runtime or browser test by Codex is claimed.
+- **Tanggal:** 2026-12-09.
+- **Kategori:** Implementasi manual developer dengan panduan ChatGPT.
+- **Developer:** Membuat WordPress Page slug `registration`, menghubungkan CTA detail dengan URL dinamis serta `training_id`, memvalidasi training terpilih, dan menampilkan judulnya dari database di Page. Kode ini dibuat developer dengan panduan/contoh ChatGPT, bukan Codex.
+- **Pengujian sebelum koreksi Step 5.8:** Developer melaporkan 14/14 pemeriksaan integrasi manual dan lint `single-training.php`/`page-registration.php` (2/2) lulus. Bukti itu berlaku bagi alur lama, bukan alur setelah koreksi.
 
-ChatGPT later performed a static review of `single-training.php`, `training-detail.css`, and `enqueue.php`. No `training-detail.js` was created because the curriculum uses native HTML `<details>/<summary>`; a syntax check for that nonexistent file is not applicable.
+## Entry 18: Koreksi alur bisnis Step 5.8
 
-## Entry 16: Phase 5 registration page preview
+- **Tanggal:** 2026-12-09.
+- **Kategori:** Koreksi scope yang disetujui developer, analisis dengan ChatGPT, implementasi frontend/dokumen oleh Codex.
+- **Keputusan:** Developer dan ChatGPT menemukan Page Step 5.7 keliru dipakai sebagai enrollment untuk training katalog. Developer menyetujui dua alur: enrollment peserta melalui sidebar detail dan pengajuan kebutuhan training baru berjudul bebas melalui Page `registration`. Ini interpretasi project yang disetujui, bukan requirement pemberi kerja yang diverifikasi mandiri.
+- **Kontribusi Codex:** Mengarahkan CTA hero `single-training.php` ke sidebar enrollment disabled dan menghapus URL training ke Page; mengubah `page-registration.php` menjadi preview pengajuan tiga tahap tanpa `training_id`; menambah CTA request kondisional di archive dan fallback link di header; memberi CSS terarah pada catalog/detail; memperbarui REQUIREMENTS, ARCHITECTURE, ACCEPTANCE-CRITERIA, dan DESIGN-SYSTEM.
+- **Batas saat itu:** CPT `fc_registration`, `registration_type`, validasi server, submission, penyimpanan privat, dan review Admin masih Phase 7. Developer perlu mengubah menu/Page title di Admin. Codex tidak mengubah plugin/database. Lint, static review, dan `git diff --check` dicatat pada respons, tanpa klaim browser runtime setelah koreksi.
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 5, Step 5.6.
-- **Contribution category:** AI-generated frontend implementation and documentation.
-- **AI tool:** Codex (current workspace assistant).
-- **Task and files:** Visually inspected the three references, reviewed project requirements and actual theme/plugin code, created `page-registration.php` and `assets/css/registration.css`, conditionally enqueued the stylesheet in `inc/enqueue.php`, and updated `docs/DESIGN-SYSTEM.md` and this log.
-- **Design and architecture decisions:** Used a selectable WordPress Page template with a recommended `registration` slug, a two-column panel and three-step progress preview. The screenshot supplies step one only; contact fields and confirmation structure come from the reviewed architecture. Field names and IDs prepare later integration without a fixed training ID, destination URL, or registration handler.
-- **Preview safety:** Every form field is in a disabled fieldset; buttons use `type="button"`; no submission endpoint, success state, personal-data storage, or query-string transport was added. Steps two and three are hidden until interaction work is authorized.
-- **Asset and functionality limits:** The worker image is unavailable, so the left panel uses a CSS gradient and decorative shapes with a visible placeholder note. Dynamic training selection, multi-step interaction, validation, and backend submission remain for Step 5.7 and Phase 7.
-- **Verification:** PHP lint and static checks are reported in the Step 5.6 response. Codex has not run browser or WordPress runtime testing for this page.
+## Entry 19: Finalisasi dokumentasi Phase 5
 
-## Entry 17: Step 5.7 manual registration integration
+- **Tanggal:** 2026-12-09; Step 5.9, dokumentasi saja.
+- **Kategori:** Implementasi/uji manual developer; pembelajaran, panduan, static review, dan analisis alur oleh ChatGPT; frontend/dokumen terarah oleh Codex.
+- **Developer:** Membangun foundation, header/navbar awal, kartu training, Step 5.3, dan integrasi Page Step 5.7 dengan bantuan contoh ChatGPT. Developer mengatur Page `registration` berjudul “Pengajuan Pelatihan” dan menu, mereview koreksi alur, serta menjalankan uji di bawah. Kartu asli berasal dari developer lalu disempurnakan Codex pada Step 5.4; kode Step 5.7 bukan karya Codex.
+- **ChatGPT:** Menjelaskan WordPress/frontend, memberi panduan/contoh, mereview source secara statis, dan membantu membedakan enrollment dengan training request. Audit 11 file yang dilaporkan developer menemukan status dokumen Phase 5, teks fallback menu, dan implementasi-vs-rencana yang tidak selaras. Daftar 11 file dan hasil per butir tidak diberikan, sehingga audit hanya dicatat sebagai static review.
+- **Codex:** Membuat CSS design system, finalisasi header bersama, katalog, detail, preview Page, dan koreksi frontend Step 5.8 sebagaimana Entry 11–18. Pada Step 5.9 Codex hanya mengubah AI-USAGE, DESIGN-SYSTEM, ARCHITECTURE, dan REQUIREMENTS untuk menyelaraskan status, source tree, alur, bukti uji, dan pending work.
+- **Koreksi manual:** Developer menyetujui pemisahan alur setelah review ChatGPT; Codex mengubah source Step 5.8; developer lalu memperbarui judul Page/menu dan menguji alur baru. Request tidak otomatis membuat/menerbitkan training.
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Contribution category:** Manual implementation with AI-assisted guidance.
-- **Developer contribution:** Created the WordPress Page with slug `registration`, connected the detail CTA through a dynamic URL with `training_id`, validated the selected training, and displayed its database title in the Page template. These edits were made manually by the developer with ChatGPT guidance and examples, not independently authored by Codex.
-- **Confirmed testing before the Step 5.8 correction:** The developer reported 14/14 manual integration checks passed and PHP lint passed for `single-training.php` and `page-registration.php` (2/2). Those checks covered the former flow and are not post-correction test evidence.
+### Pengujian Phase 5 yang dikonfirmasi developer
 
-## Entry 18: Step 5.8 business-flow correction
-
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Contribution category:** Developer-approved scope correction, ChatGPT-assisted analysis, and Codex-generated frontend and documentation changes.
-- **Decision and attribution:** The developer and ChatGPT found that Step 5.7 incorrectly treated the dedicated Page as enrollment for an existing catalog training. The developer approved distinct participant enrollment in the detail sidebar and free-text training requests on the `registration` Page. This is an approved project interpretation, not an independently verified employer requirement.
-- **Codex work:** Changed `single-training.php` to anchor its hero CTA to the disabled enrollment sidebar and removed the detail-to-Page training URL; changed `page-registration.php` to a free-text three-step request preview without `training_id`; added a conditional request CTA to `archive-training.php` and a conditional fallback navigation link in `header.php`; added small scoped rules to `catalog.css` and `training-detail.css`; updated `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/ACCEPTANCE-CRITERIA.md`, and `docs/DESIGN-SYSTEM.md`.
-- **Deferred work:** `fc_registration`, `registration_type`, server-side validation, submission, private persistence, and admin review implementation remain Phase 7 work. The developer must update the configured WordPress menu and review the Page title in Admin. No database or plugin changes were made by Codex in this step.
-- **Verification:** Static review, changed-file PHP lint, and `git diff --check` are reported in the Step 5.8 response. No post-correction browser or WordPress runtime pass is claimed.
-
-## Entry 19: Phase 5 documentation finalization
-
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 5, Step 5.9, documentation only.
-- **Contribution category:** Developer-authored implementation and testing; ChatGPT-assisted learning, implementation guidance, static review, and business-process analysis; Codex-generated scoped frontend implementation and documentation.
-- **Developer contribution:** Built the theme foundation, original header/navigation, and training card; manually implemented Step 5.3 and the Step 5.7 Page/selected-training integration with ChatGPT guidance and examples; configured the WordPress Page (`registration`, titled “Pengajuan Pelatihan”) and primary navigation item; reviewed the business-flow correction; and performed the manual tests listed below. The Step 5.7 code was not independently implemented by Codex. The training card originated with the developer and was later refined by Codex in Step 5.4.
-- **ChatGPT contribution:** Explained WordPress and frontend concepts, supplied implementation guidance and examples, helped plan developer-owned components, performed static code review, and helped identify and correct the enrollment-versus-training-request interpretation. The developer reported a ChatGPT audit of 11 files that identified stale Phase 5 documentation status, fallback-menu wording, and implementation-versus-plan descriptions addressed in this finalization. The individual audited file list and check-by-check results were not provided for this entry, so the audit is recorded as static review rather than independent browser or acceptance testing.
-- **Codex contribution:** Implemented the scoped design-system CSS, shared-header finalization, catalog presentation, single-training presentation, registration Page preview, and Step 5.8 frontend correction as recorded in Entries 11–18. In this Step 5.9 task, Codex changed only `docs/AI-USAGE.md`, `docs/DESIGN-SYSTEM.md`, `docs/ARCHITECTURE.md`, and `docs/REQUIREMENTS.md` to reconcile their status, source tree, flows, test evidence, and pending work.
-- **Manual correction:** Step 5.7 routed detail enrollment to the Page with a selected training ID. After review with ChatGPT, the developer approved a distinct sidebar enrollment flow and free-text training request Page. Codex made the scoped Step 5.8 source changes; the developer then updated the Page title/menu configuration and verified the corrected flow. A training request does not create or publish a training post automatically.
-
-### Developer-confirmed Phase 5 testing
-
-| Step | Result reported by developer | Scope note |
+| Step | Hasil | Cakupan |
 | --- | --- | --- |
-| 5.1 | 10/10 passed | Design-system browser regression checks |
-| 5.2 | 16/16 passed | Header/navigation checks, PHP lint, and JavaScript syntax check |
-| 5.3 | PHP lint passed | Developer-authored card; rendering checked during Step 5.4 |
-| 5.4 | 16/16 passed | Catalog checks |
-| 5.5 | 22/22 passed | Single-training checks |
-| 5.6 | PHP lint passed | Registration Page browser rendering checked during Step 5.7 |
-| 5.7 | 14/14 passed | Former selected-training Page flow, **before** the business-process correction; PHP lint passed for 2/2 files |
-| 5.8 | 19/19 passed | Corrected enrollment and training-request flows; PHP lint passed for all four changed PHP files |
+| 5.1 | 10/10 lulus | Regresi browser design system |
+| 5.2 | 16/16 lulus | Header/navbar, PHP lint, syntax check JavaScript |
+| 5.3 | PHP lint lulus | Kartu developer; rendering diperiksa pada 5.4 |
+| 5.4 | 16/16 lulus | Katalog |
+| 5.5 | 22/22 lulus | Detail |
+| 5.6 | PHP lint lulus | Rendering Page diperiksa pada 5.7 |
+| 5.7 | 14/14 lulus | Alur Page training terpilih **sebelum** koreksi; lint 2/2 |
+| 5.8 | 19/19 lulus | Alur enrollment/request setelah koreksi; lint empat file |
 
-For Step 5.8, the developer confirmed the Page title and `registration` slug, menu and catalog request links, catalog-to-Page route, detail CTA anchor to the sidebar rather than the Page, canonical sidebar training title, disabled sidebar and request forms, free-text request title without `training_id` or the former error, and desktop (1440px), tablet (768px), and mobile (375px or 393px) rendering. The developer also reported no horizontal overflow, runtime error, or catalog/detail/header/footer regression. These are developer-reported checks; Codex did not independently run a browser session. The Step 5.7 result cannot be used as post-correction evidence.
+Step 5.8 mencakup judul/slug Page, menu/CTA katalog, tujuan Page, anchor CTA detail ke sidebar, judul training kanonis, kedua form masih disabled, judul request bebas tanpa `training_id` atau error lama, serta rendering 1440px, 768px, dan 375/393px. Developer melaporkan tanpa overflow, runtime error, atau regresi katalog/detail/header/footer. Codex tidak menguji browser secara independen. Hasil Step 5.7 tidak digunakan sebagai bukti sesudah koreksi.
 
-The forms remain disabled previews. Phase 6 catalog interactions, Phase 7 submission/validation/private records, Phase 8 visual refinement, Phase 9 comprehensive QA/security testing, and Phase 10 installation documentation/final submission are pending. No Phase 5 commit or push is claimed.
+Saat entry ini dibuat form masih preview disabled; interaksi katalog Phase 6, submission/validasi/record privat Phase 7, visual Phase 8, QA Phase 9, dan dokumentasi/submission Phase 10 masih pending. Tidak ada klaim commit/push Phase 5 pada saat itu.
 
-## Entry 20: Phase 6 catalog query foundation and frontend integration
+## Entry 20: Fondasi query katalog dan integrasi frontend Phase 6
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 6, Steps 6.1–6.5.
-- **Contribution category:** Developer manual implementation with ChatGPT-assisted guidance for Steps 6.1–6.4; Codex-generated scoped frontend implementation for Step 6.5.
-- **Developer contribution:** Implemented the catalog state, combined search and taxonomy filtering, sorting, and independent pagination helpers in `plugin/fresh-training-core/includes/catalog-query.php` with ChatGPT guidance and code examples. The developer reported Step 6.1 passed 10/10, Step 6.2 passed 12/12, Step 6.3 passed 10/10, and Step 6.4 passed 15/15. These are developer-reported checks, not Codex browser or database tests.
-- **ChatGPT contribution:** Supplied learning guidance and implementation examples for the developer-owned backend functions and performed static review of the latest `catalog-query.php`, reporting no issue blocking frontend integration. AI-derived examples are not characterized as wholly independent developer implementation.
-- **Codex contribution:** Read the backend contract and inspected the catalog reference and existing theme; connected `archive-training.php` to validated state and plugin query/page-URL helpers; enabled the GET search/filter/sort controls; added reset, result counts, bounded independent pagination, and empty/out-of-range messages; updated only `assets/css/catalog.css` for these controls. The catalog request CTA and training-card partial were retained. No plugin logic, database records, or Phase 7 form behavior was changed.
-- **Verification and limits:** PHP lint, static parameter/routing/escaping/pagination/CSS review, and `git diff --check` are reported in the Step 6.5 response. Browser behavior, real database result counts, plain-permalink routing, and responsive layout need developer testing after integration. Phase 5 was committed by the developer as `0042e3e`; no Step 6.5 commit or push is claimed.
+- **Tanggal:** 2026-12-09; Steps 6.1–6.5.
+- **Kategori:** Backend Steps 6.1–6.4 oleh developer dengan panduan ChatGPT; frontend Step 6.5 oleh Codex.
+- **Developer:** Menerapkan state katalog, search, taxonomy filtering gabungan, sort, serta helper independent pagination pada `includes/catalog-query.php` dengan panduan/contoh ChatGPT. Hasil yang dilaporkan: 6.1 10/10, 6.2 12/12, 6.3 10/10, 6.4 15/15 lulus. Itu bukan browser/database test Codex.
+- **ChatGPT:** Menjelaskan implementasi backend dan melakukan static review `catalog-query.php` tanpa temuan penghalang. Kode contoh AI tidak diklaim sebagai implementasi mandiri penuh developer.
+- **Codex:** Memeriksa kontrak backend/desain/theme, menghubungkan `archive-training.php` dengan state tervalidasi dan helper query/URL, mengaktifkan kontrol GET search/filter/sort, reset, jumlah hasil, pagination independen berbatas, serta pesan empty/out-of-range. Hanya `catalog.css` yang disesuaikan untuk UI; CTA request dan kartu tetap. Tidak ada perubahan plugin, database, atau form Phase 7.
+- **Verifikasi/batas saat itu:** PHP lint, review parameter/routing/escaping/pagination/CSS statis, dan diff check dicatat pada respons. Browser, hitungan database, plain permalink, dan responsivitas masih menunggu uji developer. Phase 5 telah di-commit developer sebagai `0042e3e`; belum ada klaim commit/push Step 6.5.
 
-## Entry 21: Phase 6 final documentation and developer testing
+## Entry 21: Finalisasi dokumentasi dan pengujian Phase 6
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 6, Step 6.7, documentation only.
-- **Contribution category:** Developer manual backend implementation and testing with ChatGPT-assisted guidance; Codex-generated frontend integration and documentation; developer-applied manual correction.
-- **Developer contribution:** Manually implemented `plugin/fresh-training-core/includes/catalog-query.php` and included it from `fresh-training-core.php` with ChatGPT explanations and code examples. The work covers request sanitization and validation, search and combined taxonomy filtering, sort allowlisting, scoped `posts_orderby` start-date sorting with missing dates last and deterministic ID ties, independent pagination, and pagination URL state retention. The developer performed WP-CLI, PHP lint, browser, and functional integration checks and controls Git operations. AI-derived examples are not represented as wholly independent developer authorship.
-- **ChatGPT contribution:** Provided implementation explanations, examples, testing guidance, and static review of the backend helper. During static review of Step 6.5, ChatGPT identified that the out-of-range summary could show an inaccurate zero total from `found_posts` even when matches existed, and guided the correction.
-- **Codex contribution:** Implemented the Step 6.5 frontend integration in `archive-training.php`, the search/filter/sort/reset controls, validated state persistence, result information, independent pagination UI, empty/out-of-range states, scoped `catalog.css` styling, and the corresponding AI disclosure. In Step 6.7 Codex changed only Phase 6 documentation: `docs/AI-USAGE.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`, `docs/DESIGN-SYSTEM.md`, and supported items in `docs/ACCEPTANCE-CRITERIA.md`.
-- **Manual correction:** The developer changed the out-of-range result summary to state only that no training is displayed on the requested page, without asserting an unknown total. This correction followed ChatGPT's review and was applied by the developer, not Codex. The developer then confirmed PHP lint and all 21 Step 6.5 checks passed.
+- **Tanggal:** 2026-12-09; Step 6.7, dokumentasi saja.
+- **Kategori:** Backend/uji manual developer dengan panduan ChatGPT; integrasi frontend/dokumen oleh Codex; koreksi manual developer.
+- **Developer:** Membuat `catalog-query.php` dan memuatnya dari file utama plugin berdasarkan penjelasan/contoh ChatGPT. Cakupannya sanitasi/validasi request, search/filter gabungan, allowlist sort, `posts_orderby` terarah untuk tanggal mulai (tanggal kosong terakhir, ID tie-breaker), pagination independen, dan URL yang mempertahankan state. Developer menjalankan WP-CLI, lint, browser, dan integrasi; Git tetap dikelola developer. Contoh AI tidak diklaim sebagai kepengarangan independen.
+- **ChatGPT:** Memberi penjelasan/contoh/panduan uji dan static review. ChatGPT menemukan ringkasan out-of-range dapat salah menampilkan total nol dari `found_posts` meskipun ada hasil, lalu memandu koreksi.
+- **Codex:** Membuat integrasi frontend Step 6.5 pada archive, kontrol search/filter/sort/reset, state, ringkasan hasil, pagination, empty/out-of-range, CSS, dan log AI. Pada Step 6.7 hanya mengubah AI-USAGE, ARCHITECTURE, REQUIREMENTS, DESIGN-SYSTEM, serta item ACCEPTANCE-CRITERIA yang didukung bukti.
+- **Koreksi manual:** Developer mengubah pesan out-of-range menjadi hanya menyatakan tidak ada training tampil pada halaman yang diminta, tanpa mengklaim total tak diketahui. Koreksi mengikuti review ChatGPT, dibuat developer, lalu lint dan 21/21 pemeriksaan Step 6.5 dikonfirmasi lulus.
 
-### Developer-confirmed Phase 6 testing
+### Pengujian Phase 6 yang dikonfirmasi developer
 
-| Step | Reported result | Scope |
+| Step | Hasil | Cakupan |
 | --- | --- | --- |
-| 6.1 | 10/10 passed | Query parameter management |
-| 6.2 | 12/12 passed | Search and taxonomy filtering |
-| 6.3 | 10/10 passed | Sorting logic |
-| 6.4 | 15/15 passed | Independent pagination |
-| 6.5 | 21/21 passed | Frontend form integration, after the manual out-of-range correction |
-| 6.6 | 26/26 passed | Functional and integration testing |
+| 6.1 | 10/10 lulus | Parameter query |
+| 6.2 | 12/12 lulus | Search dan taxonomy filtering |
+| 6.3 | 10/10 lulus | Logika sort |
+| 6.4 | 15/15 lulus | Independent pagination |
+| 6.5 | 21/21 lulus | Form frontend setelah koreksi manual out-of-range |
+| 6.6 | 26/26 lulus | Integrasi fungsional |
 
-The sum is **94/94 checklist items across the six steps**, with overlapping checks; these are not 94 unique test cases. The developer confirmed individual and combined taxonomy filters, search plus sort, reset, three sorting modes without duplicate posts across pages, independent pagination and full result reachability, criteria changes resetting both counters, invalid/array/HTML inputs, out-of-range recovery preserving filters, exclusion of draft/private posts, guest access, catalog use without JavaScript, no observed regressions in cards/detail/accordion/related items/enrollment and request CTAs/header/footer/mobile navigation, removal of temporary test data, PHP lint of three relevant files, `git diff --check`, and no observed PHP or database errors. These are developer-reported outcomes, not independent Codex runtime or browser tests.
+Jumlahnya **94/94 butir checklist lintas enam step**, termasuk pengulangan, bukan 94 kasus unik. Developer mengonfirmasi filter individual/gabungan, search+sort, reset, tiga sort tanpa post ganda lintas halaman, seluruh hasil dapat dijangkau, perubahan kriteria mereset kedua counter, input invalid/array/HTML, pemulihan halaman di luar rentang dengan filter tetap, draft/private tersembunyi, guest access, katalog tanpa JavaScript, tanpa regresi pada kartu/detail/accordion/related/CTA/header/footer/menu mobile, pembersihan data sementara, lint tiga file, diff check, dan tanpa error PHP/database yang teramati. Ini laporan developer, bukan runtime/browser test Codex.
 
-Phase 5 was committed by the developer as `0042e3e`. Phase 6 has not been committed or pushed. Phase 7 registration, Phase 8 visual refinement, Phase 9 comprehensive QA (including fresh install, empty catalog, plain permalinks, security, and Phase 4 edge cases), and Phase 10 final installation documentation/submission remain pending. The master acceptance checklist is only partially supported by the reported Phase 6 testing.
+Phase 5 di-commit developer sebagai `0042e3e`. Phase 6 belum di-commit/push saat entry ini dibuat; registration Phase 7, visual Phase 8, QA Phase 9, dan dokumentasi/submission Phase 10 masih pending. Master acceptance belum seluruhnya didukung bukti Phase 6.
 
-## Entry 22: Phase 7 training request frontend integration
+## Entry 22: Integrasi frontend training request Phase 7
 
-- **Date:** 2026-12-09 (Asia/Makassar).
-- **Development phase:** Phase 7, Step 7.7.
-- **Contribution category:** Developer manual backend and enrollment implementation with ChatGPT-assisted guidance; Codex-generated request frontend, interaction, styling, and documentation.
-- **Developer contribution:** Manually implemented the private registration CPT, schema and validation, persistence service, secured submission handler, admin management, and active detail-page enrollment form in Steps 7.1–7.6 with ChatGPT guidance and examples. The developer reported 18/18, 19/19, 21/21, 21/21, 25/25, and 26/26 checks passed respectively (130/130 checklist items with overlap). The developer tested enrollment as a guest and signed-in user and cleaned up test records; the reported database state afterward was zero registration records. AI-derived examples are not characterized as wholly independent developer code.
-- **Codex contribution:** Activated the three-step training-request form in `page-registration.php` using the existing Admin Post action, nonce, flash feedback, and old-input contract. Added progressive enhancement and scoped multi-step navigation in `assets/js/registration.js`, including per-step and final validation, safe text-only confirmation, progress/focus management, and implicit-Enter handling. Added an approximately 200ms directional transition with reduced-motion support in `registration.css`. Added reusable dismissible success/error notices to request and enrollment feedback, with one listener in the registration script and limited enrollment markup/CSS changes. Enqueued the script only for training singles and the request Page. Updated this log.
-- **Limits and verification:** PHP lint for changed PHP files, static form/backend-contract and progressive-enhancement review, and `git diff --check` are reported in the Step 7.7 response. `node --check` could not run because Node.js is unavailable in the current shell; JavaScript syntax still requires a developer-side check. Browser and WordPress runtime testing after this integration remain for the developer. No plugin code, database records, approval automation, or email delivery were changed by Codex.
-
+- **Tanggal:** 2026-12-09; Step 7.7.
+- **Kategori:** Backend/enrollment manual developer dengan panduan ChatGPT; frontend interaksi/style/dokumen request oleh Codex.
+- **Developer:** Membuat CPT pendaftaran privat, schema/validasi, service penyimpanan, handler aman, pengelolaan Admin, dan form enrollment detail pada Steps 7.1–7.6 berdasarkan panduan/contoh ChatGPT. Developer melaporkan hasil berturut-turut 18/18, 19/19, 21/21, 21/21, 25/25, 26/26 (**130/130** butir tumpang tindih). Enrollment diuji sebagai guest dan pengguna login; record uji dibersihkan sehingga laporan snapshot sesudahnya nol. Kode dari contoh AI tidak dinyatakan sebagai karya mandiri penuh developer.
+- **Codex:** Mengaktifkan form request tiga tahap di `page-registration.php` dengan action Admin Post, nonce, flash, dan old input yang sudah ada. Membuat progressive enhancement/navigasi tahap di `registration.js`: validasi tiap tahap/final, ringkasan aman berbasis teks, progress/fokus, serta Enter implisit. Menambahkan transisi arah sekitar 200ms dengan reduced-motion pada `registration.css`; notifikasi sukses/error yang dapat ditutup pada kedua form dengan satu listener serta perubahan markup/CSS enrollment terbatas. Script di-enqueue hanya pada detail training dan Page request. Log ini diperbarui.
+- **Verifikasi/batas saat itu:** Lint PHP, static review kontrak backend/form serta progressive enhancement, dan diff check dicatat. `node --check` tidak tersedia karena Node.js tidak ada; syntax JavaScript masih memerlukan uji developer. Browser/runtime sesudah integrasi belum diuji Codex. Codex tidak mengubah plugin, database, approval otomatis, atau email.
 ## Entry 23: Finalisasi dokumentasi Phase 7
 
 - **Tanggal:** 2026-12-09 (Asia/Makassar).
@@ -449,16 +367,48 @@ Phase 8 belum di-commit atau di-push; milestone commit terbaru yang dikonfirmasi
 - **Repository hygiene:** Perbaikan BUG-001 pada `demo-seeder.php` dan log sebelumnya tetap ada sebagai perubahan working tree. File untracked `fa` diperiksa secara read-only: 1.439 byte, 11 baris peringatan Git tentang LF/CRLF, kemungkinan keluaran perintah Git yang tersimpan sebagai berkas; tidak dihapus, dipindah, diabaikan, atau di-stage. Detail izin redistribusi aset belum tersedia meskipun developer telah mengonfirmasi status checklist; provenance tidak diubah.
 - **Batas verifikasi:** Codex melakukan PHP lint, pemeriksaan sintaks JavaScript bila tersedia, review statis pada lifecycle sertifikasi, validasi metadata, otorisasi/nonce, idempotency dan concurrency, fallback dependency, serta `git diff --check`; hasil aktual dicatat dalam laporan Step 9.5. Codex tidak menjalankan importer, mengubah database, atau menguji browser/WordPress QA. Semua koreksi Step 9.5 menunggu retesting developer; F01, F05, F08, dan F09 tetap memerlukan tindak lanjut sesuai ruang lingkupnya.
 
-## Entry 31: Phase 9 documentation finalization
+## Entry 31: Finalisasi dokumentasi Phase 9
 
-- **Date:** 2026-12-09 (Asia/Makassar). Documentation-only Step 9.7; no source, asset, database, importer, or Git changes by Codex.
-- **Developer:** Cloned and configured the separate LocalWP QA installation, performed the runtime tests, copied all ten Step 9.5 runtime files with matching hashes, reported handling the `fa` file during Step 9.5, and cleaned temporary database records. The main repository still shows `?? fa` at Step 9.7, so final disposition remains developer work. Confirmed WordPress 7.2, PHP 8.2.29, theme/plugin 1.0.0, `/%postname%/` permalinks, and no extra plugins. Confirmed Step 9.2 25/25, BUG-001 12/12, Step 9.3 29/29, Step 9.5 39/39, and Step 9.6 29/29: **134/134 cumulative checklist items with overlap**, not 134 unique cases. QA ended with 26 published trainings and zero registration records; development database was not changed by QA. These are developer reports, not independent Codex runtime tests.
-- **ChatGPT:** Helped review the Step 9.4 F01–F09 audit and prioritize the Step 9.5 corrections; provided implementation and testing guidance. Code following AI guidance is not described as wholly independent manual work.
-- **Codex:** Performed the read-only Step 9.4 source/document/repository audit; implemented BUG-001 and the scoped Step 9.5 F02/F03/F04/F06/F07 changes described in Entries 29–30; finalized the documentation and centralized confirmed QA results in `QA-REPORT.md` at Step 9.7. The developer, rather than Codex, ran QA and any manual cleanup/corrections.
-- **BUG-001:** An empty optional `training_certificate` was rejected by demo validation and could fail the write path. The fix leaves taxonomy-based certification classification separate. Developer confirmed first fresh import `26/0/0` and sequential replay `0/26/0` (created/skipped/failed). A later one-record recovery reported `1/25/0` while preserving 13 certified and 13 non-certified records.
-- **Hardening evidence:** Developer confirmed tested REST and non-REST certification paths, schedule/date Admin feedback, same-token sequential and concurrent submission for both forms, retry/no-JavaScript/history behavior, plugin dependency notice/navigation, PHP lint, JavaScript syntax, and `git diff --check` within Step 9.5. Step 9.6 confirmed import lock contention/release, end-to-end flows, private registration smoke checks, and 1440px/375px regression. The importer test was not two full concurrent importers. No runtime errors were reported in the tested scenarios.
-- **Limits and history:** Entries 29–30 retain their original pre-retest status as historical snapshots; this entry records subsequent developer confirmation. F01 source changes are still uncommitted; asset permission details, lock reconnect/full concurrent import, storage/cleanup failure retesting, manipulated Admin requests, production HTTPS/cache, anti-spam, final post-commit fresh import, and Phase 10 submission remain open. No production security or full WCAG claim is made. See `QA-REPORT.md` for F01–F09 status and evidence boundaries.
+- **Tanggal:** 2026-12-09 (Asia/Makassar); Step 9.7 hanya dokumentasi. Codex tidak mengubah source, aset, database, importer, atau Git dalam langkah itu.
+- **Developer:** Melakukan clone dan konfigurasi LocalWP QA terpisah, pengujian runtime, penyalinan sepuluh file Step 9.5 dengan hash identik, melaporkan penanganan `fa`, dan membersihkan record uji. Pada Step 9.7 repository utama masih menampilkan `?? fa` sehingga keputusan akhirnya tetap pekerjaan developer. Environment yang dikonfirmasi: WordPress 7.2, PHP 8.2.29, theme/plugin 1.0.0, permalink `/%postname%/`, tanpa plugin tambahan. Step 9.2 25/25, BUG-001 12/12, Step 9.3 29/29, Step 9.5 39/39, dan Step 9.6 29/29: **134/134 butir kumulatif yang tumpang tindih**, bukan 134 kasus unik. QA berakhir dengan 26 training terbit dan nol record pendaftaran; database development tidak berubah akibat QA. Hasil runtime berasal dari developer, bukan uji independen Codex.
+- **ChatGPT:** Membantu review audit F01–F09 Step 9.4, prioritas koreksi Step 9.5, serta panduan implementasi/uji. Kode yang mengikuti panduan AI tidak disebut implementasi manual yang sepenuhnya independen.
+- **Codex:** Melakukan audit read-only Step 9.4; mengimplementasikan BUG-001 dan koreksi terbatas F02/F03/F04/F06/F07 seperti Entry 29–30; menyelesaikan dokumentasi dan merangkum QA di `QA-REPORT.md`. Developer, bukan Codex, menjalankan QA serta pembersihan/koreksi manual.
+- **BUG-001:** `training_certificate` kosong yang opsional ditolak validator demo dan dapat menggagalkan penulisan. Koreksi mempertahankan pemisahan klasifikasi taxonomy. Developer mengonfirmasi fresh import `26/0/0` dan import ulang berurutan `0/26/0` (created/skipped/failed); pemulihan satu record kemudian `1/25/0` dengan distribusi 13/13 tetap.
+- **Bukti hardening:** Developer mengonfirmasi jalur sertifikasi REST/non-REST, feedback Admin jadwal/tanggal, submission berurutan dan concurrent dengan token sama untuk kedua form, retry/tanpa JavaScript/browser history, dependency notice/menu, lint PHP, syntax JavaScript, dan diff check pada Step 9.5. Step 9.6 mengonfirmasi lock contention/release, alur end-to-end, security smoke test pendaftaran privat, dan regresi 1440px/375px. Uji importer bukan dua full importer concurrent; tidak ada runtime error yang dilaporkan pada skenario diuji.
+- **Batas dan riwayat:** Entry 29–30 tetap memuat status sebelum retesting sebagai snapshot historis. Pada saat Entry 31 dibuat, perubahan F01 masih belum di-commit; detail izin aset, reconnect/full concurrent import, pengujian ulang storage/cleanup failure, manipulated Admin requests, HTTPS/cache produksi, anti-spam, fresh import setelah commit final, dan submission Phase 10 masih terbuka. Tidak ada klaim keamanan produksi atau kepatuhan WCAG penuh. Lihat `QA-REPORT.md` untuk batas bukti F01–F09.
 
-## Future updates
+## Entry 32: Penyeragaman bahasa dan komentar Phase 10 Step 10.1
 
-Add dated entries distinguishing AI-generated implementation, AI-assisted guidance, manual implementation, and manual corrections. Record concrete files/tasks and actual test outcomes. Do not mark developer review, fixes, or acceptance complete without confirmation. Git operations remain under developer control.
+- **Tanggal:** 2026-12-10 (Asia/Makassar). Developer meminta dokumentasi dan komentar penjelasan berbahasa Indonesia natural, dengan istilah teknis Inggris bila perlu. Instruksi ini memperbarui pedoman bahasa dokumentasi pada AGENTS.md, bukan atribusi implementasi yang lama.
+- **Kontribusi developer:** Menetapkan keputusan bahasa, menyediakan repository beserta riwayat Git dan screenshot yang sedang disiapkan, serta tetap memegang review, pengujian QA, dan operasi Git. Hasil uji Phase 9 tetap berasal dari developer; Codex tidak mengulang pengujian browser/database pada Step ini.
+- **Kontribusi ChatGPT:** Panduan WordPress, implementasi, review, dan pengujian pada fase sebelumnya tetap diatribusikan sebagaimana Entry 1–31. Developer kemudian mengonfirmasi bantuan ChatGPT pada Step 10.1 untuk panduan bahasa, penyusunan prompt, pembatasan perubahan, dan verification checklist. ChatGPT tidak mengubah source atau menjalankan verifikasi itu.
+- **Kontribusi Codex:** Menerjemahkan 66 fragmen komentar penjelasan pada 26 file source serta narasi AGENTS.md, seluruh dokumen teknis project, panduan data demo, dan riwayat AI-USAGE.md. Urutan Entry 1–31, tanggal, kategori implementasi manual/AI, koreksi developer, angka pengujian, BUG-001, F01–F09, dan batas keamanan dipertahankan. Metadata machine-readable dan identifier tidak diterjemahkan. Folder screenshot hanya diinventarisasi; integrasi gambar/usage guide menunggu Step 10.2.
+- **Pembaruan status berdasarkan Git aktual:** Commit `9ffcd8f` (`fix: harden training management and registration workflows`) memuat koreksi Phase 9 termasuk BUG-001; commit terbaru `b0a22e8` (`fix: refine footer content and layout`) memuat perbaikan footer developer. Status belum commit pada Entry 29–31 tetap benar untuk waktu penulisannya. File `fa` masih untracked pada awal Step 10.1. Tidak ada commit/push oleh Codex.
+- **Verifikasi Codex:** PHP lint 29/29 file PHP lulus. `main.js` dan `registration.js` berhasil diparse V8; Node.js tidak tersedia untuk `node --check`. Perbandingan token PHP pada 23 file yang berubah dengan mengabaikan komentar/whitespace dan menormalkan CRLF/LF lulus; diff CSS hanya komentar, JavaScript tidak berubah. Jumlah checklist master tetap 27 lulus dan 29 pending. `git diff --check` dan review akhir dicatat pada laporan Step 10.1. Tidak ada perubahan business logic, database, aset, atau fitur baru.
+
+## Entry 33: README, instalasi, dan panduan pengguna Phase 10 Step 10.2
+
+- **Tanggal:** 2026-12-10 (Asia/Makassar); dokumentasi saja. Developer menyediakan 20 screenshot implementasi pada `docs/screenshots/` (6 preview dan 14 guide) serta mengonfirmasi hasil QA yang dipakai sebagai sumber. Folder screenshot tersedia di working tree tetapi masih untracked saat pemeriksaan Git Step 10.2. ChatGPT membantu merencanakan struktur README/User Guide, kebutuhan screenshot, dan prompt dokumentasi. Codex menyusun `README.md` dan `docs/USER-GUIDE.md`, memperjelas pedoman historis di `AGENTS.md`, serta memperbarui atribusi Step 10.1 dan catatan ini.
+- **Inventaris screenshot:** Seluruh 20 file WebP ditemukan, dengan ukuran file dan dimensi yang diperiksa. Sampel visual 03, 07, 08, 09, 10, dan 20 diperiksa langsung. File `09-registration-page-setup.webp` berisi daftar Pendaftaran, bukan pengaturan Page, sehingga tidak dipakai sebagai ilustrasi setup. Screenshot 20 menampilkan data kontak berlabel contoh, sedangkan preview 03 menampilkan identitas, kontak, dan emblem footer yang belum terverifikasi; kelayakan publikasinya perlu dipastikan developer sebelum distribusi. Screenshot 07, 08, 10–20 digunakan pada User Guide kecuali 09; enam preview digunakan di README. Pemeriksaan visual satu per satu atas seluruh 20 gambar dan provenance aset tidak diklaim selesai.
+- **Koreksi faktual:** Diff commit developer `b0a22e8` pada footer menghapus frasa “Contoh dari desain:” sebelum teks telepon/email; nomor/email itu belum diverifikasi sebagai kontak resmi menurut `docs/ASSET-AUDIT.md`. Target 60/40 pada AGENTS.md diperjelas sebagai rencana, curriculum accordion dicatat sebagai implementasi Codex Phase 5, dan kebijakan tiga PNG/general registration dengan `training_id` opsional ditandai sebagai riwayat yang telah berubah.
+- **Verifikasi dan batas:** Tautan relatif dan path screenshot pada dua dokumen baru serta kesesuaian instruksi instalasi/metadata diperiksa secara statis; hasil lengkap dilaporkan pada respons Step 10.2. Codex tidak menjalankan WordPress, browser, importer, database, atau clone dari commit final. Fresh installation dari final committed repository dan review kelayakan screenshot sebelum publikasi masih menjadi tugas developer. File `fa` yang untracked tidak disentuh.
+
+## Entry 34: Koreksi kecil dokumentasi Step 10.2
+
+- **Tanggal:** 2026-12-10 (Asia/Makassar); developer mengganti screenshot `09-registration-page-setup.webp` dengan tampilan pengaturan Page yang sesuai. Temuan screenshot salah pada Entry 33 dipertahankan sebagai riwayat saat itu, bukan kondisi akhir.
+- **Kontribusi Codex:** Memeriksa ulang gambar 09 secara visual dan memasangnya di langkah pembuatan Page pada `docs/USER-GUIDE.md`; menghapus catatan kesalahan lama dari panduan final; merinci field pengajuan pada ketiga tahap; menambahkan preview 03 pada tahap pertama; melengkapi empat filter katalog; dan meng-escape pipe pada tabel jadwal. `AGENTS.md` serta `docs/ARCHITECTURE.md` diselaraskan dengan atribusi curriculum accordion di Entry 15: rencana awal developer, implementasi native Phase 5 oleh Codex.
+- **Verifikasi dan batas:** Path gambar dan tautan relatif diperiksa statis; `git diff --check` dijalankan dan hasilnya dilaporkan pada respons koreksi ini. Tidak ada perubahan source, database, screenshot, aset, atau operasi commit/push oleh Codex. Tidak ada klaim uji browser atau instalasi ulang.
+
+## Entry 35: Audit akhir dan rekonsiliasi dokumentasi Phase 10 Step 10.3
+
+- **Tanggal/kategori:** 2026-12-10 (Asia/Makassar); dokumentasi dan audit statis saja. Tidak ada implementasi source aplikasi, perubahan database, pengujian browser, atau operasi Git tulis oleh Codex.
+- **Developer:** Mereview audit final bersama ChatGPT, mengganti `12-training-editor.webp` dengan gambar editor/Meta Box yang sesuai, dan sebelumnya mengganti screenshot 09. Developer mengonfirmasi seluruh data kontak dan record pendaftaran pada screenshot sebagai data dummy untuk demonstrasi technical test; developer tidak meminta label dummy pada frontend. Menurut developer, enam aset visual diperoleh melalui Google dan dianggap memiliki penggunaan terbuka, tetapi URL sumber dan lisensi/hak redistribusi spesifik belum diberikan. Developer mengelola keputusan publikasi, Git, dan pengujian akhir. Berkas `fa` sudah tidak ada pada audit terbaru.
+- **ChatGPT:** Mereview hasil audit read-only Codex Step 10.3, memprioritaskan koreksi screenshot, provenance aset, serta butir acceptance yang layak diperiksa ulang. Review tersebut merupakan panduan/analisis, bukan perubahan langsung atau pengujian runtime ChatGPT.
+- **Codex:** Melakukan audit final repository read-only pada Step 10.3, termasuk pemeriksaan visual satu per satu atas 20 screenshot, review disclosure, konten README/User Guide, dan higiene repository. Pada pembaruan ini Codex memeriksa ulang screenshot 12 secara visual: editor pelatihan, taxonomy, dan Meta Box `Informasi Pelatihan` terlihat, sesuai User Guide. Caption screenshot 10 dibatasi pada halaman importer sebelum import. Codex memperbarui `README.md`, `AGENTS.md`, `docs/USER-GUIDE.md`, `docs/ACCEPTANCE-CRITERIA.md`, `docs/QA-REPORT.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`, `docs/ASSET-AUDIT.md`, dan entry ini. Riwayat Entry 1–34, termasuk temuan screenshot lama pada Entry 33, dipertahankan.
+- **Rekonsiliasi master:** Sebelumnya 27/56 lulus dan 29/56 pending. Sepuluh butir ditutup berdasarkan bukti QA developer, review source, audit visual, dan konten dokumentasi: nomor 13, 14, 16, 19, 23, 26, 27, 45, 49, dan 52. Hasil kini **37/56 lulus dan 19/56 pending**; alasan setiap butir ada pada `ACCEPTANCE-CRITERIA.md`. Checklist Phase 6 94/94, Phase 7 200/200, Phase 8 155/155, dan Phase 9 134/134 adalah angka kumulatif dengan overlap, bukan kasus unik atau kelulusan otomatis kriteria master. Konfirmasi data dummy tidak menutup butir keamanan/repository gabungan.
+- **Verifikasi statis pembaruan ini:** PHP lint **29/29** file lulus memakai `C:\xampp\php\php.exe`; `main.js` dan `registration.js` berhasil diparse oleh V8, sementara `node --check` tidak digunakan. Sebanyak **50** referensi relatif dalam **11** file Markdown diperiksa dan tidak ada path rusak; **20/20** screenshot tersedia (**6 preview, 14 guide**). `git diff --check` exit 0; pemeriksaan diff source terhadap baseline commit tidak menunjukkan perubahan baris executable baru pada langkah dokumentasi ini. Audit higiene menemukan 52 file tracked, 22 file untracked (README, User Guide, 20 screenshot), tidak ada path rahasia/WordPress runtime/referensi desain yang tracked, dan `fa` tidak ada. `git diff --stat` dan `git status --short` dijalankan; banyak perubahan komentar source dari Step 10.1 masih ada di working tree dan tidak dibuat oleh pembaruan dokumentasi ini. Peringatan normalisasi LF/CRLF dari Git tidak dianggap error `diff --check`.
+- **Batas:** Hak redistribusi keenam WebP belum dibuktikan. Dua full importer concurrent, reconnect saat lock aktif, storage/cleanup failure lanjutan, seluruh manipulated Admin requests, aksesibilitas menyeluruh, dan cache/HTTPS produksi belum diuji lengkap. README dan screenshot masih untracked; instalasi mengikuti README dari **commit final**, final commit/push, serta submission belum dilakukan atau diklaim.
+
+## Catatan untuk pembaruan berikutnya
+
+Catat entry bertanggal yang membedakan implementasi langsung AI, panduan AI, implementasi manual, dan koreksi manual. Sertakan file/tugas serta hasil uji aktual. Jangan menandai review, koreksi, atau acceptance developer selesai tanpa konfirmasi. Operasi Git tetap di tangan developer.

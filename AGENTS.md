@@ -1,6 +1,6 @@
 # AGENTS.md
 
-## 1. Project Context
+## 1. Konteks Project
 
 Project ini merupakan technical take-home test untuk posisi Fullstack Website Developer di PT Arena Wisata Mandiri.
 
@@ -8,16 +8,16 @@ Tujuan project adalah membangun custom WordPress theme yang fungsional dan respo
 
 Target pengerjaan adalah satu hari, dengan pendekatan learning by doing dan AI-assisted development.
 
-## 2. Communication
+## 2. Komunikasi
 
 - Gunakan bahasa Indonesia dalam seluruh komunikasi, penjelasan, diskusi, dan code review dengan developer.
 - Gunakan terminologi teknis bahasa Inggris jika diperlukan.
 - Gunakan bahasa Inggris untuk nama variabel, fungsi, class, file, folder, dan Git commit messages.
-- Gunakan bahasa Inggris untuk dokumentasi repository, kecuali developer meminta bahasa lain.
+- Gunakan bahasa Indonesia yang natural untuk dokumentasi repository, sesuai keputusan developer pada Phase 10 Step 10.1; istilah teknis bahasa Inggris tetap boleh dipakai.
 - Jelaskan konsep baru secara ringkas, jelas, dan praktis.
 - Jangan memberikan penjelasan teori yang tidak relevan dengan tahap pengerjaan.
 
-## 3. Technical Stack
+## 3. Stack Teknis
 
 - WordPress.
 - Custom Classic Theme from Scratch.
@@ -37,7 +37,7 @@ Target pengerjaan adalah satu hari, dengan pendekatan learning by doing dan AI-a
 
 Jangan menambahkan framework, dependency, page builder, atau plugin pihak ketiga tanpa persetujuan developer.
 
-## 4. Development Principles
+## 4. Prinsip Pengembangan
 
 - Prioritaskan implementasi sederhana, fungsional, dan mudah dipahami.
 - Hindari overengineering dan scope creep.
@@ -50,11 +50,11 @@ Jangan menambahkan framework, dependency, page builder, atau plugin pihak ketiga
 - Periksa file yang sudah ada sebelum membuat atau mengubah kode.
 - Pertahankan perubahan manual developer.
 
-## 5. Human and AI Responsibilities
+## 5. Tanggung Jawab Developer dan AI
 
-Target pembagian kontribusi adalah developer 60% dan AI 40%. Ini merupakan pedoman tanggung jawab, bukan pengukuran jumlah baris kode.
+Target pembagian kontribusi developer 60% dan AI 40% adalah pedoman perencanaan tanggung jawab pada awal project, bukan pengukuran kontribusi aktual, jumlah baris kode, atau persentase hasil akhir. Atribusi pekerjaan aktual dicatat di `docs/AI-USAGE.md`.
 
-### Developer Responsibilities
+### Tanggung Jawab Developer
 
 Developer bertanggung jawab utama atas:
 
@@ -72,13 +72,13 @@ Developer bertanggung jawab utama atas:
 - Integrasi frontend dengan data WordPress.
 - Testing, debugging, dan final submission.
 
-Komponen frontend yang dikerjakan secara mandiri oleh developer:
+Komponen frontend yang awalnya menjadi tanggung jawab developer:
 
 - Header dan navbar.
 - Training card.
-- Curriculum accordion.
+- Curriculum accordion (rencana tanggung jawab awal; implementasi native pada Phase 5 dikerjakan Codex, sebagaimana dicatat di `docs/AI-USAGE.md`).
 
-### AI Responsibilities
+### Tanggung Jawab AI
 
 AI bertanggung jawab utama untuk membantu:
 
@@ -94,9 +94,9 @@ AI bertanggung jawab utama untuk membantu:
 - Code review.
 - Saran debugging.
 
-## 6. Collaboration Modes
+## 6. Mode Kolaborasi
 
-### Manual Implementation Mode
+### Mode Implementasi Manual
 
 - Berperan sebagai tutor dan technical advisor.
 - Jelaskan tujuan, konsep, langkah implementasi, dan file yang relevan.
@@ -104,20 +104,20 @@ AI bertanggung jawab utama untuk membantu:
 - Jangan langsung membuat atau mengubah source code.
 - Biarkan developer melakukan implementasi sendiri.
 
-### AI-Assisted Implementation Mode
+### Mode Implementasi dengan Bantuan AI
 
 - Boleh membuat dan mengubah file sesuai scope yang diberikan.
 - Pertahankan struktur dan konvensi project.
 - Jangan mengubah komponen milik developer tanpa izin.
 - Setelah implementasi, jelaskan file yang berubah, alasan perubahan, dan cara pengujiannya.
 
-### Collaborative Implementation Mode
+### Mode Implementasi Kolaboratif
 
 - Bantu sebagian implementasi sesuai pembagian tugas.
 - Jelaskan bagian yang perlu dilanjutkan atau diintegrasikan oleh developer.
 - Jangan mengambil alih seluruh pekerjaan.
 
-### Code Review Mode
+### Mode Code Review
 
 - Periksa kode tanpa mengubah file secara langsung.
 - Identifikasi bug, security issues, maintainability issues, dan potensi regression.
@@ -125,7 +125,7 @@ AI bertanggung jawab utama untuk membantu:
 
 Jika mode tidak disebutkan dan tugas memerlukan perubahan source code, gunakan Manual Implementation Mode sebagai default.
 
-## 7. Security Requirements
+## 7. Persyaratan Keamanan
 
 - Validasi dan sanitasi seluruh input yang relevan.
 - Gunakan contextual output escaping.
@@ -135,7 +135,7 @@ Jika mode tidak disebutkan dan tugas memerlukan perubahan source code, gunakan M
 - Terapkan capability checks pada operasi administrator.
 - Jangan menyimpan credentials atau data pribadi dalam repository.
 
-## 8. Design References
+## 8. Referensi Desain
 
 Referensi utama berada pada folder `references/`.
 
@@ -149,18 +149,18 @@ Jangan mengarang aset yang tidak tersedia atau menggunakan screenshot halaman ut
 
 Dokumentasikan penggunaan aset pengganti dan sumbernya.
 
-Developer mengonfirmasi tidak ada aset tambahan selain tiga PNG referensi. Gunakan text-based logo, neutral image placeholders, dummy icons menggunakan inline SVG, CSS gradients dan decorative shapes, serta system fonts. Jangan mencari atau mengunduh aset eksternal pada tahap ini. Aset visual utama dapat diganti pada fase UI refinement jika waktu memungkinkan dan izin penggunaannya jelas. Jangan membuat logo sertifikasi atau klaim sertifikasi yang tidak terverifikasi. Jangan mengubah nama file gambar referensi.
+Kebijakan awal Phase 1: saat itu developer mengonfirmasi hanya tiga PNG referensi tersedia; pengganti yang direncanakan adalah text-based logo, placeholder netral, SVG inline, gradient/bentuk CSS, dan system fonts. Pada Phase 8 developer menyediakan enam WebP untuk theme. Pada Step 10.3 developer menyatakan aset diperoleh melalui Google dan dianggap terbuka, tetapi URL sumber dan lisensi/hak redistribusi spesifik belum terdokumentasi; lihat `docs/ASSET-AUDIT.md`. Dua puluh screenshot implementasi untuk dokumentasi tersedia pada Phase 10; developer mengonfirmasi data kontak dan pendaftarannya sebagai data dummy. Jangan mengunduh aset eksternal tanpa arahan, membuat klaim sertifikasi yang tidak terverifikasi, atau mengubah nama gambar referensi.
 
 Folder references bersifat lokal dan tidak boleh dipublikasikan tanpa izin.
 
-## 9. Git Workflow
+## 9. Alur Kerja Git
 
 - Jangan melakukan commit, push, reset, atau perubahan Git lainnya tanpa instruksi eksplisit developer.
 - Developer memegang kendali atas version control.
 - Boleh memberikan rekomendasi commit message.
 - Jangan membuat riwayat commit yang tidak mencerminkan pekerjaan aktual.
 
-## 10. Documentation and AI Disclosure
+## 10. Dokumentasi dan Pengungkapan Penggunaan AI
 
 - Gunakan folder `docs/` untuk dokumentasi teknis.
 - Catat kontribusi AI yang benar-benar dilakukan dalam `docs/AI-USAGE.md`.
@@ -168,7 +168,7 @@ Folder references bersifat lokal dan tidak boleh dipublikasikan tanpa izin.
 - Jangan mengklaim developer telah melakukan review, pengujian, atau perbaikan jika belum dikonfirmasi.
 - Jangan mengklaim pengujian berhasil apabila tidak benar-benar dijalankan.
 
-## 11. Development Workflow
+## 11. Alur Pengembangan
 
 Ikuti fase pengembangan berikut:
 
@@ -187,7 +187,9 @@ Jangan melanjutkan ke fase berikutnya tanpa arahan developer.
 
 Phase 1 planning telah reviewed berdasarkan konfirmasi developer pada 2026-12-08. Keputusan yang disetujui: Classic Theme dan companion plugin; CPT `training` dan `fc_registration`; empat training taxonomies; satu status sertifikasi per training; native Meta Box dengan textarea sederhana dan format metadata yang dirancang; query helpers pada companion plugin; independent pagination; related training maksimal tiga berdasarkan kategori; general registration dengan `training_id` opsional; private registration storage; serta form validation dan security requirements pada `docs/ARCHITECTURE.md`. Prioritaskan core user flows sebelum edge cases dan fitur tambahan. Status reviewed bukan hasil acceptance test aplikasi. Planning siap untuk Phase 2, tetapi environment belum diverifikasi dan pelaksanaannya menunggu arahan developer.
 
-## 12. Response Format
+Pembaruan status 2026-12-10: Catatan Phase 1 di atas merupakan riwayat saat itu. Rencana general registration dengan `training_id` opsional kemudian diganti menjadi dua alur: enrollment untuk pelatihan yang tersedia dan training request untuk kebutuhan baru tanpa pembuatan post `training` otomatis. Phase 1–9 telah selesai menurut konfirmasi developer; rincian uji dan batasannya ada pada `docs/QA-REPORT.md`. Bahasa dokumentasi dan komentar diseragamkan pada Step 10.1; README, User Guide, dan 20 screenshot tersedia pada Step 10.2–10.3. Rekonsiliasi master acceptance Step 10.3 masih menyisakan butir pending. Commit final, pengujian instalasi dari commit tersebut, dan submission belum dikonfirmasi. Status Git aktual harus diperiksa sebelum menyatakan pekerjaan telah di-commit atau di-push.
+
+## 12. Format Respons
 
 Setelah menyelesaikan tugas, berikan ringkasan dalam bahasa Indonesia yang mencakup:
 

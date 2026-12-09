@@ -1,7 +1,7 @@
 <?php
 
 /**
- * The header template.
+ * Template header situs.
  *
  * @package Fresh_Consultant
  */

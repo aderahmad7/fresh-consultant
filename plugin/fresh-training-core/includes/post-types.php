@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Register custom post types.
+ * Mendaftarkan Custom Post Type.
  *
  * @package Fresh_Training_Core
  */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Single training presentation.
+ * Tampilan detail satu pelatihan.
  *
  * @package Fresh_Consultant
  */

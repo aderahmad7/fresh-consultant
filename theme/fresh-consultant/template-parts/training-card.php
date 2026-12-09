@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Template part for displaying a training card.
+ * Template part untuk menampilkan kartu pelatihan.
  *
  * @package Fresh_Consultant
  */

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Training catalog archive.
+ * Template arsip katalog pelatihan.
  *
  * @package Fresh_Consultant
  */
@@ -27,7 +27,7 @@ $catalog_ready = $archive_url
     && function_exists('fc_get_catalog_page_url');
 $catalog_state = $catalog_ready ? fc_get_catalog_state($_GET) : [];
 
-// A GET form replaces the action URL's query string in browsers.
+// Form GET mengganti query string pada URL tujuan di browser.
 $route_query = $archive_url ? wp_parse_url($archive_url, PHP_URL_QUERY) : '';
 $route_params = [];
 if ($route_query) {

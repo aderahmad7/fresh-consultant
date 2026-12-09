@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Training administration and business rules.
+ * Administrasi pelatihan dan aturan bisnis.
  *
  * @package Fresh_Training_Core
  */
@@ -10,16 +10,16 @@ defined('ABSPATH') || exit;
 
 function fc_validate_training_certification($prepared_post, $request)
 {
-    // Determine the current post.
+    // Menentukan post yang sedang diproses.
     $post_id = isset($prepared_post->ID)
         ? (int) $prepared_post->ID
         : 0;
 
-    // Determine the intended post status.
+    // Menentukan status post yang diminta.
     $status = $prepared_post->post_status
         ?? ($post_id ? get_post_status($post_id) : 'draft');
 
-    // Get submitted certification terms.
+    // Mengambil term sertifikasi yang dikirim.
     if ($request->has_param('training_certification')) {
 
         $term_ids = $request->get_param(
@@ -44,7 +44,7 @@ function fc_validate_training_certification($prepared_post, $request)
         array_map('absint', (array) $term_ids)
     );
 
-    // Prevent multiple certification statuses.
+    // Mencegah lebih dari satu status sertifikasi.
     if (count($term_ids) > 1) {
         return new WP_Error(
             'fc_multiple_certifications',
@@ -53,7 +53,7 @@ function fc_validate_training_certification($prepared_post, $request)
         );
     }
 
-    // Require certification before publication.
+    // Mewajibkan status sertifikasi sebelum publikasi.
     if (
         in_array($status, ['publish', 'future'], true) &&
         count($term_ids) !== 1
@@ -65,7 +65,7 @@ function fc_validate_training_certification($prepared_post, $request)
         );
     }
 
-    // Validate allowed certification terms.
+    // Memvalidasi term sertifikasi yang diizinkan.
     foreach ($term_ids as $term_id) {
 
         $term = get_term(

@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI entry point. Run with wp eval-file after activating the plugin.
+ * Jalur WP-CLI; jalankan dengan wp eval-file setelah plugin aktif.
  */
 
 if (!defined('WP_CLI') || !WP_CLI) {

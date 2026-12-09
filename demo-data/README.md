@@ -1,24 +1,24 @@
-# Demo training data
+# Data demo pelatihan
 
-The canonical dataset and shared import service ship inside `plugin/fresh-training-core/`. This directory provides a WP-CLI entry point and a compatibility dataset entry point; neither contains a second copy of the records or import logic.
+Dataset kanonis dan layanan import bersama berada di dalam `plugin/fresh-training-core/`. Folder ini menyediakan jalur WP-CLI dan jalur dataset kompatibilitas; tidak ada salinan kedua record atau logika import.
 
-The dataset has 26 fictional Indonesian training records: 13 `sertifikasi` and 13 `nonsertifikasi`. With a 12-item page size, each certification section can show 12 items on page 1 and one on page 2 independently. Existing manually created training may add to those totals. Records `fc-demo-training-01` through `24` retain their original identifiers; `25` and `26` are new. Training methods use the reference-facing labels `Online`, `Tatap Muka (Offline)`, and `Hybrid`. Categories and locations are sample filter terms, not official company classifications. Dates, venues, certificate descriptions, and courses are **dummy data**, not official offerings or certification claims. No images or external assets are included.
+Dataset berisi **26 pelatihan fiktif berbahasa Indonesia**: 13 `sertifikasi` dan 13 `nonsertifikasi`. Dengan 12 item per halaman, masing-masing section dapat menampilkan 12 item di halaman pertama dan satu item di halaman kedua secara independen. Pelatihan manual yang sudah ada dapat menambah jumlah tersebut. Identifier `fc-demo-training-01` sampai `24` tetap; `25` dan `26` ditambahkan belakangan. Metode memakai label `Online`, `Tatap Muka (Offline)`, dan `Hybrid`. Kategori/lokasi adalah term contoh untuk filter, bukan klasifikasi resmi perusahaan. Tanggal, venue, deskripsi sertifikat, dan pelatihan adalah **data dummy**, bukan jadwal atau klaim sertifikasi resmi. Dataset tidak menyertakan gambar atau aset eksternal.
 
-**Phase 9 QA result (developer-reported):** On WordPress 7.2 / PHP 8.2.29 with Fresh Training Core 1.0.0, the first fresh import after BUG-001 created 26, skipped 0, failed 0; a sequential reimport created 0, skipped 26, failed 0. A later one-record recovery created 1, skipped 25, failed 0. Lock contention was rejected and import resumed after the other connection released the lock. This was not a test of two complete concurrent imports. A fresh 26-record import from the final post-commit version remains to be checked. See `docs/QA-REPORT.md`.
+**Hasil QA Phase 9 yang dilaporkan developer:** Pada WordPress 7.2 / PHP 8.2.29 dengan Fresh Training Core 1.0.0, fresh import sesudah BUG-001 menghasilkan 26 created, 0 skipped, 0 failed; import ulang berurutan 0 created, 26 skipped, 0 failed. Pemulihan satu record kemudian menghasilkan 1 created, 25 skipped, 0 failed. Import ditolak saat named lock dipegang koneksi lain dan kembali berfungsi setelah lock dilepas. Ini bukan uji dua import penuh yang berjalan concurrent. Fresh import 26 record dari versi final setelah commit masih perlu diuji. Lihat `docs/QA-REPORT.md`.
 
-## Import through WordPress Admin (recommended for reviewers)
+## Import melalui WordPress Admin (disarankan untuk reviewer)
 
-1. Install and activate **Fresh Training Core** and activate the theme using a normal WordPress installation. LocalWP and WP-CLI are not required.
-2. Sign in as an administrator with `manage_options` capability.
-3. Open **Tools → Fresh Consultant Demo Data**.
-4. Review the stated count and disclaimer, then click **Import Demo Data** once.
-5. Read the `created`, `skipped`, and `failed` summary on the same page. Review the training list and catalog. Run the import again to check that completed records are skipped.
+1. Pasang dan aktifkan **Fresh Training Core**, lalu aktifkan theme pada instalasi WordPress biasa. LocalWP dan WP-CLI tidak wajib.
+2. Masuk sebagai administrator dengan capability `manage_options`.
+3. Buka **Tools → Fresh Consultant Demo Data**.
+4. Tinjau jumlah data dan keterangan dummy, lalu klik **Import Demo Data** satu kali.
+5. Baca ringkasan `created`, `skipped`, dan `failed` pada halaman yang sama. Periksa daftar pelatihan dan katalog. Jalankan ulang import untuk memastikan record lengkap dilewati.
 
-The import is an explicit POST action with nonce and capability checks. Other HTTP methods receive status 405 after the capability check. It never runs on plugin activation and has no public import endpoint or bulk-delete action.
+Import hanya berjalan melalui aksi POST eksplisit dengan nonce dan capability check. Metode HTTP lain mendapat status 405 setelah pemeriksaan capability. Import tidak berjalan otomatis saat plugin aktif; tidak ada endpoint publik atau fitur hapus massal.
 
-## Import through WP-CLI (optional for developers)
+## Import melalui WP-CLI (opsional bagi developer)
 
-From the WordPress root, with the plugin active:
+Dari root WordPress, dengan plugin aktif:
 
 ```sh
 wp core is-installed
@@ -26,16 +26,16 @@ wp plugin is-active fresh-training-core
 wp eval-file "<absolute repository path>/demo-data/seed.php"
 ```
 
-If the shell is outside the WordPress root, add `--path="<WordPress root>"` to the `wp` command. Use the actual paths on your machine. The wrapper calls the same plugin service used by the Admin button. It has not been executed by Codex.
+Jika shell berada di luar root WordPress, tambahkan `--path="<WordPress root>"` ke perintah `wp`. Gunakan path sebenarnya pada komputer Anda. Wrapper memakai layanan plugin yang sama dengan tombol Admin. Codex tidak menjalankan perintah ini.
 
-## Idempotency and recovery
+## Idempotency dan pemulihan
 
-The service validates all 26 records and confirms the CPT and taxonomies before writing. It creates missing terms by slug, inserts each new training as a draft, writes `_fc_demo_id`, assigns terms and metadata, then publishes and records `_fc_demo_complete`. Method slugs are explicitly `online`, `offline`, and `hybrid`. Existing terms are reused by slug without changing their labels; the developer may adjust the existing Offline label in the dashboard. A completed identifier is skipped, including when its post is in Trash; it is never restored or overwritten. Manual training without a demo identifier is untouched.
+Layanan memvalidasi seluruh 26 record serta memastikan CPT dan taxonomy terdaftar sebelum menulis. Term yang belum ada dibuat berdasarkan slug; tiap pelatihan baru dimasukkan sebagai draft, diberi `_fc_demo_id`, term serta metadata, lalu diterbitkan dan ditandai `_fc_demo_complete`. Slug metode adalah `online`, `offline`, dan `hybrid`. Term yang sudah ada dipakai kembali berdasarkan slug tanpa mengubah label; developer dapat menyesuaikan label Offline di dashboard. Identifier lengkap dilewati, termasuk post di Trash, tanpa dipulihkan atau ditimpa. Pelatihan manual tanpa identifier demo tidak disentuh.
 
-`training_certificate` is optional and may be an empty string in the canonical dataset. Empty values for this field pass dataset validation and do not create a postmeta row. Certification grouping is determined by `training_certification` taxonomy, independently of certificate display text. BUG-001 was caused by the older validation/write path treating this empty optional field as a failure; all other required dataset metadata checks remain.
+`training_certificate` adalah metadata opsional dan boleh berisi string kosong pada dataset kanonis. Nilai kosong field ini lolos validasi dataset dan tidak membuat baris postmeta. Pengelompokan sertifikasi ditentukan oleh taxonomy `training_certification`, terpisah dari teks sertifikat. BUG-001 terjadi karena jalur validasi/tulis sebelumnya memperlakukan field opsional kosong sebagai kegagalan; pemeriksaan metadata wajib lain tetap berlaku.
 
-The importer uses the MySQL/MariaDB `GET_LOCK()` named lock for the current WordPress database and table prefix. Acquisition is atomic. Only the owning database connection releases it with `RELEASE_LOCK()`; the server releases it automatically if that connection closes. A competing import reports an error without writing. If a database connection is lost and WordPress reconnects during a run, the lock can be released; the importer checks ownership before each record and stops if it detects the loss. A connection loss inside a record can still leave a partial draft, so inspect errors before retrying. There is no persistent option lock to clear manually.
+Importer memakai named lock MySQL/MariaDB `GET_LOCK()` untuk database dan prefix tabel WordPress saat ini. Akuisisi bersifat atomik. Hanya koneksi pemilik yang melepaskan lock melalui `RELEASE_LOCK()`; server melepasnya otomatis ketika koneksi tertutup. Import lain saat lock dipakai melaporkan error tanpa menulis. Jika koneksi terputus lalu WordPress tersambung kembali di tengah proses, lock dapat terlepas; importer memeriksa ownership sebelum tiap record dan berhenti bila kehilangan lock. Putus koneksi di tengah satu record masih dapat meninggalkan draft parsial, sehingga periksa error sebelum retry. Tidak ada option lock persisten yang perlu dihapus manual.
 
-An incomplete identifier is reported as failed and is not automatically overwritten. Inspect the post ID in the error message. If the record is disposable, remove that specific draft completely (including from Trash) in WordPress Admin, then rerun the import. A failure before its identifier is stored can leave an unmarked draft; inspect the reported post ID before removing it. Failed imports are not fully transactional; previously created records and terms remain and are skipped or reused on retry.
+Identifier yang belum lengkap dilaporkan gagal dan tidak ditimpa otomatis. Periksa ID post pada pesan error. Jika record memang boleh dibuang, hapus draft tersebut secara permanen, termasuk dari Trash, melalui Admin; lalu ulangi import. Kegagalan sebelum identifier tersimpan dapat meninggalkan draft tanpa penanda; periksa ID yang dilaporkan sebelum menghapus. Import gagal tidak sepenuhnya transaksional: record/term yang sudah dibuat tetap ada dan akan dilewati atau digunakan kembali saat retry.
 
-The schedule format is `Tanggal | Venue | Lokasi`, one row per line. Date labels match the ISO start/end metadata, including dates that cross months. Location matches the taxonomy term. Curriculum groups use blank lines; other multiline fields use one item per line. Featured images are intentionally empty.
+Format jadwal: `Tanggal | Venue | Lokasi`, satu baris per jadwal. Label tanggal cocok dengan metadata ISO awal/akhir, termasuk rentang lintas bulan; lokasi cocok dengan term taxonomy. Grup kurikulum dipisahkan baris kosong, sedangkan field multiline lain memakai satu item per baris. Featured image sengaja dibiarkan kosong.

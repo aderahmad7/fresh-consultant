@@ -1,70 +1,66 @@
-# Requirements
+# Kebutuhan Project
 
-Status update (Phase 9 Step 9.7): The developer confirmed fresh-installation QA and 134/134 cumulative Phase 9 checklist items with overlap, after Phase 7 and Phase 8 testing. This is neither 134 unique cases nor completion of every master acceptance criterion. Phase 9 changes remain uncommitted; Phase 10 documentation and submission remain pending. See `QA-REPORT.md` for the tested environment and limits. The functional requirements below are unchanged.
+**Status terbaru (Phase 10 Step 10.3):** Developer telah mengonfirmasi QA fresh installation dan 134/134 butir checklist kumulatif Phase 9 yang tumpang tindih, setelah pengujian Phase 7–8. Angka tersebut bukan 134 kasus unik; master acceptance setelah rekonsiliasi berisi 37 lulus dan 19 pending. README, User Guide, dan 20 screenshot tersedia. Git menunjukkan commit Phase 9 `9ffcd8f` dan commit footer terbaru `b0a22e8`; Codex tidak membuat commit tersebut. Instalasi dari commit final dan submission masih pending. Lihat `QA-REPORT.md` untuk environment dan batas bukti. Kebutuhan fungsional di bawah tidak berubah.
 
-## Project overview
+## Gambaran project
 
-Build a functional, responsive Fresh Consultant WordPress Classic Theme and companion plugin for the PT Arena Wisata Mandiri Fullstack Website Developer take-home test. The personal target is one day, using learning by doing and disclosed AI assistance.
+Membangun custom WordPress Classic Theme Fresh Consultant yang fungsional dan responsif beserta companion plugin untuk technical test posisi Fullstack Website Developer PT Arena Wisata Mandiri. Target pribadi pengerjaan satu hari dengan pendekatan learning by doing dan penggunaan AI yang diungkapkan.
 
-## Requirement sources
+## Sumber kebutuhan
 
-- **Company (reported by developer):** functional and responsive WordPress theme based on supplied designs; maximum three days; estimated effort 4–6 hours; GitHub submission with visible work history; README installation instructions and AI disclosure, including manual corrections. Animation, transitions, form validation, and notifications are additional evaluation value.
-- **Developer scope:** all functional features below, architecture, data model, and collaboration boundaries. These are project commitments, not independently verified company requirements.
-- **Visual observations:** three local PNG screenshots, inspected directly. They establish desktop appearance, not interactive behavior or mobile layouts.
-- **Reviewed decisions:** architecture, data model, metadata formats, query helpers, pagination, related training, registration, validation, security, and temporary asset policy are approved per ARCHITECTURE.md. Proposal wording records their planning origin; outstanding setup/content choices remain separate.
+- **Perusahaan, menurut laporan developer:** Theme WordPress fungsional dan responsif berdasarkan desain; waktu maksimal tiga hari dengan estimasi 4–6 jam; submission GitHub dengan riwayat kerja; README instalasi dan disclosure AI termasuk koreksi manual. Animasi, transisi, validasi form, dan notifikasi menjadi nilai tambah.
+- **Scope developer:** Fitur, arsitektur, model data, dan batas kolaborasi di dokumen ini adalah komitmen project, bukan requirement perusahaan yang diverifikasi independen.
+- **Observasi visual:** Tiga PNG lokal yang diperiksa langsung menggambarkan desktop, bukan perilaku interaktif atau layout mobile.
+- **Keputusan yang direview:** Arsitektur, model/format metadata, query helpers, pagination, related training, pendaftaran, validasi, keamanan, serta kebijakan aset sementara disetujui sesuai `ARCHITECTURE.md`. Kalimat rencana menunjukkan asal keputusan; setup/konten yang masih terbuka dicatat terpisah.
 
-## Functional requirements and visual interpretation
+## Kebutuhan fungsional dan interpretasi visual
 
-| Area | Observed in design | Developer-required behavior |
+| Area | Terlihat pada desain | Perilaku yang diminta developer |
 | --- | --- | --- |
-| Shared layout | Logo, navigation, search icon, contact CTA; navy footer with address, contact, badges, social icons | Reusable header/footer and responsive navigation |
-| Catalog | Dark photo hero; search; category, method, certification, location and sorting controls; white certified section and pale-blue non-certified section; three-column cards and separate pagination | Dynamic cards; search and combined filters; sorting; maximum 12 cards per section per page; independent pagination; empty state and reset |
-| Detail | Title/photo hero, certificate banner and registration CTA; date/method/location strip; six section links; content beside quick form; grouped curriculum, lists, schedule table, three related cards | Dynamic training content; hero CTA anchors to the single-step participant enrollment form for the current training; accessible accordion; related recommendations |
-| Training request | Two-column panel with worker image; three-part progress indicator; only step 1 visible: training title, participant count, company name | Independent three-step training request with a free-text title and no training ID; preserve inputs between steps; frontend and server validation; private persistence; success/error notifications |
+| Layout bersama | Logo, navigasi, ikon search, CTA kontak; footer navy dengan alamat, kontak, badge, ikon sosial | Header/footer reusable dan navigasi responsif |
+| Katalog | Hero foto gelap, search, filter kategori/metode/sertifikasi/lokasi dan sort, section sertifikasi putih dan nonsertifikasi biru muda, kartu tiga kolom, pagination terpisah | Kartu dinamis, search dan filter gabungan, sort, maksimal 12 kartu per section per halaman, pagination independen, empty state dan reset |
+| Detail | Hero judul/foto, banner sertifikat, CTA, strip tanggal/metode/lokasi, enam tautan section, konten dan quick form, kurikulum berkelompok, daftar, jadwal, tiga related card | Konten dinamis; CTA hero menuju form enrollment satu tahap pada sidebar training yang sedang dibuka; accordion aksesibel; rekomendasi terkait |
+| Pengajuan pelatihan | Panel dua kolom dengan gambar pekerja, progress tiga tahap; hanya tahap pertama terlihat: judul, jumlah peserta, nama perusahaan | Pengajuan baru tiga tahap dengan judul bebas tanpa training ID; input dipertahankan antar tahap; validasi frontend/server; penyimpanan privat; notifikasi sukses/error |
 
-Quick form visually marks name, company, email, phone, training title, and message as required. Step 1 visibly marks company only; other required rules are reviewed in ARCHITECTURE.md. Step 2 and step 3 layouts are proposed, not supplied designs.
+Quick form pada desain menandai nama, perusahaan, email, telepon, judul training, dan pesan sebagai wajib. Tahap pertama request hanya menandai perusahaan; aturan wajib lain ada di `ARCHITECTURE.md`. Layout tahap kedua dan ketiga merupakan rancangan berdasarkan kebutuhan, bukan desain referensi yang tersedia.
 
-The developer approved this business-process interpretation after Step 5.7: enrollment applies to an existing published `training`, while the `registration` Page accepts a new training request. The request requires participant count and company name. Kedua alur sekarang aktif dan disimpan sebagai record nonpublik `fc_registration` dengan `registration_type` yang ditentukan server. Administrator dapat meninjau pengajuan dan membuat post `training` secara manual bila disetujui; pengajuan tidak pernah membuat atau mempublikasikan post training secara otomatis. Ini adalah scope project yang disetujui developer, bukan requirement perusahaan yang diverifikasi secara independen.
+Setelah Step 5.7, developer menyetujui pemisahan alur: enrollment untuk post `training` terbit yang sudah ada, dan Page `registration` untuk pengajuan training baru. Request mewajibkan jumlah peserta dan perusahaan. Keduanya aktif dan tersimpan sebagai `fc_registration` privat dengan `registration_type` yang ditentukan server. Administrator meninjau request dan boleh membuat training secara manual jika disetujui; pengajuan tidak membuat/menerbitkan training otomatis. Ini interpretasi scope project yang disetujui developer, bukan requirement perusahaan yang diverifikasi sendiri.
 
-Form pengajuan memakai progressive enhancement: tahap kebutuhan, kontak, dan konfirmasi dengan ringkasan teks yang aman; seluruh input dan submit tetap tersedia tanpa JavaScript. Perpindahan tahap menggunakan animasi ringan yang menghormati `prefers-reduced-motion`. Kedua form menampilkan feedback sukses/error yang dapat ditutup tanpa menghapus input. Validasi server, nonce, POST, penyimpanan privat, dan Post/Redirect/Get sudah diimplementasikan; batasannya dicatat dalam ARCHITECTURE.md.
+Form request memakai progressive enhancement: tahap kebutuhan, kontak, konfirmasi dengan ringkasan teks aman; tanpa JavaScript semua input dan submit tetap tersedia. Animasi ringan menghormati `prefers-reduced-motion`. Kedua form memiliki feedback sukses/error yang dapat ditutup tanpa menghapus input. Validasi server, nonce, POST, penyimpanan privat, dan Post/Redirect/Get sudah ada; batasannya dijelaskan dalam `ARCHITECTURE.md`.
 
-## Non-functional requirements
+## Kebutuhan nonfungsional
 
-- Simple native WordPress implementation; presentation in theme, application logic in plugin; no Core edits.
-- PHP, semantic HTML5, native CSS/Grid/Flexbox, Vanilla JavaScript; no additional framework, dependency, page builder, or third-party plugin without approval.
-- Responsive layout, keyboard access, visible focus, explicit labels, meaningful image alternatives, accessible error/status messages, and reduced-motion support for added animation.
-- Sanitized/validated inputs, contextual escaping, nonce verification, capability checks, and private registration records across public access paths.
-- Optimize production image sizes; do not ship full-page screenshots as UI. No performance score is promised before measurement.
-- Dokumentasi akhir repository menggunakan bahasa Indonesia yang natural dengan istilah teknis bahasa Inggris bila perlu; penyeragaman komentar source code dan seluruh dokumentasi dijadwalkan pada Phase 10. Nama variabel, fungsi, class, dan file tetap berbahasa Inggris; komunikasi developer dan teks pengunjung berbahasa Indonesia.
+- Implementasi WordPress native yang sederhana; presentasi pada theme dan logika aplikasi pada plugin; tidak mengubah Core.
+- PHP, HTML5 semantik, CSS native/Grid/Flexbox, Vanilla JavaScript; framework/dependency/page builder/plugin pihak ketiga memerlukan persetujuan.
+- Responsif, navigasi keyboard, fokus terlihat, label eksplisit, alternatif gambar yang bermakna, pesan error/status aksesibel, dan dukungan reduced motion.
+- Input disanitasi/divalidasi, output di-escape menurut konteks, request memakai nonce, operasi Admin memakai capability check, dan record pendaftaran tetap privat pada jalur akses publik.
+- Optimalkan ukuran gambar produksi; jangan memakai screenshot satu halaman sebagai UI. Tidak ada janji skor performa sebelum diukur.
+- Dokumentasi repository dan komentar penjelasan menggunakan bahasa Indonesia natural dengan istilah teknis Inggris bila tepat, sesuai keputusan developer Step 10.1. Identifier tetap berbahasa Inggris; komunikasi dan teks pengunjung berbahasa Indonesia.
 
-## Scope and priorities
+## Scope dan prioritas
 
-| Priority | Features |
+| Prioritas | Fitur |
 | --- | --- |
-| P0: foundation and core flows | Installation, training CRUD/data model, catalog/detail/registration templates, dynamic content, private submissions, server validation/security, responsive layout, installation and AI disclosure documentation |
-| P1: required completion | Combined search/filter/sort, independent pagination, reset/empty states, curriculum interaction, related items, three-step UX, frontend validation and notifications |
-| P2: polish | Subtle animation/transitions, closer visual refinement using available authorized assets |
+| P0 — foundation dan alur utama | Instalasi, CRUD/model training, template katalog/detail/form, konten dinamis, submission privat, validasi/keamanan server, layout responsif, dokumentasi instalasi dan AI disclosure |
+| P1 — kelengkapan fungsi | Search/filter/sort gabungan, pagination independen, reset/empty state, interaksi kurikulum, related items, UX tiga tahap, validasi dan notifikasi frontend |
+| P2 — penyempurnaan | Animasi/transisi ringan dan kesesuaian visual dengan aset yang tersedia serta diizinkan |
 
-Priorities sequence work; they do not remove developer-required features. All P0/P1 items remain in scope unless the developer changes scope.
+Prioritas mengatur urutan, bukan menghapus fitur yang diminta. Di luar scope: pembayaran, akun/portal anggota, LMS, sertifikat otomatis, integrasi email/CRM, upload, tabel database khusus, booking/kapasitas lanjut, hosting produksi, serta implementasi penuh halaman About/Articles/Activities. Tujuan navigasi halaman tersebut perlu review; jangan membuat halaman kerja yang tidak diminta.
 
-Out of scope: payment, accounts/member portal, LMS/course delivery, automated certificates, email/CRM integration, file uploads, custom database tables, advanced booking/capacity management, production hosting, and full implementation of About/Articles/Activities pages. Navigation destinations for those pages require review; do not invent working pages.
+## Asumsi, batas, dan keputusan terbuka
 
-## Assumptions, constraints, and open decisions
+1. Referensi aktual: Design1.1.png, Design1.2.png, Design1.3.png. Nama file tetap dan referensi lokal tidak dipublikasikan tanpa izin.
+2. Audit awal hanya menemukan tiga PNG. Developer kemudian menyediakan enam WebP lokal untuk demonstrasi Phase 8; menurut developer diperoleh melalui Google dan dianggap terbuka, tetapi URL sumber/lisensi/hak redistribusi spesifik belum didokumentasikan. Featured image WordPress didahulukan sebelum gambar default. Placeholder, SVG inline, gradient CSS, dan system fonts adalah fallback. Jangan mengunduh aset eksternal atau menjadikan emblem footer bukti sertifikasi/afiliasi. Desain mobile dan spesifikasi tipografi persis tidak tersedia.
+3. Satu training memiliki tepat satu term status sertifikasi; teks sertifikat adalah metadata terpisah. Periksa kosakata sebelum entri data.
+4. Sort yang diterapkan: publikasi terbaru secara default, judul A–Z, tanggal mulai naik dengan tanggal kosong terakhir. Training lampau tetap termasuk karena contoh desain memuat tanggal lampau; tidak ada syarat kedaluwarsa otomatis.
+5. Filter berlaku pada dua section dengan AND antar taxonomy. Filter sertifikasi dapat mengosongkan section lain. Perubahan kriteria mereset kedua counter; pagination hanya mengubah counter section sendiri sambil menjaga state lain.
+6. Related training maksimal tiga post terbit yang berbagi kategori, tanpa post saat ini; tidak ada fallback ke kategori tak terkait tanpa persetujuan.
+7. Nilai antar tahap bertahan selama halaman aktif. Pemulihan setelah reload/menutup browser tidak diwajibkan; hindari penyimpanan data kontak di browser storage.
+8. Waktu ketat: gunakan Meta Box native sederhana dan pengujian manual terarah; jangan diam-diam menghilangkan fitur.
+9. Developer mengatur LocalWP, Page `registration` berjudul “Pengajuan Pelatihan”, dan menu utama. Aturan field, format metadata, taxonomy, dan aset sementara mengikuti keputusan review.
 
-1. Actual references are Design1.1.png, Design1.2.png, Design1.3.png; keep these filenames unchanged. References remain local and must not be published without permission.
-2. Pada audit awal hanya tersedia tiga PNG referensi. Developer kemudian menyediakan enam WebP lokal dan mengizinkan integrasinya untuk mockup Phase 8; asal serta hak redistribusinya belum dikonfirmasi. Featured image WordPress tetap diprioritaskan daripada gambar default training. Placeholder, ikon inline SVG, gradient/dekorasi CSS, dan system fonts tetap digunakan sebagai fallback. Jangan mengunduh aset eksternal atau menganggap logo contoh footer sebagai bukti sertifikasi/afiliasi. Referensi mobile dan spesifikasi tipografi persis tetap tidak tersedia.
-3. Reviewed taxonomy classification: exactly one certification status per training, using certified/non-certified terms. Certificate display text is separate metadata. Review vocabulary before data entry.
-4. Implemented sorting: newest publication by default, title A–Z, and start date ascending with missing dates last. Include past courses by default because screenshots contain sample dates; no automatic expiry requirement is supplied.
-5. Reviewed filters apply to both sections with AND between taxonomies; certification may leave the opposite section empty. A search/filter/sort change resets both page counters. Pagination changes only its own counter and preserves the other state.
-6. Reviewed related items: up to three published trainings sharing a category, excluding the current item; no unrelated fallback unless approved.
-7. Step navigation retains values within the current page. Reload/browser-close recovery is not required; avoid persistent browser storage of contact data.
-8. Time budget is tight for the requested scope. Use simple native meta boxes and focused manual acceptance tests; do not silently drop features.
-9. The developer configured LocalWP, the WordPress Page with slug `registration` and title “Pengajuan Pelatihan”, and the primary navigation item. Field rules, metadata formats, taxonomy policy, and temporary asset choices remain the reviewed scope; future functionality still requires implementation and testing.
+## Riwayat keputusan Phase 8 dan kelanjutan
 
-## Keputusan desain dan pekerjaan tersisa setelah Phase 8
-
-**Later status update:** Developer QA in Phase 9 covered the fresh installation, demo import including BUG-001, data management, scoped hardening, and final integration. The historical Phase 8 plan below is retained as the plan at that time; its Phase 9 work list is superseded by the actual results and remaining limits in `QA-REPORT.md`. Phase 10 still requires final installation/submission documentation, asset-provenance decisions, and developer-controlled Git work.
-
-- **Keputusan Phase 8:** Beranda memakai redirect sementara ke training archive dengan fallback aman; post bawaan “Hello world” tidak menjadi tampilan utama. Developer memilih navbar putih konsisten pada seluruh halaman, meskipun referensi katalog menunjukkan variasi lain. Beranda dan Pelatihan menggunakan anchor katalog; auto-hide sticky header, aset lokal, perapian detail, dan UI pengajuan tidak mengubah alur bisnis. `training_certificate` tetap metadata opsional setelah koreksi manual developer dengan panduan ChatGPT; taxonomy klasifikasi dan banner kondisional tetap ada. Developer mengonfirmasi responsivitas katalog/detail/pengajuan pada 1440, 1024, 768, 393, dan 375 CSS px. Detail pengujian ada pada `AI-USAGE.md`.
-- **Phase 9:** QA fungsional dan keamanan yang lebih luas, regresi dan bug fixing: instalasi WordPress baru, pemasangan theme/plugin dari repository, demo importer pada database baru termasuk impor berurutan/bersamaan, aktivasi/deaktivasi plugin, database katalog kosong, kompatibilitas permalink, request editor yang dimanipulasi, validasi sertifikasi di luar REST API, edge case data, serta guest nonce, spam, replay, duplikasi submission, dan cache. Hak redistribusi aset harus diselesaikan sebelum publikasi.
-- **Phase 10:** Dokumentasi instalasi berdasarkan environment yang benar-benar diuji, review akhir AI disclosure, dan submission di bawah kendali developer.
+- **Keputusan visual:** Beranda redirect sementara ke archive training dengan fallback. Developer memilih navbar putih di semua halaman walau katalog referensi berbeda. Anchor katalog, auto-hide sticky header, aset lokal, perapian detail dan request tidak mengubah alur bisnis. `training_certificate` tetap opsional setelah koreksi manual developer dengan panduan ChatGPT; taxonomy klasifikasi dan banner kondisional dipertahankan. Developer mengonfirmasi responsivitas pada 1440, 1024, 768, 393, dan 375 CSS px.
+- **Status saat akhir Phase 8:** QA instalasi baru, import, database kosong, permalink, pengujian keamanan, dan concurrency masih direncanakan untuk Phase 9. Hasil yang kemudian dikonfirmasi ada pada `QA-REPORT.md`; beberapa batas tetap terbuka.
+- **Phase 10:** README dan User Guide dari environment QA yang dilaporkan telah disusun, bahasa/komentar diseragamkan, screenshot dan disclosure direview, serta master acceptance direkonsiliasi. URL/lisensi spesifik aset masih perlu bukti; instalasi mengikuti README dari commit final dan submission Git oleh developer masih pending.

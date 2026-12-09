@@ -1,135 +1,133 @@
-# Architecture
+# Arsitektur
 
-Status update (Phase 9 Step 9.7): The developer confirmed the Phase 9 fresh-installation, hardening, and regression checks summarized in `QA-REPORT.md`: 134/134 cumulative checklist items with overlap, not unique cases or proof of production security. Phase 9 remains uncommitted; Phase 10 and uncovered master acceptance criteria remain pending. Earlier phase descriptions below are retained as historical implementation context.
+**Status terbaru (Phase 10 Step 10.3):** Developer mengonfirmasi QA fresh installation, hardening, dan regresi Phase 9: 134/134 butir checklist kumulatif yang tumpang tindih, bukan kasus unik atau bukti keamanan produksi. README, User Guide, dan 20 screenshot tersedia; rekonsiliasi master acceptance mencatat 37 lulus dan 19 pending. Git menunjukkan commit Phase 9 `9ffcd8f` dan commit footer terbaru `b0a22e8`; Codex tidak membuat commit tersebut. Instalasi dari commit final dan submission belum dilakukan. Lihat `QA-REPORT.md`. Riwayat fase di bawah tetap dibaca sesuai kondisi saat keputusan dibuat.
 
-## Confirmed planning decisions
+## Keputusan perencanaan yang dikonfirmasi
 
-The developer approved the Classic Theme and companion plugin, CPTs `training` and `fc_registration`, all four training taxonomies, exactly one certification status per training, native meta boxes with simple textareas, the metadata formats below, plugin-owned query helpers, independent pagination, up to three related trainings by category, and private registration storage. After Step 5.7, the developer clarified two distinct flows: enrollment for an existing training and a free-text training request without `training_id`. Keduanya telah diimplementasikan pada Phase 7; batasan keamanan dan QA lanjutan dijelaskan di bawah.
+Developer menyetujui Classic Theme dan companion plugin; CPT `training` dan `fc_registration`; empat taxonomy training; tepat satu status sertifikasi per training; Meta Box native dengan textarea sederhana; format metadata di bawah; query helper pada plugin; independent pagination; maksimal tiga related training sekategori; serta penyimpanan pendaftaran privat. Setelah Step 5.7, developer membedakan enrollment training yang sudah ada dari request training baru berjudul bebas tanpa `training_id`. Kedua alur diimplementasikan pada Phase 7.
 
-The companion plugin directory is `plugin/fresh-training-core` and its main file is `fresh-training-core.php`. The developer uses LocalWP and has configured the WordPress Page with slug `registration` and the primary navigation item. Prioritize core user flows before edge cases and additional features; avoid overengineering.
+Plugin berada di `plugin/fresh-training-core` dengan file utama `fresh-training-core.php`. Developer memakai LocalWP serta mengatur WordPress Page berslug `registration` dan item menu primary. Alur utama diprioritaskan sebelum edge case; hindari overengineering.
 
-Implementasi awal memakai logo teks, placeholder netral, ikon inline SVG, gradient/dekorasi CSS, dan system fonts. Phase 8 kemudian mengintegrasikan enam WebP lokal yang diberikan developer untuk mockup. Hak redistribusi dan kebenaran identitas/afiliasi yang tergambar belum dikonfirmasi; lihat `ASSET-AUDIT.md`. Jangan menafsirkan logo contoh footer sebagai klaim sertifikasi yang terverifikasi.
+Implementasi awal memakai logo teks, placeholder netral, SVG inline, dekorasi CSS, dan system fonts. Pada Phase 8 enam WebP lokal dari developer diintegrasikan untuk mockup technical test. Menurut developer aset diperoleh melalui Google dan dianggap terbuka, tetapi URL sumber serta lisensi/hak redistribusi spesifik belum terdokumentasi; lihat `ASSET-AUDIT.md`. Identitas/kontak dan emblem ditampilkan sebagai materi demonstrasi, bukan bukti sertifikasi atau afiliasi resmi.
 
-## System and technology
+## Sistem dan teknologi
 
-WordPress Core provides CMS, authentication, database APIs, and admin UI. A custom Classic Theme renders PHP templates, semantic HTML5, native CSS (Grid/Flexbox), and Vanilla JavaScript. A custom companion plugin owns content types, metadata, queries, validation, and submission handling. Storage uses WordPress tables in MySQL/MariaDB. LocalWP on Windows runs the local site; Git/GitHub manage the source repository under developer control.
+WordPress Core menyediakan CMS, autentikasi, API database, dan Admin UI. Classic Theme merender template PHP, HTML5 semantik, CSS native dengan Grid/Flexbox, dan Vanilla JavaScript. Companion plugin mengelola content type, metadata, query, validasi, serta submission. Data tersimpan pada tabel WordPress di MySQL/MariaDB. LocalWP di Windows menjalankan situs lokal; Git/GitHub dikelola developer.
 
 ```mermaid
 flowchart LR
-    Visitor[Visitor browser] --> Theme[Classic Theme: templates, CSS, JS]
-    Theme --> Plugin[Companion plugin: queries and form handling]
-    Admin[Authorized administrator] --> WP[WordPress Admin and Core APIs]
+    Pengunjung[Browser pengunjung] --> Theme[Classic Theme: template, CSS, JS]
+    Theme --> Plugin[Companion plugin: query dan form]
+    Admin[Administrator berwenang] --> WP[WordPress Admin dan Core API]
     Plugin --> WP
-    WP --> DB[(MySQL / MariaDB: posts, postmeta, terms)]
+    WP --> DB[(MySQL/MariaDB: posts, postmeta, terms)]
 ```
 
-## Responsibilities
+## Pembagian tanggung jawab teknis
 
 | Theme | Companion plugin |
 | --- | --- |
-| Header/footer, archive/detail/page templates, card partials, layout, responsive CSS, accordion and step UI, accessible messages | CPT/taxonomy registration, native meta boxes/save callbacks, field schemas, query helpers, admin registration management, Admin Post handlers, server validation and persistence |
+| Header/footer, template archive/detail/Page, komponen kartu, layout, CSS responsif, UI accordion/tahap, pesan aksesibel | Registrasi CPT/taxonomy, Meta Box native/save callback, schema field, query helper, pengelolaan pendaftaran di Admin, handler Admin Post, validasi dan penyimpanan server |
 
-Developer owns theme foundation, plugin/backend/security/integration/testing, plus header/navbar, training card, and curriculum accordion. AI supports scoped frontend work, planning, documentation, and review per AGENTS.md. Future implementation requires its own phase instruction.
+Developer bertanggung jawab atas foundation theme, plugin/backend/keamanan/integrasi/pengujian, serta implementasi awal header/navbar dan kartu. Curriculum accordion semula direncanakan sebagai tanggung jawab developer, tetapi implementasi native `<details>` pada Phase 5 dikerjakan Codex dalam template detail; lihat `AI-USAGE.md` Entry 15. AI juga membantu frontend yang ditugaskan, perencanaan, dokumentasi, dan review menurut AGENTS.md. Implementasi fase baru memerlukan instruksi tersendiri.
 
-## Data model
+## Model data
 
-### WordPress content
+### Konten WordPress
 
-| Entity | Storage and behavior |
+| Entitas | Penyimpanan dan perilaku |
 | --- | --- |
-| training | Public CPT for administrator-published training; title = training name, content = overview, featured image = training photo; published items only on public queries. A request never creates or publishes this CPT automatically. |
-| fc_registration | CPT nonpublik yang sudah aktif untuk enrollment dan training request; UI Admin dibatasi dengan capability `manage_options`, tanpa archive/single/search/REST publik; record disimpan dengan status `private` dan judul internal generik tanpa data kontak |
-| training_category | Training category taxonomy |
-| training_method | Delivery mode taxonomy, e.g. online/offline |
-| training_certification | Certification classification; certified/non-certified terms, exactly one per training |
-| training_location | Location taxonomy |
+| `training` | CPT publik untuk training yang diterbitkan administrator. Judul = nama training; konten = overview; featured image = foto training. Hanya post terbit muncul pada query publik. Request tidak membuat/menerbitkan post ini secara otomatis. |
+| `fc_registration` | CPT nonpublik untuk enrollment dan training request. Admin UI dibatasi capability `manage_options`; tidak ada archive/single/search/REST publik. Record berstatus `private` dengan judul internal generik tanpa kontak. |
+| `training_category` | Taxonomy kategori training. |
+| `training_method` | Taxonomy metode penyampaian, misalnya online/offline. |
+| `training_certification` | Taxonomy klasifikasi sertifikasi; term sertifikasi/nonsertifikasi, tepat satu per training terbit pada jalur yang ditangani. |
+| `training_location` | Taxonomy lokasi. |
 
-Reviewed taxonomies use simple native term management; category may be hierarchical, remaining taxonomies flat. Registration access is administrator-only using mapped capabilities; implementation must verify listing, editing, deletion, and metadata access, not merely hide the menu.
+Term dikelola melalui UI native; kategori dapat hierarkis dan taxonomy lain datar. Akses pendaftaran untuk administrator memakai mapped capabilities. Verifikasi harus mencakup daftar, edit, hapus, dan metadata, bukan hanya menyembunyikan menu.
 
-### Training post meta
+### Post Meta pelatihan
 
-| Key | Reviewed representation |
+| Key | Representasi yang direview |
 | --- | --- |
-| training_start_date / training_end_date | ISO YYYY-MM-DD dates; validate calendar dates and end >= start when both supplied |
-| training_certificate | Plain-text certificate/banner description; does not determine catalog classification |
-| training_curriculum | Textarea: group headings separated by blank lines, first line heading and remaining lines module entries; document parsing format in admin help |
-| training_requirements / training_facilities / training_learning_methods | Plain-text textarea, one item per non-empty line |
-| training_schedules | Textarea, one row per line: date label \| venue \| city; require three cells; no embedded pipe in a cell |
+| `training_start_date` / `training_end_date` | Tanggal ISO YYYY-MM-DD; validasi tanggal kalender dan selesai tidak mendahului mulai jika keduanya ada. |
+| `training_certificate` | Deskripsi teks biasa untuk sertifikat/banner; tidak menentukan klasifikasi katalog dan boleh kosong. |
+| `training_curriculum` | Textarea: grup dipisah baris kosong; baris pertama heading dan baris berikutnya modul. Format parsing perlu dijelaskan pada bantuan Admin. |
+| `training_requirements` / `training_facilities` / `training_learning_methods` | Textarea teks biasa, satu item per baris nonkosong. |
+| `training_schedules` | Textarea satu jadwal per baris: tanggal \| tempat \| lokasi; tepat tiga sel nonkosong, tanpa karakter pipe di dalam sel. |
 
-Use simple native meta boxes, not repeater interfaces. Schedule date labels may contain a readable date range; top-level ISO dates remain the source for sorting. Taxonomy location is the filter value; schedule city is descriptive. This avoids a separate session model at the cost of duplicated display data. Empty optional sections should be omitted with their anchor links.
+Gunakan Meta Box native, bukan repeater. Label tanggal jadwal boleh berupa rentang yang mudah dibaca; tanggal ISO utama dipakai untuk sort. Taxonomy lokasi adalah nilai filter; lokasi pada jadwal adalah deskripsi. Ini menghindari model sesi terpisah tetapi menggandakan sebagian data tampilan. Section opsional yang kosong beserta anchor-nya tidak ditampilkan.
 
 ### Metadata pendaftaran yang diimplementasikan
 
-| Key | Meaning and validation |
+| Key | Makna dan validasi |
 | --- | --- |
-| registration_type | Server-controlled semantic value: `enrollment` or `training_request`; validate independently from form origin |
-| training_id | Required for enrollment and validated against an existing published training; absent for training requests; never trust a hidden field |
-| training_title | Required; derive canonical title server-side for enrollment; sanitized free text for training requests; snapshot for admin history |
-| participant_count | Wajib berupa bilangan bulat positif untuk training request; tidak digunakan pada form enrollment |
-| company_name | Required in both forms |
-| contact_name / contact_email / contact_phone | Required; valid email; phone kept as text with reasonable permitted characters and digit count |
-| message | Required in enrollment per screenshot; optional in training requests |
+| `registration_type` | Nilai semantik ditentukan server: `enrollment` atau `training_request`; tidak bergantung pada asal form. |
+| `training_id` | Wajib untuk enrollment dan harus menunjuk training terbit yang ada; tidak disimpan untuk request; hidden field tidak dipercaya begitu saja. |
+| `training_title` | Wajib; judul kanonis dari server untuk enrollment; teks bebas disanitasi untuk request; snapshot bagi riwayat Admin. |
+| `participant_count` | Bilangan bulat positif untuk request; tidak dipakai pada enrollment. |
+| `company_name` | Wajib pada kedua form. |
+| `contact_name` / `contact_email` / `contact_phone` | Wajib; email valid; telepon disimpan sebagai teks dengan karakter dan jumlah digit yang dibatasi. |
+| `message` | Wajib pada enrollment menurut desain; opsional pada request. |
 
-Reviewed limits: names/company/title 200 characters, email 254, phone 40 with 7–15 digits, message 2,000; participant count 1–10,000. Store only relevant fields. No public participant list or registration detail endpoint.
+Batas yang direview: nama/perusahaan/judul 200 karakter, email 254, telepon 40 karakter dengan 7–15 digit, pesan 2.000, dan peserta 1–10.000. Simpan hanya field relevan. Tidak ada daftar peserta atau endpoint detail pendaftaran publik.
 
-`registration_source` (`quick`/`full`) pernah dibahas sebagai metadata asal form yang terpisah dari tipe semantik, tetapi tidak disimpan oleh implementasi saat ini; skema aktif menggunakan `registration_type`.
+`registration_source` (`quick`/`full`) pernah dibahas sebagai asal form terpisah dari tipe semantik, tetapi tidak disimpan dalam implementasi aktif; schema memakai `registration_type`. `fc_validate_registration()` menentukan tipe dari handler, melakukan sanitasi/validasi tiap field, memeriksa `training_id` enrollment terhadap training terbit tanpa password, dan mengambil judul kanonis dari database. Request memakai judul bebas yang disanitasi, tanpa `training_id`, dan mewajibkan `participant_count` 1–10000. Field yang tidak relevan tidak disimpan.
 
-`fc_validate_registration()` menetapkan tipe dari handler server, melakukan sanitasi dan validasi setiap field, memeriksa `training_id` enrollment terhadap pelatihan terbit yang tidak berpassword, lalu mengambil judul kanonis dari database. Training request memakai judul bebas yang disanitasi, tanpa `training_id`, dan mewajibkan `participant_count` 1–10000. Field yang tidak relevan dengan tipe pendaftaran tidak diteruskan ke penyimpanan.
+## Alur pengguna dan query katalog
 
-## User flows and catalog queries
+- Root URL memakai `front-page.php`: ketika CPT dan archive training ada, redirect sementara 302 ke katalog. Preview/kondisi tanpa archive memakai fallback theme agar post bawaan “Hello world” tidak menjadi beranda. Tidak ada query katalog ganda.
+- Header putih memakai menu WordPress atau fallback. Pada katalog, Beranda ke `#catalog-top` dan Pelatihan ke `#daftar-pelatihan`; dari halaman lain memakai root/archive dengan anchor. Anchor tidak mengubah state GET. `main.js` menyembunyikan header sticky setelah scroll turun lebih dari 6px dan menampilkannya saat scroll naik atau idle 300ms; transisi CSS 250ms. Menu mobile, fokus keyboard, Admin Bar, reduced motion, dan fallback tanpa JavaScript didukung.
+- Katalog → search/filter/sort GET → kartu → detail → anchor form enrollment sidebar untuk training terbit itu.
+- Katalog/menu primary → Page `registration` terbit → judul request bebas → kontak → konfirmasi → submit → notifikasi hasil. Tidak bergantung pada `training_id`.
+- Admin → membuat term/training, mengisi metadata/foto, menerbitkan, melihat hasil publik; secara terpisah mereview request/enrollment privat. Training baru setelah request disetujui dibuat manual, bukan otomatis.
+- Plugin memvalidasi state katalog dan menyusun query args; theme menjalankan satu `WP_Query` per section sertifikasi, masing-masing 12 post terbit per halaman. Search/filter/sort berbagi state yang divalidasi; counter halaman independen.
 
-- Root URL memakai `front-page.php`: bila CPT `training` dan URL archive tersedia, pengunjung diarahkan sementara (302) ke katalog. Preview atau kondisi tanpa archive memakai fallback theme sehingga post bawaan “Hello world” tidak menjadi beranda utama. `front-page.php` tidak menggandakan query katalog.
-- Header putih bersama memakai menu WordPress atau fallback. Di katalog, Beranda menuju `#catalog-top` dan Pelatihan menuju `#daftar-pelatihan`; dari halaman lain tautan memakai root/archive dengan anchor yang sesuai. Anchor hanya mengubah posisi halaman; parameter GET search/filter/sort dan counter pagination tetap dikelola oleh form/query helper. `main.js` menyembunyikan header sticky ketika scroll turun melewati ambang 6px, lalu menampilkannya saat scroll naik atau idle 300ms; CSS `transform` berlangsung 250ms. Menu mobile, keyboard focus, Admin Bar, reduced motion, dan fallback tanpa JavaScript tetap didukung.
-- Catalog -> apply GET search/filter/sort -> open a card -> detail -> anchor to the sidebar enrollment form for that published training.
-- Catalog or primary navigation -> published WordPress Page with slug `registration` -> free-text training request -> contact details -> confirmation -> submit -> result notification. The Page has no `training_id` dependency.
-- Admin -> create terms and training -> enter metadata/photo -> publish -> inspect public output; separately review private requests and enrollments. Admin may manually create a training after approving a request; no automatic creation or publication occurs.
-- The implemented plugin helpers validate catalog state and build query arguments; the theme runs one `WP_Query` per certification section, with 12 published trainings per page. Search, taxonomy filters, and sorting share a validated state. The two page counters remain independent. The technical contract is below.
+### Kontrak query katalog yang diterapkan pada Phase 6
 
-### Implemented catalog query contract (Phase 6)
-
-| Function | Responsibility |
+| Fungsi | Tanggung jawab |
 | --- | --- |
-| `fc_get_catalog_state(array $input): array` | Sanitize search text, validate existing taxonomy-term slugs, allowlist sorting, and normalize both positive page numbers |
-| `fc_get_catalog_query_args(array $state, string $section): array` | Build published-training query arguments for `sertifikasi` or `nonsertifikasi`, 12 posts per page, combined AND filters, certification conflict handling, and selected sort |
-| `fc_catalog_start_date_orderby(string $orderby, WP_Query $query): string` | Apply start-date ordering only to marked training queries; missing/empty dates sort last and IDs break ties descending |
-| `fc_get_catalog_page_url(array $state, string $section, int $page): string` | Build a section page URL while retaining validated search, filters, sorting, and the other section's page |
+| `fc_get_catalog_state(array $input): array` | Sanitasi search, validasi slug term yang ada, allowlist sort, normalisasi kedua nomor halaman positif. |
+| `fc_get_catalog_query_args(array $state, string $section): array` | Args query training terbit untuk `sertifikasi`/`nonsertifikasi`, 12 per halaman, filter AND, konflik sertifikasi, pilihan sort. |
+| `fc_catalog_start_date_orderby(string $orderby, WP_Query $query): string` | Urutan tanggal mulai hanya untuk query training yang ditandai; tanggal kosong terakhir, ID turun sebagai tie-breaker. |
+| `fc_get_catalog_page_url(array $state, string $section, int $page): string` | URL pagination section sambil menjaga search/filter/sort tervalidasi dan halaman section lain. |
 
-Supported GET keys are `q`, `category`, `method`, `certification`, `location`, `sort`, `certified_page`, and `noncertified_page`. Taxonomy values are term slugs. Sort values are `newest` (publication date descending, then ID descending), `title_asc` (title ascending, then ID descending), and `start_date_asc` (nonempty `training_start_date` ascending, missing/empty dates last, then ID descending). Only the `sertifikasi` and `nonsertifikasi` sections are queried. A conflicting certification filter yields no results in the opposite section.
+GET keys: `q`, `category`, `method`, `certification`, `location`, `sort`, `certified_page`, `noncertified_page`. Nilai taxonomy berupa slug. Pilihan sort: `newest` (publikasi turun, ID turun), `title_asc` (judul naik, ID turun), `start_date_asc` (tanggal mulai nonkosong naik, tanggal kosong terakhir, ID turun). Hanya section `sertifikasi` dan `nonsertifikasi` di-query; filter status yang bertentangan mengosongkan section lain.
 
-The GET form submits to the dynamic training archive URL without old page counters, so changed criteria restart both sections at page 1. A plain-permalink action retains the `post_type=training` routing parameter through a hidden field. The reset link uses the archive URL without catalog parameters. Pagination links use the plugin URL helper and preserve the other section's page. The theme presents visible counts, result ranges when posts are shown, and a bounded page-number window. For an out-of-range page, it does not infer an empty dataset or claim an unreliable total; a first-page recovery link preserves current criteria and the other page counter. A genuine page-1 empty result receives a no-results or certification-conflict message. The developer later confirmed fresh empty-catalog and plain-permalink behavior in Phase 9; see `QA-REPORT.md`.
+Form GET menuju URL archive dinamis tanpa counter lama sehingga perubahan kriteria mengembalikan kedua section ke halaman pertama. Plain permalink menyertakan `post_type=training` melalui hidden field. Reset menuju archive tanpa parameter katalog. URL pagination dari helper plugin menjaga halaman section lain. Theme menampilkan jumlah/rentang hasil bila ada dan jendela nomor halaman terbatas. Halaman di luar rentang tidak mengarang total nol; tautan pemulihan ke halaman pertama menjaga filter dan counter lain. Empty state halaman pertama memberi pesan tanpa hasil/konflik sertifikasi. Developer kemudian menguji katalog kosong dan plain permalink pada Phase 9.
 
-## Form submission flow
+## Alur submission form
 
 ```mermaid
 flowchart TD
-    A[Quick form or full form steps] --> B[POST to WordPress admin-post.php]
-    B --> C[Plugin handler: logged-in and guest actions]
-    C --> D[Verify nonce, submission token, source and field schema]
-    D --> E{Valid input?}
-    E -->|No| F[Show safe field errors and retain entered values]
-    E -->|Yes| G[Lock token, find prior record or insert private registration and metadata]
-    G --> H{Saved successfully?}
-    H -->|No| F
-    H -->|Yes| I[Safe redirect to success notification]
+    A[Quick form atau tahap form lengkap] --> B[POST ke admin-post.php WordPress]
+    B --> C[Handler plugin untuk pengguna login dan guest]
+    C --> D[Verifikasi nonce, token, asal, dan schema field]
+    D --> E{Input valid?}
+    E -->|Tidak| F[Error aman dan input lama]
+    E -->|Ya| G[Lock token, cari record lama atau simpan record privat dan metadata]
+    G --> H{Berhasil disimpan?}
+    H -->|Tidak| F
+    H -->|Ya| I[Redirect aman ke notifikasi sukses]
 ```
 
-Form enrollment aktif berada pada sidebar `single-training.php`; `training_id` dikirim sebagai hidden field dan diverifikasi ulang oleh server. Form training request aktif pada Page `registration`: tahap 1 judul bebas/jumlah peserta/perusahaan, tahap 2 kontak/pesan, dan tahap 3 ringkasan dengan `textContent`. JavaScript mengelola validasi per tahap, fokus, progress, dan transisi singkat. Tanpa JavaScript, seluruh input tahap 1–2 dan tombol kirim tetap tersedia. Kedua form memakai satu POST ke `admin-post.php`; tidak ada data pribadi pada URL atau browser storage.
+Enrollment aktif di sidebar `single-training.php`; `training_id` hidden diverifikasi ulang server. Request aktif pada Page `registration`: tahap 1 judul bebas/jumlah peserta/perusahaan, tahap 2 kontak/pesan, tahap 3 ringkasan dengan `textContent`. JavaScript mengelola validasi tiap tahap, fokus, progress, dan transisi. Tanpa JavaScript semua input dan submit tetap tersedia. Kedua form POST ke `admin-post.php` tanpa data pribadi pada URL atau browser storage.
 
-`registration-handler.php` mendaftarkan aksi `admin_post_*` dan `admin_post_nopriv_*` untuk `fc_submit_enrollment` serta `fc_submit_training_request`. Handler menolak selain POST (405), memverifikasi `action`, nonce, dan UUID token pengiriman yang terpisah dari nonce. Token di-hash dengan HMAC; named lock MySQL per token menserialkan lookup record privat yang sudah berhasil tersimpan dan pembuatan baru. Token hash disimpan sebagai metadata privat `_fc_submission_token` pada record, sehingga replay token yang sama mengembalikan record itu; token baru mewakili pengajuan baru. Form mempertahankan token untuk retry setelah validation/storage failure, dan JavaScript menahan submit ganda setelah validasi serta memulihkan tombol pada browser history. Handler memakai `fc_create_registration_once()` untuk memanggil service bila belum ada record. Service menyimpan CPT `fc_registration` berstatus `private` lewat WordPress API dengan metadata hasil validasi. Jika penulisan metadata gagal, service mencoba menghapus record yang belum lengkap; ini compensating cleanup, bukan transaksi database atomik. Hash bertahan selama record privat ada dan hilang saat record dihapus permanen; tidak ada token sementara terpisah untuk dibersihkan.
+`registration-handler.php` mendaftarkan aksi `admin_post_*` dan `admin_post_nopriv_*` untuk kedua tipe. Handler menolak selain POST (405), memverifikasi action, nonce, dan UUID token yang terpisah dari nonce. Token di-hash HMAC; named lock MySQL per token menserialkan pencarian record privat berhasil dan pembuatan baru. Hash disimpan sebagai `_fc_submission_token` privat; replay token sama mengembalikan record lama dan token baru berarti pengajuan baru. Token dipertahankan untuk retry setelah validasi/penyimpanan gagal; JavaScript menahan submit ganda setelah validasi dan memulihkan tombol setelah browser history. `fc_create_registration_once()` memanggil service jika record belum ada. Service menyimpan `fc_registration` privat dengan metadata tervalidasi melalui WordPress API. Jika metadata gagal ditulis, service mencoba menghapus record parsial; ini compensating cleanup, bukan transaksi atomik. Hash bertahan selama record ada dan hilang saat penghapusan permanen, tanpa token sementara terpisah.
 
-Hasil sukses atau error disimpan sebagai flash transient berumur lima menit, diakses melalui cookie token acak `HttpOnly` dan `SameSite=Lax`, lalu diambil dan dihapus oleh template sebelum output HTML. Flash mencakup status, pesan, daftar error, serta input lama yang disanitasi saat validasi gagal. Redirect aman memakai status 303 (Post/Redirect/Get) dan anchor form; `fc_feedback` pada URL sendiri tidak menentukan sukses. Kedua form memiliki notifikasi yang dapat ditutup dengan JavaScript tanpa mengubah input. Jika penyimpanan flash gagal, handler menampilkan hasil secara langsung tanpa meminta pengiriman ulang ketika data telah tersimpan.
+Hasil sukses/error disimpan sebagai flash transient lima menit, dengan cookie token acak `HttpOnly` dan `SameSite=Lax`; template mengambil/menghapusnya sebelum output HTML. Flash berisi status, pesan, error, dan input lama tersanitasi. Redirect aman 303 (Post/Redirect/Get) menuju anchor form; parameter `fc_feedback` sendiri tidak menentukan sukses. Notifikasi dapat ditutup tanpa mengubah input. Jika flash gagal disimpan, handler menampilkan hasil langsung tanpa meminta submit ulang jika data sudah tersimpan.
 
-`registration-admin.php` menyediakan kolom daftar dan detail metadata read-only bagi administrator, menghilangkan Quick Edit/Bulk Edit, menolak jalur update editor standar, serta menjaga tipe dan status record saat operasi WordPress berlangsung. Trash, Restore, dan hapus permanen tetap tersedia. Proteksi UI dan hook ini bukan immutability pada tingkat database; uji request editor yang dimanipulasi masih diperlukan.
+`registration-admin.php` menyediakan kolom daftar dan metadata read-only bagi administrator, menghilangkan Quick/Bulk Edit, menolak update editor standar, dan menjaga tipe/status record pada operasi WordPress. Trash, Restore, dan hapus permanen tersedia. UI/hook ini bukan immutability database; request editor yang dimanipulasi masih perlu diuji.
 
-## Current repository structure
+## Struktur repository saat ini
 
 ```text
 fresh-consultant/
   AGENTS.md
   .gitignore
-  docs/                             # requirements, architecture, acceptance, assets, design, AI disclosure
-  demo-data/                        # WP-CLI entry point and usage guide
-  references/                       # local only, not distributable
+  docs/                            # kebutuhan, arsitektur, acceptance, aset, desain, AI, QA
+  demo-data/                       # jalur WP-CLI dan panduan
+  references/                      # lokal, tidak untuk distribusi
   theme/fresh-consultant/
     style.css
     functions.php
@@ -151,7 +149,7 @@ fresh-consultant/
     assets/css/registration.css
     assets/js/main.js
     assets/js/registration.js
-    assets/images/               # enam WebP lokal; nama dan asal dicatat di ASSET-AUDIT.md
+    assets/images/              # enam WebP lokal; lihat ASSET-AUDIT.md
   plugin/fresh-training-core/
     fresh-training-core.php
     includes/post-types.php
@@ -169,27 +167,27 @@ fresh-consultant/
     demo-data/trainings.php
 ```
 
-File dalam struktur ini tersedia pada workspace saat ini. WordPress Page dan menu utama merupakan konfigurasi database oleh developer, bukan file repository. Modul katalog dan seluruh modul pendaftaran di atas dimuat dari `fresh-training-core.php`. File demo-data hanya digunakan untuk import/review dan bukan data pendaftaran publik. Enam WebP mencakup hero katalog, gambar default training, ilustrasi pengajuan, logo putih, serta dua logo contoh footer; `front-page.php` merupakan redirect/fallback, bukan landing page kedua.
+WordPress Page dan menu utama adalah konfigurasi database developer, bukan file repository. File utama plugin memuat modul katalog/pendaftaran. Demo data bukan pendaftaran publik. Enam WebP mencakup hero, gambar default training, ilustrasi request, logo putih, dan dua emblem demonstrasi footer. `front-page.php` adalah redirect/fallback, bukan landing page tambahan. Seluruh 20 screenshot implementasi pada `docs/screenshots/` digunakan dalam README dan User Guide; developer mengonfirmasi data kontak dan pendaftaran yang terlihat sebagai data dummy. Status Git aktual perlu diperiksa sebelum menyatakan berkas tersebut telah masuk commit.
 
-## Local development strategy
+## Strategi development lokal
 
-The developer created the LocalWP site and connected theme and plugin directories to WordPress using directory junctions. WordPress runtime stays outside the repository. Exclude runtime, database dumps, credentials, private submissions, and unapproved references from submission. Phase 10 still needs installation and configuration instructions in the final README, including activation, permalink refresh, Page/menu setup, and safe demo content.
+Developer membuat situs LocalWP dan menghubungkan direktori theme/plugin ke WordPress lewat directory junction. Runtime WordPress berada di luar repository. Jangan menyertakan runtime, dump database, credential, pendaftaran privat, atau referensi tanpa izin dalam submission. README kini menjelaskan aktivasi, refresh permalink, Page/menu, dan demo aman; instalasi dengan mengikuti README dari commit final belum diuji.
 
-## Security and trade-offs
+## Keamanan dan trade-off
 
-Phase 9 source update: `admin.php` retains REST certification validation and adds post-save, relationship, and term-change checks for published/scheduled trainings on handled WordPress paths. A draft may lack certification; an invalid published classification is restored to the prior single valid term where possible or returned to draft with Admin feedback. This is not a database constraint. `meta-boxes.php` now validates each nonblank schedule line as three nonempty pipe-separated values and reports malformed schedule or calendar/range dates without overwriting the previous valid metadata. `functions.php` displays an authorized Admin dependency notice, while `header.php` omits known broken catalog links when the training CPT is unavailable. The demo importer still creates drafts, assigns terms/metadata, then publishes. BUG-001 allows empty optional `training_certificate` without writing that metadata, while `training_certification` taxonomy remains the classification source. The developer tested these paths as described in `QA-REPORT.md`.
+Pada Phase 9, `admin.php` mempertahankan validasi REST dan menambah pemeriksaan pasca-simpan, perubahan relasi, serta term untuk training terbit/terjadwal pada jalur WordPress yang ditangani. Draft boleh tanpa sertifikasi; klasifikasi terbit invalid dipulihkan ke satu term valid sebelumnya bila memungkinkan atau dikembalikan ke draft dengan feedback Admin. Ini bukan constraint database. `meta-boxes.php` memvalidasi setiap jadwal nonkosong sebagai tiga nilai nonkosong dan melaporkan tanggal kalender/rentang atau jadwal invalid tanpa menimpa nilai valid lama. `functions.php` memberi dependency notice Admin berwenang; `header.php` menyembunyikan tautan katalog yang pasti rusak saat CPT tidak ada. Importer tetap membuat draft, menetapkan term/metadata, lalu publish. BUG-001 mengizinkan `training_certificate` opsional kosong tanpa baris metadata; taxonomy tetap sumber klasifikasi. Jalur yang diuji tercatat di `QA-REPORT.md`.
 
-- Validate and sanitize independently of browser checks; escape HTML, attributes and URLs in their output contexts. Use Core data APIs and check errors.
-- Nonces verify requests, not authorization or spam prevention. Admin saves also require capability checks, autosave/revision guards, and valid post types.
-- Do not expose registrations through REST, search, feeds, archives, sitemaps, or public query helpers; verify unauthorized access directly. Return no PII in URLs or logs; never store credentials/real applicant data in Git.
-- Query parameters and sorting map to known options; never accept raw SQL/order expressions. Safe redirects use controlled local destinations.
-- Theme should fail gracefully with a clear admin notice when companion plugin is inactive.
-- Native textareas reduce development effort but require documented formatting. Two queries make independent pagination straightforward with some extra query cost. In-page state is simpler and avoids browser PII storage but does not survive reload. No custom tables or booking/session engine are needed for this scope.
+- Validasi/sanitasi tetap dilakukan di server; HTML, atribut, dan URL di-escape menurut konteks. Gunakan Core data API dan tangani error.
+- Nonce memverifikasi request, bukan otorisasi atau anti-spam. Penyimpanan Admin juga perlu capability check, guard autosave/revision, dan post type yang benar.
+- Jangan membuka pendaftaran melalui REST, search, feed, archive, sitemap, atau helper publik; uji akses tanpa izin secara langsung. Jangan taruh PII pada URL/log atau data nyata/credential pada Git.
+- Parameter query/sort dibatasi ke pilihan dikenal, bukan SQL/order mentah. Redirect memakai tujuan lokal yang dikendalikan.
+- Theme harus memberi fallback dan Admin notice saat companion plugin nonaktif.
+- Textarea native menghemat kompleksitas tetapi formatnya perlu didokumentasikan. Dua query memudahkan pagination independen dengan sedikit biaya query tambahan. State dalam halaman menghindari browser storage PII tetapi tidak bertahan setelah reload. Tidak diperlukan custom table atau booking/session engine.
 
 ### Batasan dan pengujian lanjutan
 
-- Nonce WordPress untuk guest tidak terikat secara individual ke setiap sesi. Rate limiting dan anti-spam belum diimplementasikan. Token dan database named lock kini melindungi pengiriman ulang pada jalur yang diuji, tetapi tidak membentuk constraint unik di database. Reconnect database saat lock aktif belum diuji; storage/cleanup failure setelah perubahan ini belum diuji ulang secara menyeluruh.
-- Penghapusan record setelah kegagalan metadata adalah compensating cleanup, bukan transaksi atomik. Kedaluwarsa transient tidak menjamin penghapusan fisik segera, dan konsumsi flash secara bersamaan belum diuji menyeluruh.
-- Deployment produksi memerlukan HTTPS serta pengecualian cache untuk halaman/form dan respons yang menampilkan nonce atau flash. Tidak ada klaim kesiapan produksi sebelum konfigurasi tersebut diverifikasi.
-- Detail Admin yang read-only bukan immutability database. Request update editor yang dimanipulasi secara langsung masih perlu pengujian keamanan tambahan.
-- Phase 9 QA yang dikonfirmasi developer mencakup instalasi WordPress baru, import dan replay berurutan, lock contention/recovery, aktivasi/deaktivasi plugin, permalink, katalog kosong, data edge cases, sejumlah jalur sertifikasi non-REST, replay/concurrent submission token yang sama, serta security smoke checks. Detail dan batasnya ada di `QA-REPORT.md`. Dua importer penuh yang berjalan bersamaan, reconnect database di tengah lock, manipulated Admin requests secara menyeluruh, dan konfigurasi cache produksi belum diuji. Hak redistribusi aset harus didokumentasikan sebelum publikasi.
+- Guest nonce belum terikat individual ke sesi; rate limiting/anti-spam tidak ada. Token dan named lock melindungi replay pada jalur diuji, tetapi bukan constraint unik database. Reconnect saat lock aktif dan storage/cleanup failure setelah perubahan belum diuji menyeluruh.
+- Penghapusan record ketika metadata gagal adalah compensating cleanup, bukan transaksi atomik. Kedaluwarsa transient tidak menjamin penghapusan fisik segera; konsumsi flash concurrent belum diuji menyeluruh.
+- Produksi memerlukan HTTPS dan pengecualian cache untuk halaman/form/respons nonce atau flash. Tidak ada klaim kesiapan produksi sebelum konfigurasi diverifikasi.
+- Tampilan Admin read-only bukan immutability database; manipulated editor requests masih perlu pengujian lebih luas.
+- QA Phase 9 developer mencakup instalasi baru, import/replay berurutan, lock contention/pemulihan, aktivasi/deaktivasi, permalink, katalog kosong, edge case, beberapa jalur sertifikasi non-REST, replay/concurrent token sama, dan security smoke test. Dua importer penuh concurrent, reconnect saat lock aktif, manipulated Admin requests secara menyeluruh, dan cache produksi belum diuji. Hak redistribusi aset perlu didokumentasikan sebelum publikasi.

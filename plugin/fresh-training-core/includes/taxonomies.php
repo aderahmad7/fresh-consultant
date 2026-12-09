@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Register training taxonomies.
+ * Mendaftarkan taxonomy pelatihan.
  *
  * @package Fresh_Training_Core
  */

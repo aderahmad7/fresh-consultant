@@ -1,6 +1,6 @@
 <?php
 /**
- * Fictional training records for local demonstration only.
+ * Data pelatihan fiktif hanya untuk demonstrasi lokal.
  *
  * @return array<int, array<string, mixed>>
  */

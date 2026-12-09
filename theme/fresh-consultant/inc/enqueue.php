@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Enqueue theme styles and scripts.
+ * Memuat style dan script theme melalui enqueue WordPress.
  *
  * @package Fresh_Consultant
  */

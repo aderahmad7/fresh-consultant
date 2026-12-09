@@ -1,6 +1,6 @@
 <?php
 /**
- * Compatibility entry point. The canonical dataset ships with the plugin.
+ * Jalur kompatibilitas; dataset kanonis berada di dalam plugin.
  */
 
 defined('ABSPATH') || exit;

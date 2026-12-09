@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Private registration post type.
+ * Post type privat untuk data pendaftaran.
  *
  * @package Fresh_Training_Core
  */

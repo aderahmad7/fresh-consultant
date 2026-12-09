@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared demo import service for WP-CLI and WordPress Admin.
+ * Layanan import data demo bersama untuk WP-CLI dan WordPress Admin.
  *
  * @package Fresh_Training_Core
  */
@@ -108,7 +108,7 @@ function fc_find_demo_posts($demo_id)
     $by_marker = get_posts($query + [
         'meta_query' => [['key' => '_fc_demo_id', 'value' => $demo_id, 'compare' => '=']],
     ]);
-    // The slug also catches a draft if its first metadata write failed.
+    // Slug juga menemukan draft ketika penulisan metadata pertama gagal.
     $by_slug = get_posts($query + ['name' => $demo_id]);
     return array_values(array_unique(array_merge($by_marker, $by_slug)));
 }
@@ -135,7 +135,7 @@ function fc_import_demo_trainings()
         $result['errors'][] = $valid->get_error_message();
         return $result;
     }
-    // A MySQL/MariaDB named lock is atomic and owned by this DB connection.
+    // Named lock MySQL/MariaDB bersifat atomik dan dimiliki koneksi database ini.
     $lock_name = 'fc_demo_' . md5($wpdb->dbname . ':' . $wpdb->prefix);
     $acquired = $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)', $lock_name));
     if ((string) $acquired !== '1') {
@@ -209,7 +209,7 @@ function fc_import_demo_trainings()
             }
             if ($failure === '') {
                 foreach ($training['meta'] as $key => $value) {
-                    // An empty certificate is optional and has no postmeta row, as in the admin meta box.
+                    // Sertifikat kosong bersifat opsional dan tidak disimpan sebagai baris postmeta, sesuai Meta Box Admin.
                     if ($key === 'training_certificate' && $value === '') {
                         continue;
                     }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Registration data validation.
+ * Validasi data pendaftaran.
  *
  * @package Fresh_Training_Core
  */
@@ -9,7 +9,7 @@
 defined('ABSPATH') || exit;
 
 /**
- * Get the length of a registration field.
+ * Menghitung panjang nilai field pendaftaran.
  */
 function fc_registration_text_length(string $value): int
 {
@@ -19,10 +19,10 @@ function fc_registration_text_length(string $value): int
 }
 
 /**
- * Validate and normalize registration form data.
+ * Memvalidasi dan menormalisasi data formulir pendaftaran.
  *
- * @param array  $input WordPress-slashed request data.
- * @param string $type  Server-controlled registration type.
+ * @param array  $input Data request dengan slashing WordPress.
+ * @param string $type  Jenis pendaftaran yang ditentukan server.
  * @return array|WP_Error
  */
 function fc_validate_registration(
@@ -47,7 +47,7 @@ function fc_validate_registration(
         'registration_type' => $type,
     ];
 
-    // Read a string from the request safely.
+    // Membaca string dari request secara aman.
     $get_string = static function ($key) use ($input, $errors) {
         if (!array_key_exists($key, $input)) {
             return '';
@@ -65,7 +65,7 @@ function fc_validate_registration(
         return trim(wp_unslash($input[$key]));
     };
 
-    // Validate required single-line text fields.
+    // Memvalidasi field teks satu baris yang wajib.
     $text_fields = [
         'company_name' => [
             'label' => 'Nama perusahaan',
@@ -106,7 +106,7 @@ function fc_validate_registration(
         $data[$key] = $value;
     }
 
-    // Validate email.
+    // Memvalidasi alamat email.
     $email = $get_string('contact_email');
 
     if (
@@ -122,7 +122,7 @@ function fc_validate_registration(
 
     $data['contact_email'] = sanitize_email($email);
 
-    // Validate phone number.
+    // Memvalidasi nomor telepon.
     $phone = $get_string('contact_phone');
 
     $phone_digits = preg_replace(
@@ -146,7 +146,7 @@ function fc_validate_registration(
 
     $data['contact_phone'] = $phone;
 
-    // Validate message.
+    // Memvalidasi pesan.
     $message = sanitize_textarea_field(
         $get_string('message')
     );
@@ -167,7 +167,7 @@ function fc_validate_registration(
 
     $data['message'] = $message;
 
-    // Validate enrollment-specific fields.
+    // Memvalidasi field khusus enrollment.
     if ($type === 'enrollment') {
         $training_id = filter_var(
             $get_string('training_id'),
@@ -192,14 +192,14 @@ function fc_validate_registration(
         } else {
             $data['training_id'] = $training->ID;
 
-            // Never trust the submitted training title.
+            // Judul pelatihan dari request tidak boleh dipercaya sebagai sumber kanonis.
             $data['training_title'] = sanitize_text_field(
                 $training->post_title
             );
         }
     }
 
-    // Validate training-request-specific fields.
+    // Memvalidasi field khusus pengajuan pelatihan.
     if ($type === 'training_request') {
         $participant_count = filter_var(
             $get_string('participant_count'),

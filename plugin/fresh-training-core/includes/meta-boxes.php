@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Training metadata management.
+ * Pengelolaan metadata pelatihan.
  *
  * @package Fresh_Training_Core
  */
@@ -140,7 +140,7 @@ function fc_is_valid_training_date($value)
 
 function fc_save_training_meta($post_id)
 {
-    // 1. Ignore autosaves and revisions.
+    // 1. Lewati autosave dan revision.
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
         return;
     }
@@ -149,7 +149,7 @@ function fc_save_training_meta($post_id)
         return;
     }
 
-    // 2. Verify nonce.
+    // 2. Verifikasi nonce.
     if (
         !isset($_POST['fc_training_meta_nonce']) ||
         !is_string($_POST['fc_training_meta_nonce'])
@@ -165,12 +165,12 @@ function fc_save_training_meta($post_id)
         return;
     }
 
-    // 3. Check user permissions.
+    // 3. Periksa izin pengguna.
     if (!current_user_can('edit_post', $post_id)) {
         return;
     }
 
-    // 4. Collect and sanitize submitted values.
+    // 4. Kumpulkan dan sanitasi nilai yang dikirim.
     $fields = fc_get_training_meta_fields();
     $values = [];
 
@@ -193,7 +193,7 @@ function fc_save_training_meta($post_id)
         $values[$key] = $value;
     }
 
-    // 5. Validate training dates as a pair.
+    // 5. Validasi tanggal mulai dan selesai sebagai pasangan.
     $start_date = $values['training_start_date'] ?? '';
     $end_date = $values['training_end_date'] ?? '';
 
@@ -229,7 +229,7 @@ function fc_save_training_meta($post_id)
         }
     }
 
-    // 6. Save validated metadata.
+    // 6. Simpan metadata yang telah divalidasi.
     foreach ($values as $key => $value) {
 
         if ($value === '') {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Administrator interface for the optional demo data import.
+ * Antarmuka Admin untuk import data demo opsional.
  *
  * @package Fresh_Training_Core
  */

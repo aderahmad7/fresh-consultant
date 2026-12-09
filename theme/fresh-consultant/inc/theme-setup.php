@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Theme setup and supported features.
+ * Konfigurasi theme dan fitur yang didukung.
  *
  * @package Fresh_Consultant
  */

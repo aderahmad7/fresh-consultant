@@ -1,6 +1,6 @@
 <?php
 /**
- * Template for requests that WordPress identifies as not found.
+ * Template untuk permintaan yang dikenali WordPress sebagai halaman tidak ditemukan.
  *
  * @package Fresh_Consultant
  */

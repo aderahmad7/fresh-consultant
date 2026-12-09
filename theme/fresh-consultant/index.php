@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Main template file.
+ * Template utama.
  *
  * @package Fresh_Consultant
  */

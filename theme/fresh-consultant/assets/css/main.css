@@ -1,4 +1,4 @@
-/* Design foundations: opt-in components keep editor content and existing templates intact. */
+/* Fondasi desain: komponen terarah menjaga konten editor dan template yang sudah ada. */
 :root {
     --fc-color-navy: #03112d;
     --fc-color-ink: #17213a;
@@ -213,7 +213,7 @@ textarea.fc-field {
     }
 }
 
-/* Header and navigation */
+/* Header dan navigasi */
 
 .site-header {
     position: sticky;
@@ -430,7 +430,7 @@ body.admin-bar .site-header {
     }
 }
 
-/* Shared footer */
+/* Footer bersama */
 
 .site-footer {
     background: #03112d;
@@ -609,7 +609,7 @@ body.admin-bar .site-header {
     }
 }
 
-/* 404 page */
+/* Halaman 404 */
 
 .not-found-page {
     display: grid;
