@@ -4,24 +4,84 @@ Panduan ini ditujukan kepada reviewer setelah menyiapkan WordPress. Untuk pemasa
 
 ## A. Setup awal
 
-1. Salin folder theme dan plugin sesuai [instruksi instalasi](../README.md#instalasi-manual), lalu aktifkan **Fresh Training Core** di **Plugins → Installed Plugins** dan **Fresh Consultant** di **Appearance → Themes**. Aktifkan plugin agar CPT, data, dan formulir tersedia.
+Ikuti [README bagian instalasi](../README.md#instalasi) untuk menyiapkan WordPress. Pilih **satu** metode untuk setiap komponen: upload ZIP dari [packages](../packages/) atau salin folder source secara manual. Paket ZIP dan folder source memuat komponen yang sama.
 
-   <img src="screenshots/guide/08-plugin-activation.webp" width="720" alt="Daftar plugin WordPress dengan Fresh Training Core aktif">
+### Pasang plugin Fresh Training Core
 
-   *Gambar 08 — plugin Fresh Training Core aktif di Admin.*
+**Upload ZIP (direkomendasikan):**
 
-   <img src="screenshots/guide/07-theme-activation.webp" width="720" alt="Halaman Themes WordPress dengan Fresh Consultant sebagai theme aktif">
+1. Buka **Plugins → Add Plugin**. Jika plugin belum tersedia, theme yang aktif dapat menampilkan dependency notice seperti pada gambar berikut.
 
-   *Gambar 07 — theme Fresh Consultant aktif.*
+   <img src="screenshots/guide/25-plugin-before-installation.webp" width="720" alt="Daftar plugin kosong dengan pemberitahuan bahwa Fresh Training Core perlu diaktifkan">
 
-2. Di **Settings → Permalinks**, pilih **Post name**, lalu simpan. Bila URL detail masih 404, simpan ulang permalink setelah plugin aktif.
-3. Di **Pages → Add New**, buat Page **Pengajuan Pelatihan** dengan slug `registration` dan template **Training Request**. Terbitkan Page. Slug diperlukan oleh integrasi pengajuan saat ini.
+   *Gambar 25 — Fresh Training Core belum tersedia; theme menampilkan dependency notice.*
+
+2. Klik **Upload Plugin**, pilih [fresh-training-core.zip](../packages/fresh-training-core.zip), lalu klik **Install Now**.
+
+   <img src="screenshots/guide/26-plugin-upload-zip.webp" width="720" alt="Form Upload Plugin dengan fresh-training-core.zip terpilih">
+
+   *Gambar 26 — file ZIP plugin dipilih sebelum instalasi.*
+
+3. Setelah pesan instalasi berhasil, klik **Activate Plugin**. Gambar 27 masih menampilkan tombol aktivasi; pesan sukses instalasi saja belum membuktikan plugin aktif.
+
+   <img src="screenshots/guide/27-plugin-install-success.webp" width="720" alt="Pesan Plugin installed successfully dengan tombol Activate Plugin">
+
+   *Gambar 27 — instalasi plugin berhasil; lanjutkan dengan aktivasi.*
+
+**Salin folder manual:** salin `plugin/fresh-training-core/` ke `wp-content/plugins/fresh-training-core/`, lalu aktifkan melalui **Plugins → Installed Plugins**.
+
+Pada kedua metode, buka **Plugins → Installed Plugins** dan pastikan **Fresh Training Core** aktif.
+
+<img src="screenshots/guide/08-plugin-activation.webp" width="720" alt="Daftar plugin WordPress dengan Fresh Training Core aktif">
+
+*Gambar 08 — verifikasi Fresh Training Core aktif.*
+
+### Pasang theme Fresh Consultant
+
+**Upload ZIP (direkomendasikan):**
+
+1. Buka **Appearance → Themes → Add Theme**. Gambar 22 memperlihatkan theme lain masih aktif sebelum Fresh Consultant dipasang.
+
+   <img src="screenshots/guide/22-theme-before-installation.webp" width="720" alt="Halaman Themes sebelum pemasangan Fresh Consultant, dengan theme lain berstatus Active">
+
+   *Gambar 22 — Fresh Consultant belum terpasang dan theme lain masih aktif.*
+
+2. Klik **Upload Theme**, pilih [fresh-consultant.zip](../packages/fresh-consultant.zip), lalu klik **Install Now**.
+
+   <img src="screenshots/guide/23-theme-upload-zip.webp" width="720" alt="Form Upload Theme dengan fresh-consultant.zip terpilih">
+
+   *Gambar 23 — file ZIP theme dipilih sebelum instalasi.*
+
+3. Setelah pesan instalasi berhasil, klik **Activate**. Gambar 24 masih menampilkan tautan aktivasi; pesan sukses instalasi saja belum membuktikan theme aktif.
+
+   <img src="screenshots/guide/24-theme-install-success.webp" width="720" alt="Pesan Theme installed successfully dengan tautan Activate">
+
+   *Gambar 24 — instalasi theme berhasil; lanjutkan dengan aktivasi.*
+
+**Salin folder manual:** salin `theme/fresh-consultant/` ke `wp-content/themes/fresh-consultant/`, lalu aktifkan melalui **Appearance → Themes**.
+
+Pada kedua metode, buka **Appearance → Themes** dan pastikan **Fresh Consultant** berstatus **Active**.
+
+<img src="screenshots/guide/07-theme-activation.webp" width="720" alt="Halaman Themes WordPress dengan Fresh Consultant sebagai theme aktif">
+
+*Gambar 07 — verifikasi Fresh Consultant aktif.*
+
+<img src="screenshots/guide/21-theme-active-verification.webp" width="720" alt="Halaman Themes dengan label Active: Fresh Consultant">
+
+*Gambar 21 — label Active pada Fresh Consultant di website final.*
+
+### Konfigurasi setelah instalasi
+
+Sebelum membuat Page, verifikasi **Fresh Training Core aktif** dan **Fresh Consultant Active**. Plugin menyediakan data dan logika aplikasi; theme menyediakan antarmuka dan template **Training Request**. Template tersebut tidak tersedia jika theme belum aktif, walaupun plugin sudah aktif.
+
+1. Di **Settings → Permalinks**, pilih **Post name**, lalu simpan. Bila URL detail masih 404, simpan ulang permalink setelah plugin aktif.
+2. Di **Pages → Add New**, buat Page **Pengajuan Pelatihan** dengan slug `registration` dan template **Training Request**. Terbitkan Page. Slug diperlukan oleh integrasi pengajuan saat ini.
 
    <img src="screenshots/guide/09-registration-page-setup.webp" width="720" alt="Pengaturan Page Pengajuan Pelatihan dengan status Published, slug registration, dan template Training Request">
 
    *Gambar 09 — periksa slug, template, dan status Page pada panel pengaturan.*
-4. Menu fallback menampilkan Beranda, Pelatihan saat arsip tersedia, dan Ajukan Pelatihan saat Page `registration` terbit. Untuk menu kustom, gunakan **Appearance → Menus** dan lokasi **Primary Navigation**.
-5. Opsional: buka **Tools → Fresh Consultant Demo Data** lalu pilih **Import Demo Data**. Dataset berisi 26 data contoh: 13 Sertifikasi dan 13 Nonsertifikasi. Pada database kosong hasil yang diharapkan 26 dibuat, 0 dilewati, 0 gagal. Periksa ringkasan di halaman Admin; bila ada gagal, baca pesan rinci dan [panduan pemulihan](../demo-data/README.md). Import ulang terhadap seluruh record lengkap akan melewatinya.
+3. Menu fallback menampilkan Beranda, Pelatihan saat arsip tersedia, dan Ajukan Pelatihan saat Page `registration` terbit. Untuk menu kustom, gunakan **Appearance → Menus** dan lokasi **Primary Navigation**.
+4. Opsional: buka **Tools → Fresh Consultant Demo Data** lalu pilih **Import Demo Data**. Dataset berisi 26 data contoh: 13 Sertifikasi dan 13 Nonsertifikasi. Pada database kosong hasil yang diharapkan 26 dibuat, 0 dilewati, 0 gagal. Periksa ringkasan di halaman Admin; bila ada gagal, baca pesan rinci dan [panduan pemulihan](../demo-data/README.md). Import ulang terhadap seluruh record lengkap akan melewatinya.
 
    <img src="screenshots/guide/10-demo-importer.webp" width="720" alt="Halaman Tools Fresh Consultant Demo Data dengan tombol import">
 
@@ -143,6 +203,9 @@ Buka menu **Pendaftaran** untuk melihat record **Enrollment** dan **Pengajuan Pe
 | Gejala | Pemeriksaan awal |
 | --- | --- |
 | Fitur pelatihan/form hilang | Pastikan **Fresh Training Core** aktif di Plugins. Theme tetap memberi fallback saat plugin tidak aktif. |
+| Template **Training Request** tidak tersedia pada editor Page | Theme **Fresh Consultant** mungkin belum aktif. Buka **Appearance → Themes**, aktifkan theme, lalu buka ulang editor Page dan pilih template **Training Request**. Jika tetap tidak tersedia, periksa apakah folder theme dan file `page-registration.php` sudah disalin dengan benar. |
+| Pemberitahuan dependency Fresh Training Core | Plugin belum terpasang atau belum aktif. Buka **Plugins → Installed Plugins**; jika belum tersedia, pasang melalui salah satu [metode instalasi](#pasang-plugin-fresh-training-core), lalu aktifkan. Periksa kembali katalog dan formulir. |
+| Upload ZIP gagal | Pastikan ZIP sesuai jenis komponen; jangan unggah ZIP seluruh repository sebagai satu theme/plugin. Periksa apakah file ZIP dapat dibaca dan tidak rusak serta batas ukuran upload WordPress/PHP. Gunakan metode salin folder manual bila upload tetap gagal. |
 | Katalog kosong | Periksa apakah ada post `training` berstatus Published; import data dummy bila diperlukan. Bersihkan search/filter aktif. |
 | Halaman Ajukan Pelatihan tidak ada | Pastikan Page slug `registration` sudah Published, template **Training Request** dipilih, dan plugin aktif. Menu fallback hanya menampilkan link bila Page tersedia. |
 | Detail/arsip menghasilkan 404 | Simpan ulang **Settings → Permalinks → Post name** setelah plugin aktif; periksa status post. |

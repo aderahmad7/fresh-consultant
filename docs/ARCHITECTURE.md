@@ -1,6 +1,6 @@
 # Arsitektur
 
-**Status terbaru (Phase 10 Step 10.3):** Developer mengonfirmasi QA fresh installation, hardening, dan regresi Phase 9: 134/134 butir checklist kumulatif yang tumpang tindih, bukan kasus unik atau bukti keamanan produksi. README, User Guide, dan 20 screenshot tersedia; rekonsiliasi master acceptance mencatat 37 lulus dan 19 pending. Git menunjukkan commit Phase 9 `9ffcd8f` dan commit footer terbaru `b0a22e8`; Codex tidak membuat commit tersebut. Instalasi dari commit final dan submission belum dilakukan. Lihat `QA-REPORT.md`. Riwayat fase di bawah tetap dibaca sesuai kondisi saat keputusan dibuat.
+**Status terbaru (Phase 10 Step 10.4):** Developer mengonfirmasi QA Phase 9 sebanyak 134/134 butir checklist kumulatif yang tumpang tindih serta fresh installation final melalui penyalinan folder dengan fungsi website dan kedua form berjalan normal. Developer kemudian menguji pemasangan ulang melalui ZIP pada environment final yang sama. README, User Guide, 27 screenshot, dan dua ZIP instalasi tersedia; rekonsiliasi master acceptance tetap 37 lulus dan 19 pending. Kendala template request sebelum theme aktif diselesaikan melalui aktivasi theme dan koreksi panduan, tanpa perubahan source. Clone final berada pada HEAD `7a72018` saat diperiksa, tetapi hash berkas yang terpasang saat uji belum dibuktikan; submission belum dikonfirmasi. Lihat `QA-REPORT.md`. Riwayat fase di bawah tetap dibaca sesuai kondisi saat keputusan dibuat.
 
 ## Keputusan perencanaan yang dikonfirmasi
 
@@ -127,6 +127,9 @@ fresh-consultant/
   .gitignore
   docs/                            # kebutuhan, arsitektur, acceptance, aset, desain, AI, QA
   demo-data/                       # jalur WP-CLI dan panduan
+  packages/                        # ZIP theme dan plugin untuk instalasi
+    fresh-consultant.zip
+    fresh-training-core.zip
   references/                      # lokal, tidak untuk distribusi
   theme/fresh-consultant/
     style.css
@@ -167,11 +170,11 @@ fresh-consultant/
     demo-data/trainings.php
 ```
 
-WordPress Page dan menu utama adalah konfigurasi database developer, bukan file repository. File utama plugin memuat modul katalog/pendaftaran. Demo data bukan pendaftaran publik. Enam WebP mencakup hero, gambar default training, ilustrasi request, logo putih, dan dua emblem demonstrasi footer. `front-page.php` adalah redirect/fallback, bukan landing page tambahan. Seluruh 20 screenshot implementasi pada `docs/screenshots/` digunakan dalam README dan User Guide; developer mengonfirmasi data kontak dan pendaftaran yang terlihat sebagai data dummy. Status Git aktual perlu diperiksa sebelum menyatakan berkas tersebut telah masuk commit.
+WordPress Page dan menu utama adalah konfigurasi database developer, bukan file repository. File utama plugin memuat modul katalog/pendaftaran. Demo data bukan pendaftaran publik. Enam WebP mencakup hero, gambar default training, ilustrasi request, logo putih, dan dua emblem demonstrasi footer. `front-page.php` adalah redirect/fallback, bukan landing page tambahan. Folder `packages/` berisi `fresh-consultant.zip` dan `fresh-training-core.zip` sebagai paket instalasi dari source di `theme/` dan `plugin/`; kedua komponen tetap harus diaktifkan setelah pemasangan. Seluruh 27 screenshot implementasi pada `docs/screenshots/` digunakan dalam README dan User Guide: 6 pratinjau dan 21 gambar panduan. Developer mengonfirmasi data kontak dan pendaftaran yang terlihat sebagai data dummy. Status Git aktual perlu diperiksa sebelum menyatakan berkas baru telah masuk commit.
 
 ## Strategi development lokal
 
-Developer membuat situs LocalWP dan menghubungkan direktori theme/plugin ke WordPress lewat directory junction. Runtime WordPress berada di luar repository. Jangan menyertakan runtime, dump database, credential, pendaftaran privat, atau referensi tanpa izin dalam submission. README kini menjelaskan aktivasi, refresh permalink, Page/menu, dan demo aman; instalasi dengan mengikuti README dari commit final belum diuji.
+Developer membuat situs LocalWP dan menghubungkan direktori theme/plugin ke WordPress lewat directory junction. Runtime WordPress berada di luar repository. Jangan menyertakan runtime, dump database, credential, pendaftaran privat, atau referensi tanpa izin dalam submission. README kini menjelaskan aktivasi dan verifikasi kedua komponen sebelum Page, refresh permalink, menu, dan demo aman. Template Training Request berasal dari theme; instalasi dari commit dokumentasi final dengan mengikuti panduan yang baru dikoreksi belum diuji ulang.
 
 ## Keamanan dan trade-off
 

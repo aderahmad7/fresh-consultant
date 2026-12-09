@@ -1,6 +1,6 @@
 # Laporan QA Phase 9
 
-**Status:** Hasil pengujian developer pada website LocalWP QA terpisah sampai Step 9.6, dilengkapi rekonsiliasi dokumentasi Step 10.3. Codex meninjau source dan dokumentasi, tetapi tidak menjalankan pengujian WordPress, browser, importer, atau database secara independen untuk laporan ini. Git saat audit Step 10.3 menunjukkan commit Phase 9 `9ffcd8f` serta commit footer terbaru `b0a22e8`; keduanya bukan commit Codex.
+**Status:** Hasil pengujian developer pada website LocalWP QA terpisah sampai Step 9.6, dilengkapi rekonsiliasi dokumentasi Step 10.3 dan laporan instalasi final Step 10.4. Codex meninjau source dan dokumentasi, tetapi tidak menjalankan pengujian WordPress, browser, importer, atau database secara independen untuk laporan ini. Riwayat Git sebelumnya mencakup commit Phase 9 `9ffcd8f` dan footer `b0a22e8`; HEAD saat pemeriksaan Step 10.4 adalah `7a72018` (`docs: finalize project documentation and AI disclosure`). Hash commit yang dipakai developer pada instalasi final belum dipastikan.
 
 ## Environment dan hasil pengujian
 
@@ -22,6 +22,14 @@ Step 9.6 juga mengonfirmasi homepage/katalog, search, combined filtering, sortin
 
 Snapshot akhir database QA: **26 training terbit dan 0 record pendaftaran** setelah data uji dibersihkan. Database development tidak berubah akibat QA.
 
+## Instalasi final Step 10.4
+
+Developer melaporkan fresh installation pada website terpisah `fresh-consultant-final.local` dan mengonfirmasi fitur website serta kedua formulir berjalan normal tanpa gangguan. Saat instalasi, template **Training Request** tidak muncul ketika hanya plugin Fresh Training Core yang aktif; setelah developer mengaktifkan theme Fresh Consultant, pilihan template tersedia. Ini kendala konfigurasi/panduan instalasi, bukan bug source aplikasi. README dan User Guide kini meminta verifikasi plugin **Active** dan theme **Active** sebelum membuat Page serta menjelaskan asal template.
+
+Developer menjelaskan bahwa fresh installation awal menggunakan penyalinan folder. Setelah itu developer menguji **pemasangan ulang** kedua komponen melalui upload ZIP di environment final yang sama. Screenshot 24 dan 27 menunjukkan “Theme installed successfully” dan “Plugin installed successfully” beserta tautan/tombol aktivasi; keduanya membuktikan pemasangan paket, bukan aktivasi, fungsi setelah upload, atau fresh database melalui ZIP. Clone repository final yang diperiksa read-only saat pembaruan ini berada pada HEAD `7a72018` dengan working tree bersih; hash ini belum membuktikan berkas yang terpasang pada waktu pengujian identik dengan commit tersebut. Kedua ZIP yang disediakan developer pada `packages/` cocok path dan hash SHA-256 dengan source di repository utama saat diperiksa.
+
+Konfirmasi Step 10.4 tidak memuat hasil import, jumlah record, matriks pengujian, atau hasil keamanan baru. Karena panduan baru dikoreksi setelah temuan, prosedur lengkap menurut dokumentasi terkini belum diuji ulang dari commit dokumentasi final. Codex tidak menjalankan pengujian browser atau WordPress untuk Step 10.4.
+
 ## BUG-001 dan status F01–F09
 
 Penyebab BUG-001: validator dataset demo semula menolak `training_certificate` kosong, padahal field itu opsional dan klasifikasi sertifikasi berasal dari taxonomy `training_certification`. Jalur tulis semula juga dapat menganggap hasil `false` untuk metadata kosong sebagai kegagalan. Codex mengizinkan nilai sertifikat kosong dan melewati penulisan metadata kosong; pemeriksaan metadata wajib lain serta penanda kelengkapan importer tetap berlaku. Developer mengonfirmasi hasil fresh import dan import ulang di atas.
@@ -36,7 +44,7 @@ Penyebab BUG-001: validator dataset demo semula menolak `training_certificate` k
 | F06 — dependency plugin | Admin notice bagi pengguna berwenang, status form unavailable, menu terkonfigurasi/fallback, dan penonaktifan/pengaktifan plugin lulus Step 9.5. |
 | F07 — feedback tanggal | Tanggal kalender/rentang invalid mempertahankan nilai lama dan menampilkan feedback Admin; diuji pada Step 9.5. |
 | F08 — lock importer dan concurrency | Lock contention serta pemulihan setelah release diuji pada Step 9.6. Dua full import concurrent dan reconnect saat lock aktif belum diuji. |
-| F09 — kebersihan repository dan dokumentasi lama | Pada Step 10.1 `fa` masih untracked; audit Step 10.3 mengonfirmasi berkas tersebut sudah tidak ada. README, User Guide, dan 20 screenshot tersedia tetapi masih perlu dimasukkan secara selektif ke commit oleh developer. Pemeriksaan higiene working tree tidak menggantikan review commit final. |
+| F09 — kebersihan repository dan dokumentasi lama | Pada Step 10.1 `fa` masih untracked; audit Step 10.3 mengonfirmasi berkas tersebut sudah tidak ada. README, User Guide, dan 20 screenshot pada saat itu kemudian masuk commit developer `7a72018`. Pembaruan Step 10.4 menambah screenshot 21–27 serta dua ZIP yang masih untracked saat audit; review commit akhir tetap pekerjaan developer. |
 
 ## Batasan dan pekerjaan Phase 10
 
@@ -46,5 +54,5 @@ Penyebab BUG-001: validator dataset demo semula menolak `training_certificate` k
 - Manipulated Admin requests belum diuji secara menyeluruh. Integritas sertifikasi berlaku pada jalur WordPress yang ditangani, bukan penulisan langsung ke database.
 - Produksi memerlukan HTTPS dan cache yang sesuai untuk respons nonce/form/flash. Tidak ada klaim kepatuhan WCAG penuh atau sertifikasi keamanan produksi.
 - Developer mengonfirmasi data kontak dan pendaftaran pada screenshot sebagai data dummy untuk technical test. Kebenaran identitas/kontak/afiliasi resmi dan hak redistribusi enam WebP belum dibuktikan; menurut developer aset diperoleh melalui Google dan dianggap terbuka, tetapi URL/lisensi spesifik belum tersedia. Lihat `ASSET-AUDIT.md`.
-- README, User Guide, dan 20 screenshot telah tersedia dan dipakai; screenshot 09 dan 12 telah diganti developer agar sesuai dengan panduan. Audit dokumentasi Step 10.3 menemukan 37 kriteria master lulus dan 19 pending; lihat `ACCEPTANCE-CRITERIA.md`. Konten README belum diuji sebagai prosedur instalasi dari commit final.
+- README, User Guide, dan 27 screenshot tersedia dan dipakai: 6 pratinjau aplikasi dan 21 gambar panduan. Screenshot 09 dan 12 sebelumnya diganti developer; gambar 21–27 menjelaskan aktivasi dan pemasangan ZIP. Audit dokumentasi Step 10.3 menemukan 37 kriteria master lulus dan 19 pending; bukti upload ZIP tidak menutup butir gabungan tambahan. Lihat `ACCEPTANCE-CRITERIA.md`. Panduan terkini belum diuji ulang dari commit dokumentasi final.
 - Phase 10 masih memerlukan bukti provenance aset, verifikasi fresh import dan instalasi setelah commit final, serta Git/submission oleh developer. Pengujian keamanan yang belum tercakup pada kriteria gabungan tetap terbuka.

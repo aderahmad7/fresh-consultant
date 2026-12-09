@@ -4,7 +4,7 @@ Fresh Consultant adalah proyek technical test Fullstack Website Developer untuk 
 
 ## Pratinjau aplikasi
 
-Klik thumbnail untuk membuka gambar berukuran penuh. Seluruh gambar di bawah merupakan screenshot implementasi, bukan desain referensi. Dua puluh screenshot tersedia di `docs/screenshots/`: enam pratinjau di README dan empat belas gambar panduan di `docs/USER-GUIDE.md`; gambar pratinjau pengajuan juga dipakai ulang dalam panduan. Developer mengonfirmasi data kontak dan pendaftaran yang tampak pada screenshot sebagai data dummy untuk demonstrasi technical test.
+Klik thumbnail untuk membuka gambar berukuran penuh. Seluruh gambar di bawah merupakan screenshot implementasi, bukan desain referensi. Ada 27 screenshot di `docs/screenshots/`: enam pratinjau di README dan 21 gambar panduan di `docs/USER-GUIDE.md`; gambar pratinjau pengajuan juga dipakai ulang dalam panduan. Developer mengonfirmasi data kontak dan pendaftaran yang tampak pada screenshot sebagai data dummy untuk demonstrasi technical test.
 
 | Halaman | Desktop | Mobile |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Sediakan instalasi WordPress lokal yang berfungsi, PHP dan MySQL/MariaDB yang di
 
 **Environment QA yang dilaporkan developer:** LocalWP, WordPress 7.2, PHP 8.2.29, theme Fresh Consultant 1.0.0, plugin Fresh Training Core 1.0.0, dan permalink `/%postname%/`. Versi/engine database QA tidak dicatat. Metadata paket menyatakan `Requires at least: 6.7` dan `Requires PHP: 8.2`; pengujian kompatibilitas independen pada seluruh versi di rentang itu belum dilakukan.
 
-## Instalasi manual
+## Instalasi
 
 1. Clone repository:
 
@@ -38,14 +38,45 @@ Sediakan instalasi WordPress lokal yang berfungsi, PHP dan MySQL/MariaDB yang di
    git clone https://github.com/aderahmad7/fresh-consultant.git
    ```
 
-2. Buat instalasi WordPress lokal melalui LocalWP atau lingkungan lain. Siapkan URL situs dan akses Admin. Tidak perlu directory junction, WP-CLI, atau domain LocalWP developer.
-3. Salin isi folder repository `plugin/fresh-training-core/` ke `wp-content/plugins/fresh-training-core/` milik instalasi WordPress. Di **Plugins → Installed Plugins**, aktifkan **Fresh Training Core**.
-4. Salin `theme/fresh-consultant/` ke `wp-content/themes/fresh-consultant/`. Di **Appearance → Themes**, aktifkan **Fresh Consultant**.
-5. Di **Settings → Permalinks**, pilih **Post name** dan simpan. Ini mengaktifkan URL ramah untuk arsip dan detail pelatihan.
-6. Di **Pages → Add New**, buat Page berjudul **Pengajuan Pelatihan**, slug `registration`, pilih template **Training Request**, lalu **Publish**. Halaman ini diperlukan untuk alur pengajuan; judul Page bisa disesuaikan, tetapi slug `registration` digunakan oleh integrasi saat ini.
-7. Navigasi utama memiliki fallback **Beranda**, **Pelatihan** jika arsip CPT tersedia, dan **Ajukan Pelatihan** jika Page `registration` sudah terbit dan bisa dilihat publik. Jika ingin menu sendiri, buat menu di **Appearance → Menus** dan tetapkan ke lokasi **Primary Navigation**. Lokasi **Footer Navigation** juga tersedia.
-8. Opsional untuk data contoh: buka **Tools → Fresh Consultant Demo Data**, lalu klik **Import Demo Data**. Dataset dummy berisi 26 pelatihan (13 Sertifikasi, 13 Nonsertifikasi). Pada database kosong, hasil yang diharapkan adalah **26 dibuat, 0 dilewati, 0 gagal**; impor ulang berurutan terhadap record lengkap adalah **0 dibuat, 26 dilewati, 0 gagal**. Hasil nyata bergantung pada kondisi database. Importer melewati record demo lengkap yang sudah ada dan tidak menimpa perubahan manual. Lihat [panduan data demo](demo-data/README.md).
-9. Buka URL utama situs Anda. Bila CPT `training` aktif, beranda mengarahkan pengunjung ke arsip katalog. Klik kartu untuk detail; halaman pengajuan tersedia melalui menu **Ajukan Pelatihan** atau path `/registration/` pada permalink Post name.
+2. Buat instalasi WordPress lokal melalui LocalWP atau lingkungan lain. Siapkan URL situs dan akses Administrator. Tidak perlu directory junction, WP-CLI, atau domain LocalWP developer.
+3. Pilih **satu** metode untuk setiap komponen: upload ZIP dari [folder paket instalasi](packages/) (direkomendasikan) **atau** salin folder source secara manual. Kedua ZIP berasal dari source yang juga tersedia di repository; jangan memasang komponen yang sama melalui kedua metode.
+
+### Fresh Training Core — plugin
+
+**Opsi A: upload ZIP (direkomendasikan).**
+
+1. Unduh atau gunakan [fresh-training-core.zip](packages/fresh-training-core.zip).
+2. Buka **Plugins → Add Plugin → Upload Plugin**.
+3. Pilih `fresh-training-core.zip`, klik **Install Now**, lalu setelah instalasi berhasil klik **Activate Plugin**.
+4. Buka **Plugins → Installed Plugins** dan pastikan **Fresh Training Core** aktif. Pesan “Plugin installed successfully” saja belum menunjukkan plugin aktif.
+
+**Opsi B: salin folder manual.**
+
+1. Salin folder `plugin/fresh-training-core/` ke `wp-content/plugins/fresh-training-core/` milik instalasi WordPress.
+2. Buka **Plugins → Installed Plugins**, aktifkan **Fresh Training Core**, lalu pastikan statusnya aktif.
+
+### Fresh Consultant — theme
+
+**Opsi A: upload ZIP (direkomendasikan).**
+
+1. Unduh atau gunakan [fresh-consultant.zip](packages/fresh-consultant.zip).
+2. Buka **Appearance → Themes → Add Theme → Upload Theme**.
+3. Pilih `fresh-consultant.zip`, klik **Install Now**, lalu setelah instalasi berhasil klik **Activate**.
+4. Kembali ke **Appearance → Themes** dan pastikan **Fresh Consultant** berstatus **Active**. Pesan “Theme installed successfully” saja belum menunjukkan theme aktif.
+
+**Opsi B: salin folder manual.**
+
+1. Salin folder `theme/fresh-consultant/` ke `wp-content/themes/fresh-consultant/` milik instalasi WordPress.
+2. Buka **Appearance → Themes**, aktifkan **Fresh Consultant**, lalu pastikan statusnya **Active**.
+
+### Verifikasi dan konfigurasi
+
+1. Sebelum membuat Page, verifikasi **Fresh Training Core aktif** di **Plugins → Installed Plugins** dan **Fresh Consultant Active** di **Appearance → Themes**. Plugin menyediakan data pelatihan, logika aplikasi, validasi, dan penyimpanan pendaftaran. Theme menyediakan antarmuka dan template halaman, termasuk **Training Request**. Jika theme belum aktif, template itu tidak tersedia meski plugin sudah aktif.
+2. Di **Settings → Permalinks**, pilih **Post name** dan simpan. Ini mengaktifkan URL ramah untuk arsip dan detail pelatihan.
+3. Di **Pages → Add New**, buat Page berjudul **Pengajuan Pelatihan**, slug `registration`, pilih template **Training Request**, lalu **Publish**. Judul Page bisa disesuaikan, tetapi slug `registration` digunakan oleh integrasi saat ini.
+4. Navigasi utama memiliki fallback **Beranda**, **Pelatihan** jika arsip CPT tersedia, dan **Ajukan Pelatihan** jika Page `registration` terbit. Untuk menu sendiri, gunakan **Appearance → Menus** dan lokasi **Primary Navigation**. Lokasi **Footer Navigation** juga tersedia.
+5. Opsional: buka **Tools → Fresh Consultant Demo Data**, lalu klik **Import Demo Data**. Dataset dummy berisi 26 pelatihan (13 Sertifikasi, 13 Nonsertifikasi). Pada database kosong, hasil yang diharapkan adalah **26 dibuat, 0 dilewati, 0 gagal**; impor ulang berurutan terhadap record lengkap adalah **0 dibuat, 26 dilewati, 0 gagal**. Hasil nyata bergantung pada kondisi database. Importer melewati record demo lengkap yang sudah ada dan tidak menimpa perubahan manual. Lihat [panduan data demo](demo-data/README.md).
+6. Buka URL utama situs Anda. Bila CPT `training` aktif, beranda mengarahkan pengunjung ke arsip katalog. Klik kartu untuk detail; halaman pengajuan tersedia melalui menu **Ajukan Pelatihan** atau path `/registration/` pada permalink Post name.
 
 ## Mulai menggunakan
 
@@ -57,6 +88,7 @@ Di katalog, cari judul/konten, pilih filter dan urutan, lalu pindah halaman pada
 fresh-consultant/
 ├── theme/fresh-consultant/          # Classic Theme, template, CSS, JavaScript, aset
 ├── plugin/fresh-training-core/      # CPT, taxonomy, metadata, form, importer
+├── packages/                        # ZIP instalasi theme dan plugin dari source di atas
 ├── demo-data/                       # Panduan dan wrapper WP-CLI opsional
 ├── docs/                            # Dokumentasi, QA, screenshot
 │   └── screenshots/
@@ -69,7 +101,7 @@ Folder `references/` berisi referensi desain lokal; tidak diperlukan untuk insta
 
 ## Pengujian dan QA
 
-Developer melaporkan Phase 6 **94/94**, Phase 7 **200/200**, Phase 8 **155/155**, dan Phase 9 **134/134** butir checklist lulus. Angka tersebut kumulatif dan saling tumpang tindih, bukan jumlah kasus uji unik. Pengujian yang dilaporkan mencakup fresh installation pada QA terpisah, fungsi form/katalog/Admin, viewport responsif, security smoke test, dan regresi. Hasil tersebut tidak berarti seluruh [acceptance criteria master](docs/ACCEPTANCE-CRITERIA.md) lulus. Rincian bukti dan batasnya ada di [Laporan QA](docs/QA-REPORT.md). README ini belum diuji terhadap clone dari commit final.
+Developer melaporkan Phase 6 **94/94**, Phase 7 **200/200**, Phase 8 **155/155**, dan Phase 9 **134/134** butir checklist lulus. Angka tersebut kumulatif dan saling tumpang tindih, bukan jumlah kasus uji unik. Pengujian yang dilaporkan mencakup fresh installation pada QA terpisah, fungsi form/katalog/Admin, viewport responsif, security smoke test, dan regresi. Pada Step 10.4 developer juga mengonfirmasi instalasi baru di `fresh-consultant-final.local` serta fungsi website dan kedua form berjalan normal; template request baru tersedia setelah theme diaktifkan. Developer kemudian menguji pemasangan ulang kedua komponen melalui upload ZIP pada environment final yang sudah ada; screenshot menunjukkan instalasi berhasil, bukan aktivasi atau fresh database lewat ZIP. Hasil tersebut tidak berarti seluruh [acceptance criteria master](docs/ACCEPTANCE-CRITERIA.md) lulus. Rincian bukti dan batasnya ada di [Laporan QA](docs/QA-REPORT.md). Panduan ini belum diuji ulang sebagai prosedur lengkap dari commit dokumentasi final; hash commit yang dipakai dalam instalasi final belum dipastikan.
 
 ## Pengembangan dengan bantuan AI
 
