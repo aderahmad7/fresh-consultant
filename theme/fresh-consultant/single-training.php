@@ -118,6 +118,10 @@ get_header();
         $thumbnail_id = get_post_thumbnail_id($training_id);
         $thumbnail_alt = $thumbnail_id ? get_post_meta($thumbnail_id, '_wp_attachment_image_alt', true) : '';
         $thumbnail_alt = $thumbnail_alt ?: $training_title;
+        $hero_image = $thumbnail_id
+            ? wp_get_attachment_image($thumbnail_id, 'large', false, ['alt' => $thumbnail_alt, 'loading' => 'eager', 'fetchpriority' => 'high'])
+            : '';
+        $default_image = '/assets/images/Construction Team Reviewing Tablet.webp';
         ?>
 
         <article class="training-detail__article">
@@ -142,8 +146,10 @@ get_header();
                         <a class="fc-button training-detail__cta" href="#enrollment-form">Daftar Pelatihan Sekarang</a>
                     </div>
                     <div class="training-detail__hero-image">
-                        <?php if ($thumbnail_id) : ?>
-                            <?php echo wp_get_attachment_image($thumbnail_id, 'large', false, ['alt' => $thumbnail_alt, 'loading' => 'eager']); ?>
+                        <?php if ($hero_image) : ?>
+                            <?php echo $hero_image; // WordPress menghasilkan markup gambar. ?>
+                        <?php elseif (is_file(get_theme_file_path($default_image))) : ?>
+                            <img src="<?php echo esc_url(get_theme_file_uri($default_image)); ?>" width="1448" height="1086" alt="Ilustrasi umum pekerja konstruksi, bukan dokumentasi pelatihan ini" loading="eager" fetchpriority="high" decoding="async">
                         <?php else : ?>
                             <div class="training-detail__image-placeholder" role="img" aria-label="Foto pelatihan belum tersedia">Foto pelatihan belum tersedia</div>
                         <?php endif; ?>
@@ -419,17 +425,13 @@ get_header();
                                 <?php endforeach; ?>
 
                                 <div class="training-detail__field">
-                                    <label for="enrollment-training-title">
+                                    <span class="training-detail__field-label">
                                         Judul Pelatihan
-                                    </label>
+                                    </span>
 
-                                    <input
-                                        id="enrollment-training-title"
-                                        type="text"
-                                        value="<?php echo esc_attr(
-                                                    $training_title
-                                                ); ?>"
-                                        readonly>
+                                    <p class="training-detail__training-title">
+                                        <?php echo esc_html($training_title); ?>
+                                    </p>
                                 </div>
 
                                 <div class="training-detail__field">

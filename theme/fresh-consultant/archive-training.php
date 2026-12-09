@@ -39,11 +39,16 @@ $request_url = $request_page && $request_page->post_status === 'publish' && is_p
     ? get_permalink($request_page->ID)
     : false;
 
+$hero_image = '/assets/images/Modern Construction Team at Work.webp';
+$hero_style = is_file(get_theme_file_path($hero_image))
+    ? "--fc-catalog-hero-image: url('" . esc_url(get_theme_file_uri($hero_image)) . "');"
+    : '';
+
 get_header();
 ?>
 
 <main id="main-content" class="training-catalog">
-    <section class="training-catalog__hero" aria-labelledby="catalog-title">
+    <section id="catalog-top" class="training-catalog__hero" aria-labelledby="catalog-title"<?php if ($hero_style) : ?> style="<?php echo esc_attr($hero_style); ?>"<?php endif; ?>>
         <div class="fc-container training-catalog__hero-inner">
             <p class="training-catalog__eyebrow">Program Pelatihan</p>
             <h1 id="catalog-title">Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional</h1>
@@ -54,7 +59,7 @@ get_header();
         </div>
     </section>
 
-    <section class="training-catalog__discovery" aria-labelledby="catalog-discovery-title">
+    <section id="daftar-pelatihan" class="training-catalog__discovery" aria-labelledby="catalog-discovery-title">
         <div class="fc-container">
             <h2 id="catalog-discovery-title" class="training-catalog__visually-hidden">Temukan pelatihan</h2>
             <?php if ($catalog_ready) : ?>

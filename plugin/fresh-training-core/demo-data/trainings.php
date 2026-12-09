@@ -66,7 +66,7 @@ foreach ($items as $index => [$topic, $category_slug, $method, $location, $certi
         'meta' => [
             'training_start_date' => $start,
             'training_end_date' => $end,
-            'training_certificate' => $certification === 'sertifikasi' ? 'Status sertifikasi hanya untuk demonstrasi; jenis sertifikat belum diverifikasi.' : 'Tidak ada sertifikasi resmi yang diklaim.',
+            'training_certificate' => '',
             'training_curriculum' => "Dasar dan konteks\nPengenalan " . strtolower($topic) . "\nIdentifikasi risiko\n\nPenerapan\nStudi kasus\nLatihan dan evaluasi",
             'training_requirements' => "Peserta memahami tugas kerja terkait\nMembawa perangkat catatan pribadi",
             'training_facilities' => "Materi digital contoh\nSesi diskusi",

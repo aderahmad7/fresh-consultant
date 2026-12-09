@@ -8,7 +8,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--fc-space-2);
-    padding-top: var(--fc-space-8);
+    padding-top: var(--fc-space-6);
     color: var(--fc-color-muted);
     font-size: 0.875rem;
 }
@@ -28,10 +28,10 @@
 
 .training-detail__hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     align-items: center;
-    gap: var(--fc-space-12);
-    padding-block: var(--fc-space-16);
+    gap: clamp(24px, 4vw, 48px);
+    padding-block: var(--fc-space-12) var(--fc-space-16);
 }
 
 .training-detail__hero-copy,
@@ -53,18 +53,20 @@
 .training-detail__hero h1 {
     margin: 0 0 var(--fc-space-6);
     color: var(--fc-color-ink);
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    line-height: 1.18;
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    line-height: 1.15;
     overflow-wrap: anywhere;
 }
 
 .training-detail__certificate {
     margin: 0 0 var(--fc-space-6);
-    padding: var(--fc-space-4);
+    padding: var(--fc-space-4) var(--fc-space-6);
+    border-left: 4px solid var(--fc-color-blue);
     border-radius: var(--fc-radius-sm);
     background: var(--fc-color-blue-soft);
     color: var(--fc-color-blue-hover);
     font-weight: 600;
+    overflow-wrap: anywhere;
 }
 
 .training-detail__registration button:disabled {
@@ -87,6 +89,10 @@
     object-fit: cover;
 }
 
+.training-detail__hero-image img {
+    object-position: center 40%;
+}
+
 .training-detail__image-placeholder {
     display: grid;
     place-items: center;
@@ -106,7 +112,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--fc-space-6);
     margin-block: 0;
-    padding-block: var(--fc-space-6);
+    padding-block: 20px;
 }
 
 .training-detail__facts-inner div {
@@ -136,6 +142,7 @@
     overflow-x: auto;
     padding-block: var(--fc-space-3);
     scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
 }
 
 .training-detail__section-links a {
@@ -145,6 +152,7 @@
     color: var(--fc-color-ink);
     font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .training-detail__section-links a:hover,
@@ -158,7 +166,7 @@
     grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
     align-items: start;
     gap: var(--fc-space-12);
-    padding-block: var(--fc-space-16);
+    padding-block: var(--fc-space-12) var(--fc-space-16);
 }
 
 .training-detail__content {
@@ -166,8 +174,27 @@
 }
 
 .training-detail__section {
-    margin-bottom: var(--fc-space-16);
-    scroll-margin-top: var(--fc-space-6);
+    margin-bottom: var(--fc-space-12);
+    scroll-margin-top: 112px;
+}
+
+body.admin-bar .training-detail__section,
+body.admin-bar .training-detail__registration {
+    scroll-margin-top: 144px;
+}
+
+@media (max-width: 782px) {
+    body.admin-bar .training-detail__section,
+    body.admin-bar .training-detail__registration {
+        scroll-margin-top: 158px;
+    }
+}
+
+@media (max-width: 600px) {
+    body.admin-bar .training-detail__section,
+    body.admin-bar .training-detail__registration {
+        scroll-margin-top: 112px;
+    }
 }
 
 .training-detail__section:last-child {
@@ -176,14 +203,16 @@
 
 .training-detail__section h2,
 .training-detail__related h2 {
-    margin: 0 0 var(--fc-space-8);
+    margin: 0 0 var(--fc-space-6);
     color: var(--fc-color-ink);
     font-size: clamp(1.65rem, 2.8vw, 2.25rem);
     line-height: 1.2;
 }
 
 .training-detail__prose {
+    max-width: 72ch;
     color: var(--fc-color-text);
+    line-height: 1.75;
     overflow-wrap: anywhere;
 }
 
@@ -209,10 +238,35 @@
 }
 
 .training-detail__curriculum summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fc-space-4);
     padding: var(--fc-space-4) var(--fc-space-6);
     color: var(--fc-color-ink);
     font-weight: 700;
     cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+
+.training-detail__curriculum summary::-webkit-details-marker {
+    display: none;
+}
+
+.training-detail__curriculum summary::after {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    content: "";
+    transform: rotate(45deg);
+    transition: transform 200ms ease;
+}
+
+.training-detail__curriculum details[open] summary::after {
+    transform: rotate(225deg);
 }
 
 .training-detail__curriculum summary:hover {
@@ -252,6 +306,7 @@
 .training-detail__table-scroll {
     max-width: 100%;
     overflow-x: auto;
+    border-radius: var(--fc-radius-sm);
 }
 
 .training-detail__table-scroll table {
@@ -282,7 +337,7 @@
 
 .training-detail__registration {
     min-width: 0;
-    scroll-margin-top: var(--fc-space-6);
+    scroll-margin-top: 112px;
     padding: var(--fc-space-8);
     border: 1px solid var(--fc-color-border);
     border-radius: var(--fc-radius-card);
@@ -309,10 +364,12 @@
 }
 
 .training-detail__field {
-    margin-bottom: var(--fc-space-4);
+    min-width: 0;
+    margin-bottom: var(--fc-space-6);
 }
 
-.training-detail__field label {
+.training-detail__field label,
+.training-detail__field-label {
     display: block;
     margin-bottom: var(--fc-space-2);
     color: var(--fc-color-ink);
@@ -322,12 +379,29 @@
 .training-detail__field input,
 .training-detail__field textarea {
     width: 100%;
+    min-width: 0;
     min-height: 44px;
     padding: 10px 14px;
     border: 1px solid var(--fc-color-border);
     border-radius: var(--fc-radius-pill);
+    background: var(--fc-color-surface);
+    color: var(--fc-color-ink);
+}
+
+.training-detail__field :is(input, textarea):focus-visible {
+    border-color: var(--fc-color-blue);
+}
+
+.training-detail__training-title {
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--fc-color-border);
+    border-radius: var(--fc-radius-sm);
     background: var(--fc-color-subtle);
-    color: var(--fc-color-muted);
+    color: var(--fc-color-ink);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .training-detail__field textarea {
@@ -381,6 +455,11 @@
 
     .training-detail__hero {
         gap: var(--fc-space-8);
+    }
+
+    .training-detail__hero-image img,
+    .training-detail__image-placeholder {
+        aspect-ratio: 16 / 11;
     }
 
     .training-detail__facts-inner {
@@ -457,9 +536,8 @@
     color: #991b1b;
 }
 
-/* Judul pelatihan hanya ditampilkan, tidak dapat diedit. */
-.training-detail__field input[readonly] {
-    background: var(--fc-color-subtle);
-    color: var(--fc-color-muted);
-    cursor: default;
+@media (prefers-reduced-motion: reduce) {
+    .training-detail__curriculum summary::after {
+        transition: none;
+    }
 }

@@ -26,6 +26,8 @@ if ($request_available) {
 }
 
 $request_old = $request_feedback['old'] ?? [];
+$worker_image = '/assets/images/Industrial Worker Using Tablet.webp';
+$has_worker_image = is_file(get_theme_file_path($worker_image));
 
 get_header();
 ?>
@@ -40,7 +42,11 @@ get_header();
                         <p>Sampaikan kebutuhan pelatihan Anda melalui formulir berikut.</p>
                     </div>
                     <div class="registration-page__decoration" aria-hidden="true"></div>
-                    <p class="registration-page__visual-note">Ilustrasi pelatihan belum tersedia.</p>
+                    <?php if ($has_worker_image) : ?>
+                        <img class="registration-page__worker" src="<?php echo esc_url(get_theme_file_uri($worker_image)); ?>" width="1110" height="1417" alt="" loading="eager" fetchpriority="high" decoding="async">
+                    <?php else : ?>
+                        <p class="registration-page__visual-note">Ilustrasi pelatihan belum tersedia.</p>
+                    <?php endif; ?>
                 </div>
 
                 <div class="registration-page__content">

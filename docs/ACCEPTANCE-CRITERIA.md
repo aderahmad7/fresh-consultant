@@ -1,6 +1,14 @@
 # Acceptance Criteria
 
-Rencana awal direview pada 2026-12-08 (Asia/Makassar). Pengujian developer sampai Phase 7 mendukung butir yang ditandai lulus di bawah; butir gabungan yang belum diuji seluruhnya tetap pending. Developer melaporkan 200/200 butir checklist Step 7.1–7.8 dengan pengulangan, bukan 200 kasus uji unik atau kelulusan seluruh master acceptance criteria. Codex tidak menjalankan browser/database testing secara independen.
+Rencana awal direview pada 2026-12-08 (Asia/Makassar). Pengujian developer sampai Phase 8 mendukung butir yang ditandai lulus di bawah; butir gabungan yang belum diuji seluruhnya tetap pending. Developer melaporkan 200/200 butir checklist Phase 7 dan 155/155 butir kumulatif Phase 8, masing-masing dengan pengulangan; angka itu bukan kasus uji unik atau kelulusan seluruh master acceptance criteria. Matriks 15 kombinasi halaman/viewport merupakan rincian Step 8.7 dan tidak dijumlah ulang. Codex tidak menjalankan browser/database testing secara independen. Tidak ada klaim kepatuhan WCAG penuh, keamanan produksi menyeluruh, atau pengujian instalasi baru.
+
+## Beranda dan penyempurnaan Phase 8
+
+- [x] Root URL mengarah sementara ke training archive saat CPT tersedia, sehingga post bawaan “Hello world” tidak menjadi beranda utama. (Developer mengonfirmasi Steps 8.2–8.3 lulus 25/25.)
+- [ ] Fallback beranda ketika CPT/archive tidak tersedia telah diuji pada instalasi baru atau saat plugin nonaktif. (`front-page.php` menyediakan fallback pada source; skenario instalasi/aktivasi masih Phase 9.)
+- [x] Navbar putih dan anchor Beranda/Pelatihan bekerja bersama sticky auto-hide, menu mobile/Escape, fokus keyboard, reduced motion, dan fallback tanpa JavaScript pada skenario Phase 8 yang diuji. (Developer mengonfirmasi Steps 8.4 dan 8.7; tidak menyatakan seluruh kombinasi browser/assistive technology.)
+- [x] Katalog, detail, dan pengajuan dapat dipakai pada 1440, 1024, 768, 393, dan 375 CSS px tanpa overflow horizontal, clipping, overlap, atau gambar rusak yang ditemukan. (Developer mengonfirmasi 15/15 kombinasi Step 8.7.)
+- [ ] Hak redistribusi enam WebP, identitas/kontak contoh, serta afiliasi pada logo footer telah diverifikasi sebelum publikasi. (Belum ada bukti hak atau verifikasi tersebut.)
 
 ## Installation
 
@@ -54,12 +62,12 @@ Rencana awal direview pada 2026-12-08 (Asia/Makassar). Pengujian developer sampa
 
 ## Responsive design
 
-- [ ] At 375, 768, and 1440 CSS-pixel widths, all three pages have readable content and no document-level horizontal overflow; schedule scrolling, if used, stays inside its wrapper.
+- [x] At 375, 768, and 1440 CSS-pixel widths, all three pages have readable content and no document-level horizontal overflow; schedule scrolling, if used, stays inside its wrapper. (Developer mengonfirmasi matriks Step 8.7, termasuk viewport tersebut, tanpa clipping/overlap; tabel jadwal memiliki wrapper scroll pada source. Tidak ada klaim uji seluruh perangkat.)
 - [ ] Desktop catalog uses three card columns; narrow screens reduce columns and keep controls usable.
-- [ ] Detail columns and registration panel stack without obscuring forms, headings, or CTAs.
-- [ ] Mobile navigation, anchors, accordion, and form steps work with keyboard and touch; focus remains visible and controls have accessible names.
+- [x] Detail columns and registration panel stack without obscuring forms, headings, or CTAs. (Developer mengonfirmasi Step 8.7 tanpa clipping/overlap pada viewport yang diuji.)
+- [ ] Mobile navigation, anchors, accordion, and form steps work with keyboard and touch; focus remains visible and controls have accessible names. (Keyboard/fokus/menu mobile dikonfirmasi, tetapi cakupan touch dan seluruh nama aksesibel belum dirinci sebagai satu butir gabungan.)
 - [ ] Compare desktop pages to all three references for layout, hierarchy, color, spacing, and image proportions; document asset-related deviations.
-- [ ] Added motion respects reduced-motion preference; validation and success/error status are perceivable without color alone.
+- [x] Added motion respects reduced-motion preference; validation and success/error status are perceivable without color alone. (Developer mengonfirmasi reduced motion Step 8.7 dan feedback/validasi form pada Phase 7–8; teks dan role status/error tersedia pada source.)
 
 ## Security
 
@@ -72,7 +80,7 @@ Rencana awal direview pada 2026-12-08 (Asia/Makassar). Pengujian developer sampa
 ## Repository and documentation
 
 - [ ] README documents exact tested environment, installation, plugin/theme activation, page setup, demo data, known limitations, and AI usage.
-- [ ] AI-USAGE.md records actual assistance and confirmed manual corrections/tests, with unfinished work still marked pending.
+- [x] AI-USAGE.md records actual assistance and confirmed manual corrections/tests, with unfinished work still marked pending. (Entry 24–28 dan batas pengujian Phase 9 diperiksa pada Step 8.8; final review Phase 10 masih diperlukan.)
 - [ ] Repository contains no WordPress Core/runtime, credentials, real registration data, or unapproved reference screenshots.
 - [ ] Replacement asset sources/licenses and visual deviations are recorded in ASSET-AUDIT.md before distribution.
 - [ ] Developer manages authentic Git history and GitHub submission; no AI commit/push occurs without explicit instruction.

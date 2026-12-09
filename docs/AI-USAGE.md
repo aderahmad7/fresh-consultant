@@ -369,6 +369,64 @@ Pengujian Step 7.8 yang dilaporkan mencakup penolakan training ID yang bukan pos
 
 **Batas verifikasi:** Guest nonce tidak terikat individual ke sesi; rate limiting/anti-spam, idempotency, dan perlindungan duplikasi concurrent belum tersedia. Cleanup penyimpanan bukan transaksi atomik. Kedaluwarsa transient tidak menjamin penghapusan fisik segera; konsumsi flash bersamaan belum diuji komprehensif. Perilaku Admin read-only bukan immutability database, dan request editor yang dimanipulasi masih perlu diuji. Produksi memerlukan HTTPS dan pengecualian cache yang sesuai. Instalasi baru, plain permalink, dan edge case pengelolaan data masih menunggu Phase 9. Phase 6 telah di-commit oleh developer sebagai `e771437`; Phase 7 belum di-commit atau di-push.
 
+## Entry 24: Phase 8 Steps 8.2–8.3 homepage dan integrasi aset
+
+- **Tanggal:** 2026-12-09 (Asia/Makassar).
+- **Kategori kontribusi:** Aset disediakan dan penggunaannya untuk mockup disetujui developer; implementasi frontend dan dokumentasi oleh Codex. Source, lisensi, dan hak redistribusi aset belum dikonfirmasi.
+- **Codex:** Memeriksa referensi dan enam berkas WebP aktual. Menambahkan `front-page.php` yang mengarahkan root URL ke archive training tanpa menyalin query/template. Mengintegrasikan foto hero katalog, ilustrasi default kartu/detail, ilustrasi panel pengajuan, logo header/footer, dan dua logo contoh referensi di footer. Mempertahankan fallback aset, featured image WordPress, custom logo pada halaman terang, menu dan perilaku JavaScript yang ada. Menambahkan styling terbatas pada `main.css`, `catalog.css`, dan `registration.css`, serta memperbarui `ASSET-AUDIT.md` dan `DESIGN-SYSTEM.md`.
+- **Konten contoh:** Nama, alamat, telepon, dan email footer ditranskripsikan dari desain sebagai teks tanpa tautan aktif. Keterangan yang terlihat menjelaskan bahwa identitas, kontak, dan afiliasi belum diverifikasi. Logo ISO dan ALPK3 adalah elemen mockup, bukan bukti sertifikasi/keanggotaan.
+- **Verifikasi oleh Codex:** Keenam berkas aktual diperiksa keberadaan dan isi visualnya. PHP lint lulus untuk 7/7 file PHP yang dibuat/diubah; `git diff --check` exit 0. Static review mencakup redirect 302 dengan guard CPT/URL/preview, URL aset melalui helper theme dan escaping, urutan featured image → default image → placeholder, serta breakpoint CSS. Belum ada browser atau WordPress runtime testing oleh Codex; database tidak diubah. Developer perlu memverifikasi hak penggunaan, responsivitas, Admin Bar, menu, dan redirect di LocalWP sebelum submission.
+
+## Entry 25: Phase 8 Step 8.4 catalog UI dan navigasi
+
+- **Tanggal:** 2026-12-09 (Asia/Makassar).
+- **Kategori kontribusi:** Keputusan visual dan pengujian manual oleh developer; implementasi frontend dan dokumentasi oleh Codex.
+- **Konfirmasi developer:** Step 8.2–8.3 lulus 25/25 pemeriksaan manual. Developer memilih navbar putih konsisten pada semua halaman, meskipun berbeda dari overlay Design1.1, dan meminta navigasi anchor serta auto-hide sticky header.
+- **Codex:** Mengembalikan header katalog ke layout biasa, mempertahankan foto hero, dan menyesuaikan proporsi hero/discovery/kartu secara terbatas. Mengarahkan item Beranda dan Pelatihan di primary menu WordPress maupun fallback menu ke anchor lokal pada katalog; dari halaman lain Beranda tetap memakai root URL dan Pelatihan memakai archive URL dengan fragment. Menetapkan Pelatihan sebagai item aktif pada archive agar Beranda tidak ikut aktif. Mengimplementasikan sticky header bersama dengan satu passive scroll listener, ambang 6px, idle delay 300ms, transisi transform 250ms, perlindungan menu terbuka/fokus/interaksi pointer, serta reduced-motion dan fallback tanpa JavaScript. Tidak mengubah query katalog, form submission, plugin, atau homepage redirect.
+- **Verifikasi Codex:** PHP lint lulus pada `header.php` dan `archive-training.php`; `git diff --check` exit 0. Berkas `main.js` berhasil diparse oleh V8; `node --check` dicoba, tetapi tidak dapat dijalankan karena Node.js tidak tersedia pada shell ini. Static review dilakukan pada URL/anchor menu, scroll handler, timer, sticky/Admin Bar, mobile menu, serta reduced motion. Pengujian browser Step 8.4 masih menunggu developer; hasil 25/25 Step 8.2–8.3 tidak dianggap sebagai pengujian perubahan baru ini.
+
+## Entry 26: Phase 8 Step 8.5 penyempurnaan halaman detail
+
+- **Tanggal:** 2026-12-09 (Asia/Makassar).
+- **Kategori kontribusi:** Pengujian Step 8.4 oleh developer; implementasi visual dan dokumentasi Step 8.5 oleh Codex.
+- **Konfirmasi developer:** Step 8.4 lulus 26/26 checklist manual. Angka tersebut bukan hasil pengujian perubahan Step 8.5.
+- **Codex:** Menyesuaikan proporsi dan jarak hero detail, judul panjang, crop gambar, banner sertifikat dari metadata, metadata strip, konten, accordion native, tabel jadwal, serta sidebar enrollment pada `single-training.php` dan `training-detail.css`. Mengganti readonly input judul pelatihan dengan blok teks yang dapat membungkus, tetap bersumber dari database dan tanpa field POST baru. Menambahkan offset anchor untuk sticky navbar dan Admin Bar. Related query, reusable training card, enrollment endpoint, nonce, field names, validasi, old input, feedback, dan JavaScript tidak diubah. Memperbarui `DESIGN-SYSTEM.md` dan log ini.
+- **Verifikasi Codex:** PHP lint `single-training.php` lulus; `git diff --check` exit 0. Static review memastikan nilai judul memakai `esc_html()`, tidak ada `name` pada blok read-only, serta POST endpoint, hidden `training_id`, nonce, field names/required/maxlength, old input, notifikasi, related query, dan fallback gambar tetap terjaga. Breakpoint 900/600px, offset anchor/Admin Bar, scroll container tabel, dan fokus/reduced-motion CSS ditinjau dari source. Pengujian browser/viewport Step 8.5 masih menunggu developer; tidak ada klaim uji runtime independen.
+
+## Entry 27: Phase 8 Step 8.6 penyempurnaan halaman pengajuan
+
+- **Tanggal:** 2026-12-09 (Asia/Makassar).
+- **Kategori kontribusi:** Pengujian dan koreksi dataset manual oleh developer dengan panduan ChatGPT; implementasi visual dan dokumentasi Step 8.6 oleh Codex.
+- **Konfirmasi developer:** Step 8.2–8.3 lulus 25/25, Step 8.4 lulus 26/26, dan Step 8.5 lulus 27/27 checklist manual. Developer mengosongkan nilai default `training_certificate` pada dataset demo dan membersihkan metadata sementara pada record demo yang telah diimpor. Metadata tersebut tetap merupakan field opsional; taxonomy `training_certification` dan banner kondisional pada detail tetap dipertahankan. Delapan dari delapan pemeriksaan tambahan dikonfirmasi lulus dan jumlah training terbit tetap 27. Koreksi dataset/database ini dikerjakan developer dengan panduan ChatGPT, bukan Codex.
+- **Codex:** Memeriksa Design1.3, ilustrasi pekerja lokal, markup form, CSS, dan kontrak `registration.js`. Pada `registration.css`, Codex merapikan proporsi dan spacing panel, ukuran/posisi ilustrasi, jarak progress/field/tombol, tipografi label tahap pada layar kecil, pembungkusan nilai dan whitespace pesan konfirmasi, serta offset notifikasi dari sticky navbar. Label tahap aktif yang berulang disembunyikan secara visual pada ringkasan, tetapi elemennya tetap ada untuk JavaScript dan pembaca layar. `page-registration.php`, `registration.js`, backend, plugin, dan dataset tidak diubah. Dokumentasi design system dan log AI diperbarui.
+- **Verifikasi Codex:** PHP lint `page-registration.php` dan `git diff --check` dijalankan. Static review mencakup field names, method/action, nonce, required/limit/autocomplete, data attributes, output escaping, fallback tanpa JavaScript, breakpoint responsif, fokus, dan reduced-motion. Hasil perintah dicatat pada laporan Step 8.6. Codex tidak menjalankan browser/WordPress runtime testing; hasil Step 8.5 dan koreksi dataset tidak dianggap sebagai hasil pengujian perubahan CSS Step 8.6.
+
+## Entry 28: Finalisasi dokumentasi Phase 8
+
+- **Tanggal:** 2026-12-09 (Asia/Makassar).
+- **Kategori kontribusi:** Implementasi dan koreksi manual developer dengan panduan ChatGPT; implementasi frontend dan dokumentasi oleh Codex; pengujian runtime oleh developer.
+- **Developer:** Menyediakan enam aset WebP dan memutuskan navbar putih konsisten pada semua halaman; mengelola Page, menu, data, serta Git. Developer meninjau dan menguji implementasi Phase 8, lalu secara manual mengosongkan nilai default `training_certificate` pada dataset kanonis dan membersihkan metadata sementara pada data demo yang sudah diimpor. Field itu tetap opsional; taxonomy `training_certification` dan banner kondisional tetap dipertahankan. Jumlah training terbit tetap 27.
+- **ChatGPT:** Membantu analisis visual, panduan implementasi dan pengujian, static review, serta koreksi aturan penggunaan metadata sertifikat. Kode dan koreksi manual yang mengikuti panduan AI tidak diklaim sebagai implementasi independen sepenuhnya.
+- **Codex:** Melakukan audit visual Step 8.1; mengimplementasikan redirect beranda ke katalog, integrasi aset, penyempurnaan katalog/navbar, halaman detail, serta UI pengajuan pada Steps 8.2–8.6 sebagaimana dirinci pada Entry 24–27; dan memperbarui dokumentasi Phase 8 pada Step 8.8. Codex tidak melakukan koreksi dataset/database. Step 8.7 merupakan pengujian oleh developer, bukan implementasi baru oleh Codex.
+
+### Pengujian Phase 8 yang dikonfirmasi developer
+
+| Pekerjaan | Hasil |
+| --- | ---: |
+| Step 8.1 — audit visual dan gap analysis | 12/12 lulus |
+| Steps 8.2–8.3 — beranda, navigasi, aset | 25/25 lulus |
+| Step 8.4 — katalog dan navigasi | 26/26 lulus |
+| Step 8.5 — detail pelatihan | 27/27 lulus |
+| Koreksi tambahan metadata sertifikat | 8/8 lulus |
+| Step 8.6 — halaman pengajuan | 30/30 lulus |
+| Step 8.7 — responsivitas dan aksesibilitas | 27/27 lulus |
+
+Totalnya **155/155 butir checklist kumulatif**, termasuk pemeriksaan yang berulang; bukan 155 kasus uji unik. Matriks Step 8.7 mencakup katalog, detail, dan pengajuan pada 1440, 1024, 768, 393, serta 375 CSS px: seluruh 15 kombinasi lulus dan tidak dihitung lagi di luar total di atas. Developer juga mengonfirmasi PHP lint 27/27 berkas PHP dalam `plugin/` dan `theme/`, syntax check `main.js` dan `registration.js`, serta `git diff --check` untuk perubahan tracked.
+
+Developer melaporkan navigasi keyboard dan fokus terlihat, menu mobile termasuk Escape, preferensi reduced motion, penggunaan pada zoom 200%, fungsi utama tanpa JavaScript, dan cross-browser smoke test lulus. Nama/versi browser tidak dilaporkan. Pada skenario yang diuji, tidak ditemukan overflow horizontal, clipping, overlap, gambar rusak, runtime error, atau regresi katalog, enrollment, dan training request. Snapshot setelah cleanup: 27 training terbit dan 0 record pendaftaran. Semua hasil browser/runtime tersebut merupakan konfirmasi developer; Codex tidak mengujinya secara independen. Pada Step 8.8 Codex hanya meninjau source dan dokumentasi serta menjalankan `git diff --check`.
+
+Phase 8 belum di-commit atau di-push; milestone commit terbaru yang dikonfirmasi developer adalah `a4eba94` untuk Phase 7. Phase 9 masih memerlukan uji instalasi WordPress baru, pemasangan theme/plugin dari repository, import demo pada database baru termasuk impor berurutan dan bersamaan, kompatibilitas permalink, aktivasi/deaktivasi plugin, edge case data dan validasi sertifikasi di luar REST API, serta review keamanan pendaftaran (guest nonce, spam, replay, duplikasi, cache). Hak redistribusi aset harus diselesaikan sebelum publikasi. Hasil Phase 8 tidak menyatakan kepatuhan WCAG penuh atau keamanan produksi menyeluruh.
+
 ## Future updates
 
 Add dated entries distinguishing AI-generated implementation, AI-assisted guidance, manual implementation, and manual corrections. Record concrete files/tasks and actual test outcomes. Do not mark developer review, fixes, or acceptance complete without confirmation. Git operations remain under developer control.

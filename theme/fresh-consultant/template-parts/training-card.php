@@ -88,15 +88,23 @@ $is_noncertified = !is_wp_error($certifications) && is_array($certifications)
 $thumbnail_id = get_post_thumbnail_id($training_id);
 $thumbnail_alt = $thumbnail_id ? get_post_meta($thumbnail_id, '_wp_attachment_image_alt', true) : '';
 $thumbnail_alt = $thumbnail_alt ?: $title;
+$thumbnail_image = $thumbnail_id
+    ? wp_get_attachment_image($thumbnail_id, 'medium_large', false, ['alt' => $thumbnail_alt, 'loading' => 'lazy'])
+    : '';
+$default_image = '/assets/images/Construction Team Reviewing Tablet.webp';
 ?>
 
 <article class="training-card">
 
     <div class="training-card__image">
 
-        <?php if ($thumbnail_id) : ?>
+        <?php if ($thumbnail_image) : ?>
 
-            <?php echo wp_get_attachment_image($thumbnail_id, 'medium_large', false, ['alt' => $thumbnail_alt, 'loading' => 'lazy']); ?>
+            <?php echo $thumbnail_image; // WordPress menghasilkan markup gambar. ?>
+
+        <?php elseif (is_file(get_theme_file_path($default_image))) : ?>
+
+            <img src="<?php echo esc_url(get_theme_file_uri($default_image)); ?>" width="1448" height="1086" alt="Ilustrasi umum pekerja konstruksi, bukan dokumentasi pelatihan ini" loading="lazy" decoding="async">
 
         <?php else : ?>
 

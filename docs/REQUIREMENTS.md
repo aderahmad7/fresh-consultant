@@ -1,6 +1,6 @@
 # Requirements
 
-Status: Phase 7 Registration System telah diimplementasikan dan diuji developer sampai Step 7.8. Developer melaporkan 200/200 butir checklist lintas Step 7.1–7.8, termasuk pemeriksaan yang berulang; angka itu bukan 200 kasus uji unik atau kelulusan seluruh acceptance criteria. Phase 8–10 tetap pending.
+Status: Fitur Phase 7 dan penyempurnaan visual Phase 8 telah diimplementasikan serta diuji developer. Developer melaporkan 200/200 butir checklist Phase 7 dan 155/155 butir kumulatif Phase 8, keduanya termasuk pemeriksaan berulang; angka tersebut bukan kasus uji unik atau kelulusan seluruh acceptance criteria. Phase 8 belum di-commit. Phase 9–10 tetap pending.
 
 ## Project overview
 
@@ -35,7 +35,7 @@ Form pengajuan memakai progressive enhancement: tahap kebutuhan, kontak, dan kon
 - Responsive layout, keyboard access, visible focus, explicit labels, meaningful image alternatives, accessible error/status messages, and reduced-motion support for added animation.
 - Sanitized/validated inputs, contextual escaping, nonce verification, capability checks, and private registration records across public access paths.
 - Optimize production image sizes; do not ship full-page screenshots as UI. No performance score is promised before measurement.
-- English repository documentation and code identifiers; Indonesian developer communication and visitor-facing copy matching references.
+- Dokumentasi akhir repository menggunakan bahasa Indonesia yang natural dengan istilah teknis bahasa Inggris bila perlu; penyeragaman komentar source code dan seluruh dokumentasi dijadwalkan pada Phase 10. Nama variabel, fungsi, class, dan file tetap berbahasa Inggris; komunikasi developer dan teks pengunjung berbahasa Indonesia.
 
 ## Scope and priorities
 
@@ -52,7 +52,7 @@ Out of scope: payment, accounts/member portal, LMS/course delivery, automated ce
 ## Assumptions, constraints, and open decisions
 
 1. Actual references are Design1.1.png, Design1.2.png, Design1.3.png; keep these filenames unchanged. References remain local and must not be published without permission.
-2. The developer confirms no additional assets beyond the three PNGs. Use a text-based logo, neutral image placeholders, inline SVG dummy icons, CSS gradients/decorative shapes, and system fonts. Do not search for or download external assets at this stage. Consider replacing main visuals during UI refinement only if time permits and usage permission is clear. Do not create certification logos or unverified certification claims. Mobile designs, structured content, and exact typography specifications remain unavailable.
+2. Pada audit awal hanya tersedia tiga PNG referensi. Developer kemudian menyediakan enam WebP lokal dan mengizinkan integrasinya untuk mockup Phase 8; asal serta hak redistribusinya belum dikonfirmasi. Featured image WordPress tetap diprioritaskan daripada gambar default training. Placeholder, ikon inline SVG, gradient/dekorasi CSS, dan system fonts tetap digunakan sebagai fallback. Jangan mengunduh aset eksternal atau menganggap logo contoh footer sebagai bukti sertifikasi/afiliasi. Referensi mobile dan spesifikasi tipografi persis tetap tidak tersedia.
 3. Reviewed taxonomy classification: exactly one certification status per training, using certified/non-certified terms. Certificate display text is separate metadata. Review vocabulary before data entry.
 4. Implemented sorting: newest publication by default, title A–Z, and start date ascending with missing dates last. Include past courses by default because screenshots contain sample dates; no automatic expiry requirement is supplied.
 5. Reviewed filters apply to both sections with AND between taxonomies; certification may leave the opposite section empty. A search/filter/sort change resets both page counters. Pagination changes only its own counter and preserves the other state.
@@ -61,8 +61,8 @@ Out of scope: payment, accounts/member portal, LMS/course delivery, automated ce
 8. Time budget is tight for the requested scope. Use simple native meta boxes and focused manual acceptance tests; do not silently drop features.
 9. The developer configured LocalWP, the WordPress Page with slug `registration` and title “Pengajuan Pelatihan”, and the primary navigation item. Field rules, metadata formats, taxonomy policy, and temporary asset choices remain the reviewed scope; future functionality still requires implementation and testing.
 
-## Pekerjaan tersisa setelah Phase 7
+## Keputusan desain dan pekerjaan tersisa setelah Phase 8
 
-- **Phase 8:** Tinjau homepage bawaan yang masih menampilkan “Hello world”, teks placeholder ilustrasi, informasi placeholder footer, jarak antar elemen form, responsivitas, dan konsistensi visual dengan aset yang tersedia atau telah diizinkan.
-- **Phase 9:** QA fungsional dan keamanan yang lebih luas, regresi dan bug fixing, termasuk instalasi baru, database katalog kosong, kompatibilitas plain permalink, request editor yang dimanipulasi, serta edge case pengelolaan data Phase 4.
+- **Keputusan Phase 8:** Beranda memakai redirect sementara ke training archive dengan fallback aman; post bawaan “Hello world” tidak menjadi tampilan utama. Developer memilih navbar putih konsisten pada seluruh halaman, meskipun referensi katalog menunjukkan variasi lain. Beranda dan Pelatihan menggunakan anchor katalog; auto-hide sticky header, aset lokal, perapian detail, dan UI pengajuan tidak mengubah alur bisnis. `training_certificate` tetap metadata opsional setelah koreksi manual developer dengan panduan ChatGPT; taxonomy klasifikasi dan banner kondisional tetap ada. Developer mengonfirmasi responsivitas katalog/detail/pengajuan pada 1440, 1024, 768, 393, dan 375 CSS px. Detail pengujian ada pada `AI-USAGE.md`.
+- **Phase 9:** QA fungsional dan keamanan yang lebih luas, regresi dan bug fixing: instalasi WordPress baru, pemasangan theme/plugin dari repository, demo importer pada database baru termasuk impor berurutan/bersamaan, aktivasi/deaktivasi plugin, database katalog kosong, kompatibilitas permalink, request editor yang dimanipulasi, validasi sertifikasi di luar REST API, edge case data, serta guest nonce, spam, replay, duplikasi submission, dan cache. Hak redistribusi aset harus diselesaikan sebelum publikasi.
 - **Phase 10:** Dokumentasi instalasi berdasarkan environment yang benar-benar diuji, review akhir AI disclosure, dan submission di bawah kendali developer.

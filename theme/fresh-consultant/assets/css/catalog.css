@@ -6,16 +6,40 @@
 .training-catalog__hero {
     display: flex;
     align-items: flex-end;
-    min-height: clamp(360px, 45vw, 560px);
-    padding-block: var(--fc-space-16);
-    background:
-        radial-gradient(circle at 22% 24%, rgb(57 99 158 / 54%), transparent 32%),
-        linear-gradient(115deg, #182c4e, var(--fc-color-navy) 72%);
+    min-height: clamp(380px, 42vw, 520px);
+    padding-block: var(--fc-space-12) var(--fc-space-16);
+    background-color: var(--fc-color-navy);
+    background-image:
+        linear-gradient(90deg, rgb(3 17 45 / 76%) 0%, rgb(3 17 45 / 48%) 58%, rgb(3 17 45 / 58%) 100%),
+        var(--fc-catalog-hero-image, linear-gradient(115deg, #182c4e, var(--fc-color-navy) 72%));
+    background-size: cover;
+    background-position: center 42%;
     color: #fff;
 }
 
 .training-catalog__hero-inner {
     position: relative;
+}
+
+.training-catalog__hero,
+.training-catalog__discovery {
+    scroll-margin-top: 100px;
+}
+
+body.admin-bar .training-catalog__discovery {
+    scroll-margin-top: 132px;
+}
+
+@media (max-width: 782px) {
+    body.admin-bar .training-catalog__discovery {
+        scroll-margin-top: 146px;
+    }
+}
+
+@media (max-width: 600px) {
+    body.admin-bar .training-catalog__discovery {
+        scroll-margin-top: 100px;
+    }
 }
 
 .training-catalog__eyebrow {
@@ -44,7 +68,7 @@
 }
 
 .training-catalog__discovery {
-    padding-block: var(--fc-space-16) var(--fc-space-12);
+    padding-block: var(--fc-space-12);
     background: var(--fc-color-surface);
 }
 
@@ -118,7 +142,7 @@
 }
 
 .training-catalog__section {
-    padding-block: var(--fc-space-16);
+    padding-block: var(--fc-space-12) var(--fc-space-16);
 }
 
 .training-catalog__section--noncertified {
@@ -205,7 +229,7 @@
 
 .training-card {
     display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr);
     gap: var(--fc-space-4);
     min-width: 0;
     height: 100%;
@@ -308,7 +332,7 @@
 .training-card__meta {
     margin-bottom: var(--fc-space-3);
     color: var(--fc-color-muted);
-    font-size: 0.78rem;
+    font-size: 0.8125rem;
     line-height: 1.4;
 }
 
@@ -347,8 +371,9 @@
 
 @media (max-width: 640px) {
     .training-catalog__hero {
-        min-height: 360px;
+        min-height: 340px;
         padding-block: var(--fc-space-12);
+        background-position: center, 57% center;
     }
 
     .training-catalog__hero h1 {
@@ -377,6 +402,12 @@
 
     .training-catalog__pagination {
         margin-top: var(--fc-space-8);
+    }
+}
+
+@media (max-width: 400px) {
+    .training-card {
+        grid-template-columns: 96px minmax(0, 1fr);
     }
 }
 

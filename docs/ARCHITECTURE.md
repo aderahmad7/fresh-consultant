@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 7 sistem pendaftaran telah diimplementasikan dan diuji developer sampai Step 7.8. Developer mengonfirmasi 200/200 butir checklist lintas Step 7.1–7.8, dengan pemeriksaan yang berulang; angka ini bukan 200 kasus uji unik atau bukti keamanan produksi secara menyeluruh. Phase 8–10 dan acceptance criteria yang belum tercakup tetap pending.
+Status: Phase 7 sistem pendaftaran dan Phase 8 penyempurnaan visual telah diimplementasikan. Developer mengonfirmasi 200/200 butir checklist Phase 7 dan 155/155 butir kumulatif Phase 8, masing-masing termasuk pemeriksaan berulang; angka tersebut bukan jumlah kasus uji unik atau bukti keamanan produksi secara menyeluruh. Phase 8 belum di-commit; milestone commit terbaru yang dikonfirmasi adalah `a4eba94`. Phase 9–10 dan acceptance criteria yang belum tercakup tetap pending.
 
 ## Confirmed planning decisions
 
@@ -8,7 +8,7 @@ The developer approved the Classic Theme and companion plugin, CPTs `training` a
 
 The companion plugin directory is `plugin/fresh-training-core` and its main file is `fresh-training-core.php`. The developer uses LocalWP and has configured the WordPress Page with slug `registration` and the primary navigation item. Prioritize core user flows before edge cases and additional features; avoid overengineering.
 
-Initial visuals use a text-based logo, neutral image placeholders, inline SVG dummy icons, CSS gradients/decorative shapes, and system fonts. Do not search for or download external assets at this stage. Main visuals may be replaced during UI refinement if time permits and usage permission is clear. Do not create certification logos or unverified certification claims. See ASSET-AUDIT.md.
+Implementasi awal memakai logo teks, placeholder netral, ikon inline SVG, gradient/dekorasi CSS, dan system fonts. Phase 8 kemudian mengintegrasikan enam WebP lokal yang diberikan developer untuk mockup. Hak redistribusi dan kebenaran identitas/afiliasi yang tergambar belum dikonfirmasi; lihat `ASSET-AUDIT.md`. Jangan menafsirkan logo contoh footer sebagai klaim sertifikasi yang terverifikasi.
 
 ## System and technology
 
@@ -78,6 +78,8 @@ Reviewed limits: names/company/title 200 characters, email 254, phone 40 with 7�
 
 ## User flows and catalog queries
 
+- Root URL memakai `front-page.php`: bila CPT `training` dan URL archive tersedia, pengunjung diarahkan sementara (302) ke katalog. Preview atau kondisi tanpa archive memakai fallback theme sehingga post bawaan “Hello world” tidak menjadi beranda utama. `front-page.php` tidak menggandakan query katalog.
+- Header putih bersama memakai menu WordPress atau fallback. Di katalog, Beranda menuju `#catalog-top` dan Pelatihan menuju `#daftar-pelatihan`; dari halaman lain tautan memakai root/archive dengan anchor yang sesuai. Anchor hanya mengubah posisi halaman; parameter GET search/filter/sort dan counter pagination tetap dikelola oleh form/query helper. `main.js` menyembunyikan header sticky ketika scroll turun melewati ambang 6px, lalu menampilkannya saat scroll naik atau idle 300ms; CSS `transform` berlangsung 250ms. Menu mobile, keyboard focus, Admin Bar, reduced motion, dan fallback tanpa JavaScript tetap didukung.
 - Catalog -> apply GET search/filter/sort -> open a card -> detail -> anchor to the sidebar enrollment form for that published training.
 - Catalog or primary navigation -> published WordPress Page with slug `registration` -> free-text training request -> contact details -> confirmation -> submit -> result notification. The Page has no `training_id` dependency.
 - Admin -> create terms and training -> enter metadata/photo -> publish -> inspect public output; separately review private requests and enrollments. Admin may manually create a training after approving a request; no automatic creation or publication occurs.
@@ -119,7 +121,7 @@ Hasil sukses atau error disimpan sebagai flash transient berumur lima menit, dia
 
 `registration-admin.php` menyediakan kolom daftar dan detail metadata read-only bagi administrator, menghilangkan Quick Edit/Bulk Edit, menolak jalur update editor standar, serta menjaga tipe dan status record saat operasi WordPress berlangsung. Trash, Restore, dan hapus permanen tetap tersedia. Proteksi UI dan hook ini bukan immutability pada tingkat database; uji request editor yang dimanipulasi masih diperlukan.
 
-## Current repository structure and planned components
+## Current repository structure
 
 ```text
 fresh-consultant/
@@ -132,6 +134,7 @@ fresh-consultant/
     style.css
     functions.php
     index.php
+    front-page.php
     header.php
     footer.php
     page.php
@@ -148,6 +151,7 @@ fresh-consultant/
     assets/css/registration.css
     assets/js/main.js
     assets/js/registration.js
+    assets/images/               # enam WebP lokal; nama dan asal dicatat di ASSET-AUDIT.md
   plugin/fresh-training-core/
     fresh-training-core.php
     includes/post-types.php
@@ -165,7 +169,7 @@ fresh-consultant/
     demo-data/trainings.php
 ```
 
-File dalam struktur ini tersedia pada workspace saat ini. WordPress Page dan menu utama merupakan konfigurasi database oleh developer, bukan file repository. Modul katalog dan seluruh modul pendaftaran di atas dimuat dari `fresh-training-core.php`. File demo-data hanya digunakan untuk import/review dan bukan data pendaftaran publik.
+File dalam struktur ini tersedia pada workspace saat ini. WordPress Page dan menu utama merupakan konfigurasi database oleh developer, bukan file repository. Modul katalog dan seluruh modul pendaftaran di atas dimuat dari `fresh-training-core.php`. File demo-data hanya digunakan untuk import/review dan bukan data pendaftaran publik. Enam WebP mencakup hero katalog, gambar default training, ilustrasi pengajuan, logo putih, serta dua logo contoh footer; `front-page.php` merupakan redirect/fallback, bukan landing page kedua.
 
 ## Local development strategy
 
@@ -186,4 +190,4 @@ The developer created the LocalWP site and connected theme and plugin directorie
 - Penghapusan record setelah kegagalan metadata adalah compensating cleanup, bukan transaksi atomik. Kedaluwarsa transient tidak menjamin penghapusan fisik segera, dan konsumsi flash secara bersamaan belum diuji menyeluruh.
 - Deployment produksi memerlukan HTTPS serta pengecualian cache untuk halaman/form dan respons yang menampilkan nonce atau flash. Tidak ada klaim kesiapan produksi sebelum konfigurasi tersebut diverifikasi.
 - Detail Admin yang read-only bukan immutability database. Request update editor yang dimanipulasi secara langsung masih perlu pengujian keamanan tambahan.
-- Phase 9 tetap mencakup instalasi baru, kompatibilitas plain permalink, katalog dengan database kosong, edge case pengelolaan data Phase 4, dan QA keamanan yang lebih luas. Hasil uji Phase 7 yang dikonfirmasi tidak menggantikan pemeriksaan ini.
+- Phase 9 tetap mencakup instalasi WordPress baru, pemasangan theme/plugin dari repository, demo import pada database baru (berurutan dan bersamaan), aktivasi/deaktivasi plugin, kompatibilitas permalink, katalog dengan database kosong, edge case pengelolaan data Phase 4, validasi sertifikasi di luar REST API, dan QA keamanan pendaftaran yang lebih luas. Tinjau guest nonce, spam, replay, pengiriman duplikat, dan cache. Hak redistribusi aset harus dipastikan sebelum publikasi. Hasil uji Phase 7–8 tidak menggantikan pemeriksaan ini.
