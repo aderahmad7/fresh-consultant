@@ -54,6 +54,20 @@ function fc_enqueue_assets()
         $version,
         true
     );
+
+    if (
+        is_singular('training')
+        || is_page_template('page-registration.php')
+        || is_page('registration')
+    ) {
+        wp_enqueue_script(
+            'fc-registration',
+            get_theme_file_uri('/assets/js/registration.js'),
+            [],
+            $version,
+            true
+        );
+    }
 }
 
 add_action('wp_enqueue_scripts', 'fc_enqueue_assets');

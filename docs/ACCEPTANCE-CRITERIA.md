@@ -1,6 +1,6 @@
 # Acceptance Criteria
 
-Phase 1 planning was reviewed on 2026-12-08 (Asia/Makassar). Phase 6 developer testing supports only the checked catalog items below; other items remain pending or contain unverified parts. The developer reported 94/94 overlapping checklist items across Steps 6.1–6.6, not 94 unique master acceptance cases. Codex did not independently run browser or database tests.
+Rencana awal direview pada 2026-12-08 (Asia/Makassar). Pengujian developer sampai Phase 7 mendukung butir yang ditandai lulus di bawah; butir gabungan yang belum diuji seluruhnya tetap pending. Developer melaporkan 200/200 butir checklist Step 7.1–7.8 dengan pengulangan, bukan 200 kasus uji unik atau kelulusan seluruh master acceptance criteria. Codex tidak menjalankan browser/database testing secara independen.
 
 ## Installation
 
@@ -26,16 +26,16 @@ Phase 1 planning was reviewed on 2026-12-08 (Asia/Makassar). Phase 6 developer t
 - [ ] Anchor links reach their matching headings; absent optional sections do not leave dead anchors.
 - [ ] Curriculum opens/closes using pointer and keyboard; expanded state is exposed to assistive technology.
 - [ ] Schedule columns remain date/venue/city and match saved rows; malformed admin input produces an actionable validation message.
-- [ ] Main CTA reaches the sidebar enrollment form; once Phase 7 is implemented, submission validates the current published training ID and stores its server-derived canonical title with `registration_type=enrollment`.
+- [x] CTA utama menuju form enrollment di sidebar; submission memvalidasi ID training terbit dan menyimpan judul kanonis dari server dengan `registration_type=enrollment`. (Dikonfirmasi developer pada Step 7.6 dan 7.8.)
 - [ ] Related section shows at most three published category matches, excludes the current training, and handles no matches without broken cards.
 
 ## Enrollment and training request
 
-- [ ] Training request form shows three steps with accurate progress; Back/Next preserve all input values and validation focuses the first invalid field.
-- [ ] Confirmation displays the entered values safely and allows returning to edit before final submission.
+- [x] Form training request menampilkan tiga tahap dan progress yang tepat; tombol Kembali/Selanjutnya mempertahankan input, dan validasi memfokuskan field pertama yang tidak valid. (Dikonfirmasi developer pada Step 7.7 setelah koreksi fokus manual.)
+- [x] Tahap konfirmasi menampilkan nilai input sebagai teks secara aman dan memungkinkan pengguna kembali mengedit sebelum mengirim. (Dikonfirmasi developer pada Step 7.7–7.8.)
 - [ ] Training request rejects missing title/company/contact fields and a missing, zero, negative, decimal, or nonnumeric participant count; enrollment does not require participant count.
 - [ ] Quick form enforces the six required fields visible in the detail reference, including message.
-- [ ] Training requests save with `registration_type=training_request`, sanitized free-text title, and no `training_id`; enrollment saves with `registration_type=enrollment`, a validated published training ID, and server-derived title.
+- [x] Training request tersimpan dengan `registration_type=training_request`, judul bebas yang disanitasi, dan tanpa `training_id`; enrollment tersimpan dengan `registration_type=enrollment`, ID training terbit yang valid, serta judul dari server. (Dikonfirmasi developer pada Step 7.2–7.4 dan 7.8.)
 - [ ] Invalid email, malformed phone, over-limit text, and unpublished/nonexistent training IDs are rejected server-side with no registration saved.
 - [ ] Bypassing/disabling JavaScript does not bypass server validation; the all-fields fallback can submit valid data.
 - [ ] Validation errors retain safe entered values and show actionable messages without placing PII in URLs.

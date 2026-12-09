@@ -331,6 +331,44 @@ The sum is **94/94 checklist items across the six steps**, with overlapping chec
 
 Phase 5 was committed by the developer as `0042e3e`. Phase 6 has not been committed or pushed. Phase 7 registration, Phase 8 visual refinement, Phase 9 comprehensive QA (including fresh install, empty catalog, plain permalinks, security, and Phase 4 edge cases), and Phase 10 final installation documentation/submission remain pending. The master acceptance checklist is only partially supported by the reported Phase 6 testing.
 
+## Entry 22: Phase 7 training request frontend integration
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 7, Step 7.7.
+- **Contribution category:** Developer manual backend and enrollment implementation with ChatGPT-assisted guidance; Codex-generated request frontend, interaction, styling, and documentation.
+- **Developer contribution:** Manually implemented the private registration CPT, schema and validation, persistence service, secured submission handler, admin management, and active detail-page enrollment form in Steps 7.1–7.6 with ChatGPT guidance and examples. The developer reported 18/18, 19/19, 21/21, 21/21, 25/25, and 26/26 checks passed respectively (130/130 checklist items with overlap). The developer tested enrollment as a guest and signed-in user and cleaned up test records; the reported database state afterward was zero registration records. AI-derived examples are not characterized as wholly independent developer code.
+- **Codex contribution:** Activated the three-step training-request form in `page-registration.php` using the existing Admin Post action, nonce, flash feedback, and old-input contract. Added progressive enhancement and scoped multi-step navigation in `assets/js/registration.js`, including per-step and final validation, safe text-only confirmation, progress/focus management, and implicit-Enter handling. Added an approximately 200ms directional transition with reduced-motion support in `registration.css`. Added reusable dismissible success/error notices to request and enrollment feedback, with one listener in the registration script and limited enrollment markup/CSS changes. Enqueued the script only for training singles and the request Page. Updated this log.
+- **Limits and verification:** PHP lint for changed PHP files, static form/backend-contract and progressive-enhancement review, and `git diff --check` are reported in the Step 7.7 response. `node --check` could not run because Node.js is unavailable in the current shell; JavaScript syntax still requires a developer-side check. Browser and WordPress runtime testing after this integration remain for the developer. No plugin code, database records, approval automation, or email delivery were changed by Codex.
+
+## Entry 23: Finalisasi dokumentasi Phase 7
+
+- **Tanggal:** 2026-12-09 (Asia/Makassar).
+- **Tahap:** Phase 7, Step 7.9; hanya dokumentasi.
+- **Kategori kontribusi:** Implementasi manual developer dengan panduan/contoh ChatGPT, implementasi frontend oleh Codex, koreksi manual developer, dan pengujian manual oleh developer.
+- **Developer:** Mengimplementasikan `registration-post-type.php`, `registration-validation.php`, `registration-service.php`, `registration-handler.php`, `registration-admin.php`, integrasi modul pada `fresh-training-core.php`, serta form enrollment dan styling-nya. Pekerjaan mencakup capability CPT privat, validasi berdasarkan tipe yang dikendalikan server, penyimpanan dan compensating cleanup, POST/nonce/redirect aman, flash feedback dan old input, serta tampilan Admin read-only. Developer menjalankan pengujian WP-CLI, HTTP, browser, fungsional, keamanan, dan regresi. Kode yang mengikuti contoh AI tetap dicatat sebagai implementasi manual dengan panduan AI, bukan karya independen sepenuhnya.
+- **ChatGPT:** Memberikan panduan arsitektur, contoh implementasi, instruksi pengujian, dan static code review. Review setelah Step 7.7 menemukan bahwa dismiss notifikasi dapat mengarahkan fokus ke input yang tersembunyi.
+- **Codex:** Mengimplementasikan integrasi form training request tiga tahap, progressive enhancement, validasi dan ringkasan frontend, indikator progress, animasi singkat dengan reduced-motion support, notifikasi dismissible untuk kedua form, `registration.js`, conditional enqueue, styling frontend, dan dokumentasi pada Step 7.7. Pada Step 7.9, Codex hanya memperbarui lima dokumen yang diizinkan.
+- **Koreksi manual:** Developer mengubah fokus setelah dismiss pada `registration.js` agar diarahkan ke panel form yang sedang aktif, berdasarkan review dan panduan ChatGPT. Koreksi ini diterapkan developer, bukan Codex; developer mengonfirmasi seluruh 40/40 butir Step 7.7 lulus sesudahnya.
+
+### Pengujian Phase 7 yang dikonfirmasi developer
+
+| Step | Hasil | Cakupan |
+| --- | --- | --- |
+| 7.1 | 18/18 lulus | CPT pendaftaran privat |
+| 7.2 | 19/19 lulus | Skema dan validasi |
+| 7.3 | 21/21 lulus | Service penyimpanan |
+| 7.4 | 21/21 lulus | Handler dan keamanan submission |
+| 7.5 | 25/25 lulus | Pengelolaan Admin |
+| 7.6 | 26/26 lulus | Integrasi enrollment |
+| 7.7 | 40/40 lulus | Form request tiga tahap, setelah koreksi fokus |
+| 7.8 | 30/30 lulus | Pengujian fungsional, keamanan, dan regresi |
+
+Jumlahnya **200/200 butir checklist lintas tahap**, dengan pengujian yang berulang; bukan 200 kasus uji unik. Developer juga mengonfirmasi PHP lint 26/26 file PHP di `plugin/` dan `theme/`, syntax check untuk `main.js` dan `registration.js`, serta `git diff --check` pada perubahan tracked. Pada skenario yang diuji tidak ditemukan PHP warning/fatal error, JavaScript error, atau database error. Snapshot terakhir: 27 training terbit dan 0 record pendaftaran setelah cleanup. Codex tidak menjalankan pengujian runtime ini secara independen.
+
+Pengujian Step 7.8 yang dilaporkan mencakup penolakan training ID yang bukan post training, draft, private, atau berpassword; nonce tidak valid/berbentuk array; tipe pendaftaran yang dikendalikan server; pengabaian field tidak relevan, status post, dan parameter redirect eksternal; tidak tereksposnya record melalui URL publik/REST; penolakan akses Editor tanpa izin; akses detail oleh administrator; parameter `fc_feedback` palsu yang tidak menghasilkan pesan sukses; isolasi flash antar sesi browser yang diuji; ringkasan sebagai teks; sanitasi HTML/script; tidak adanya pembuatan training otomatis; Trash/Restore/hapus permanen; serta regresi katalog. Record pengujian sementara telah dihapus.
+
+**Batas verifikasi:** Guest nonce tidak terikat individual ke sesi; rate limiting/anti-spam, idempotency, dan perlindungan duplikasi concurrent belum tersedia. Cleanup penyimpanan bukan transaksi atomik. Kedaluwarsa transient tidak menjamin penghapusan fisik segera; konsumsi flash bersamaan belum diuji komprehensif. Perilaku Admin read-only bukan immutability database, dan request editor yang dimanipulasi masih perlu diuji. Produksi memerlukan HTTPS dan pengecualian cache yang sesuai. Instalasi baru, plain permalink, dan edge case pengelolaan data masih menunggu Phase 9. Phase 6 telah di-commit oleh developer sebagai `e771437`; Phase 7 belum di-commit atau di-push.
+
 ## Future updates
 
 Add dated entries distinguishing AI-generated implementation, AI-assisted guidance, manual implementation, and manual corrections. Record concrete files/tasks and actual test outcomes. Do not mark developer review, fixes, or acceptance complete without confirmation. Git operations remain under developer control.

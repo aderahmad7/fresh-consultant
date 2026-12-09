@@ -19,6 +19,11 @@ require_once plugin_dir_path(__FILE__) . 'includes/admin.php';
 require_once plugin_dir_path(__FILE__) . 'includes/demo-seeder.php';
 require_once plugin_dir_path(__FILE__) . 'includes/demo-admin.php';
 require_once plugin_dir_path(__FILE__) . 'includes/catalog-query.php';
+require_once plugin_dir_path(__FILE__) . 'includes/registration-post-type.php';
+require_once plugin_dir_path(__FILE__) . 'includes/registration-validation.php';
+require_once plugin_dir_path(__FILE__) . 'includes/registration-service.php';
+require_once plugin_dir_path(__FILE__) . 'includes/registration-handler.php';
+require_once plugin_dir_path(__FILE__) . 'includes/registration-admin.php';
 function fc_training_core_activate()
 {
 

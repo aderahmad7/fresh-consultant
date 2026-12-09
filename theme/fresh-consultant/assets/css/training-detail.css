@@ -395,3 +395,71 @@
         margin-bottom: var(--fc-space-12);
     }
 }
+
+/* Pesan hasil pengiriman formulir pendaftaran. */
+.training-detail__feedback {
+    position: relative;
+    margin-bottom: var(--fc-space-4);
+    padding: var(--fc-space-4) 56px var(--fc-space-4) var(--fc-space-4);
+    border: 1px solid transparent;
+    border-radius: var(--fc-radius-sm);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.training-detail__feedback[hidden],
+.training-detail__feedback-dismiss[hidden] {
+    display: none !important;
+}
+
+.training-detail__feedback-dismiss {
+    position: absolute;
+    top: var(--fc-space-2);
+    right: var(--fc-space-2);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--fc-radius-pill);
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.training-detail__feedback-dismiss:hover {
+    background: rgb(0 0 0 / 7%);
+}
+
+.training-detail__feedback-dismiss:focus-visible {
+    outline: 3px solid var(--fc-color-focus);
+    outline-offset: 2px;
+}
+
+.training-detail__feedback p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.training-detail__feedback ul {
+    margin: var(--fc-space-2) 0 0;
+    padding-left: 20px;
+}
+
+.training-detail__feedback.is-success {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.training-detail__feedback.is-error {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+/* Judul pelatihan hanya ditampilkan, tidak dapat diedit. */
+.training-detail__field input[readonly] {
+    background: var(--fc-color-subtle);
+    color: var(--fc-color-muted);
+    cursor: default;
+}

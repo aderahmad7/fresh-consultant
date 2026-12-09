@@ -1,6 +1,6 @@
 # Fresh Consultant design system
 
-Status: Phase 6 catalog controls and pagination are implemented and developer-tested through Step 6.6. Visual tokens remain estimates based on the three local PNG references, not supplied brand specifications. The developer confirmed Phase 5 and Phase 6 browser checks; Codex did not run those browser checks independently.
+Status: Komponen katalog dan kedua form Phase 7 telah aktif serta diuji developer sampai Step 7.8. Token visual masih merupakan estimasi dari tiga referensi PNG lokal, bukan spesifikasi brand. Hasil browser berasal dari developer; Codex tidak menjalankan browser testing secara independen.
 
 ## Visual observations
 
@@ -63,19 +63,21 @@ The developer reported Step 6.5 frontend checks passed 21/21 after manually corr
 
 - The single training hero follows Design1.2's wide text column and rounded media column. The existing featured image is used when present; otherwise a local blue-gray CSS placeholder is shown. A certificate banner appears only from `training_certificate`, without adding a certification claim.
 - A light fact strip displays available dates and taxonomy labels. A horizontal section navigation links only to sections that have content. Native anchor jumps and `<details>/<summary>` curriculum groups work without JavaScript; no animated scrolling is required.
-- The content area uses a two-column article and registration preview on desktop, changing to one column at `900px`. The schedule table scrolls within its own labeled region on narrow viewports. Related trainings reuse the existing card component and its `1000px`/`640px` grid breakpoints.
-- The hero CTA anchors to the sidebar participant enrollment preview. The sidebar form remains disabled with an explicit pending message; submission and validation are deferred to Phase 7.
+- Area konten menempatkan artikel dan form enrollment aktif dalam dua kolom di desktop, lalu satu kolom pada `900px`. Tabel jadwal dapat digulir dalam region berlabel pada layar sempit. Related trainings memakai komponen kartu yang sama.
+- CTA hero menuju form enrollment di sidebar. Form satu tahap ini mengirim POST dengan nonce, menampilkan judul pelatihan kanonis secara read-only, serta feedback sukses/error. Notifikasi dapat ditutup dengan tombol yang memiliki label aksesibel dan fokus terlihat.
 - No source detail photograph or certification mark was supplied. The layout, typography, and spacing values are estimates from a desktop screenshot; the developer has reviewed desktop, tablet, and mobile rendering after the Step 5.8 correction.
 
-## Training request interface (Steps 5.6 and 5.8)
+## Antarmuka training request (aktif pada Phase 7)
 
 - Design1.3 shows only step one: a navy/blue visual panel on the left and a white form panel on the right, a three-part progress bar with the first part green, the training title and participant count side by side, a full-width company field, and a blue Next button aligned right. No breadcrumb or later-step screens are visible.
 - The page uses `page-registration.php` as a selectable WordPress Page template. The Page slug remains `registration`, which also activates WordPress's slug template fallback. Its visitor-facing purpose is a training request with a free-text title, independent of a training ID, fixed page ID, or domain. Catalog and fallback navigation link to its published permalink when available.
 - A CSS gradient and decorative rings replace the unavailable worker image; the panel explicitly notes the missing illustration. This is an authored CSS placeholder, not an image asset or a claim about the company.
-- The three-step indicator has current, complete, and inactive styles. Step two contact fields and the step three confirmation structure follow the reviewed architecture rather than the screenshot; both remain hidden until the later interaction work. All fields are inside disabled fieldsets, all buttons have `type="button"`, and no registration request can be sent by this preview.
+- Indikator tiga tahap memperlihatkan status aktif, selesai, dan belum aktif serta memperbarui `aria-current="step"`. Tahap kebutuhan dan kontak divalidasi sebelum maju; tombol Kembali mempertahankan input. Tahap konfirmasi menampilkan nilai aktual dengan `textContent`, sehingga markup input tidak dirender sebagai HTML. Fokus berpindah ke tahap aktif, termasuk setelah validasi gagal atau notifikasi ditutup. Koreksi fokus dismiss yang terakhir diterapkan manual oleh developer setelah static review ChatGPT.
+- Animasi masuk memakai fade dan pergeseran horizontal sekitar 10px selama 200ms, dengan arah yang mengikuti maju/kembali. Transisi progress halus; `prefers-reduced-motion: reduce` menonaktifkan animasi. Tanpa JavaScript, seluruh field kebutuhan/kontak dan tombol kirim tetap terlihat serta memakai validasi native browser.
+- Feedback sukses/error memiliki warna, teks, dan role yang sesuai. Tombol tutup hanya muncul dengan JavaScript dan tidak mereset input atau mengirim request. Input lama dari flash ditampilkan kembali setelah error, sedangkan hasil sukses memulai form kosong pada tahap pertama.
 - The panel stacks at `900px`; form fields become one column at `600px`. These breakpoints were inferred because only a desktop registration reference was supplied, then manually checked by the developer at 1440px, 768px, and 375px or 393px after Step 5.8. Error, focus, select, textarea, and checkbox styles are prepared for later activation without introducing global selectors.
 
-The developer reported 19/19 Step 5.8 checks passed: request and enrollment CTA routing, Page title and slug, configured navigation, disabled forms, canonical sidebar training title, responsive layouts, no horizontal overflow or runtime error, and no catalog/detail/header/footer regression. The earlier Step 5.7 result (14/14) covered the superseded detail-to-Page flow; it is not evidence for the corrected route. Submission and multi-step interaction are still pending.
+Hasil 19/19 pada Step 5.8 menguji preview saat itu; kedua form telah diaktifkan sesudahnya. Developer mengonfirmasi Step 7.6 enrollment 26/26, Step 7.7 request 40/40 setelah koreksi fokus manual, dan Step 7.8 pengujian fungsional/keamanan 30/30. Pengujian ini tidak menghilangkan kebutuhan penyempurnaan responsif dan visual Phase 8 atau QA lebih luas pada Phase 9.
 
 ## Assets and limits
 

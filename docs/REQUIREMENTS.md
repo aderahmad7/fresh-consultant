@@ -1,6 +1,6 @@
 # Requirements
 
-Status: Phase 6 catalog search, combined filtering, sorting, reset, empty-result handling, and independent pagination are implemented and developer-tested through Step 6.6. The developer reported 94/94 checklist items passed across Steps 6.1–6.6; some checks overlap. Registration processing and later phases remain pending, and the master acceptance criteria are only partially verified.
+Status: Phase 7 Registration System telah diimplementasikan dan diuji developer sampai Step 7.8. Developer melaporkan 200/200 butir checklist lintas Step 7.1–7.8, termasuk pemeriksaan yang berulang; angka itu bukan 200 kasus uji unik atau kelulusan seluruh acceptance criteria. Phase 8–10 tetap pending.
 
 ## Project overview
 
@@ -24,7 +24,9 @@ Build a functional, responsive Fresh Consultant WordPress Classic Theme and comp
 
 Quick form visually marks name, company, email, phone, training title, and message as required. Step 1 visibly marks company only; other required rules are reviewed in ARCHITECTURE.md. Step 2 and step 3 layouts are proposed, not supplied designs.
 
-The developer approved this business-process interpretation after Step 5.7: enrollment applies to an existing published `training`, while the `registration` Page accepts a new training request. The request requires participant count and company name. Both future records belong in the planned non-public `fc_registration` CPT with distinct `registration_type` values. Administrators review requests and manually create training posts when appropriate; a request never creates or publishes a training automatically. This is developer-approved project scope, not an independently confirmed company requirement. Submission, validation, and private storage remain Phase 7 work.
+The developer approved this business-process interpretation after Step 5.7: enrollment applies to an existing published `training`, while the `registration` Page accepts a new training request. The request requires participant count and company name. Kedua alur sekarang aktif dan disimpan sebagai record nonpublik `fc_registration` dengan `registration_type` yang ditentukan server. Administrator dapat meninjau pengajuan dan membuat post `training` secara manual bila disetujui; pengajuan tidak pernah membuat atau mempublikasikan post training secara otomatis. Ini adalah scope project yang disetujui developer, bukan requirement perusahaan yang diverifikasi secara independen.
+
+Form pengajuan memakai progressive enhancement: tahap kebutuhan, kontak, dan konfirmasi dengan ringkasan teks yang aman; seluruh input dan submit tetap tersedia tanpa JavaScript. Perpindahan tahap menggunakan animasi ringan yang menghormati `prefers-reduced-motion`. Kedua form menampilkan feedback sukses/error yang dapat ditutup tanpa menghapus input. Validasi server, nonce, POST, penyimpanan privat, dan Post/Redirect/Get sudah diimplementasikan; batasannya dicatat dalam ARCHITECTURE.md.
 
 ## Non-functional requirements
 
@@ -59,9 +61,8 @@ Out of scope: payment, accounts/member portal, LMS/course delivery, automated ce
 8. Time budget is tight for the requested scope. Use simple native meta boxes and focused manual acceptance tests; do not silently drop features.
 9. The developer configured LocalWP, the WordPress Page with slug `registration` and title “Pengajuan Pelatihan”, and the primary navigation item. Field rules, metadata formats, taxonomy policy, and temporary asset choices remain the reviewed scope; future functionality still requires implementation and testing.
 
-## Pending work after Phase 6
+## Pekerjaan tersisa setelah Phase 7
 
-- **Phase 7:** Single-step enrollment and three-step training-request interaction; submission handlers, server-side validation, nonces, private `fc_registration` storage, administrator access/review, and success/error notifications. Requests must not automatically create or publish `training` posts.
-- **Phase 8:** Responsive refinement, closer visual consistency with the references, and improvements using only available or authorized assets.
-- **Phase 9:** Comprehensive functional and security QA, regression testing, and bug fixing, including fresh installation, an empty training database, plain-permalink compatibility, and remaining Phase 4 validation edge cases.
-- **Phase 10:** Tested installation documentation, final AI disclosure review, and developer-controlled submission.
+- **Phase 8:** Tinjau homepage bawaan yang masih menampilkan “Hello world”, teks placeholder ilustrasi, informasi placeholder footer, jarak antar elemen form, responsivitas, dan konsistensi visual dengan aset yang tersedia atau telah diizinkan.
+- **Phase 9:** QA fungsional dan keamanan yang lebih luas, regresi dan bug fixing, termasuk instalasi baru, database katalog kosong, kompatibilitas plain permalink, request editor yang dimanipulasi, serta edge case pengelolaan data Phase 4.
+- **Phase 10:** Dokumentasi instalasi berdasarkan environment yang benar-benar diuji, review akhir AI disclosure, dan submission di bawah kendali developer.

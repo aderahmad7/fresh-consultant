@@ -1,4 +1,4 @@
-/* Registration page presentation. Form controls are disabled until Phase 7. */
+/* Tampilan pengajuan pelatihan dengan navigasi tahap opsional. */
 .registration-page {
     min-width: 0;
     padding-block: clamp(48px, 7vw, 104px);
@@ -85,10 +85,13 @@
     line-height: 1.2;
 }
 
-.registration-page__preview-note {
+.registration-page__unavailable {
     margin: 0 0 var(--fc-space-8);
     color: var(--fc-color-muted);
-    font-size: 0.875rem;
+}
+
+.registration-page [hidden] {
+    display: none !important;
 }
 
 .registration-page__steps {
@@ -112,6 +115,10 @@
     margin-bottom: var(--fc-space-2);
     border-radius: var(--fc-radius-pill);
     background: var(--fc-color-border);
+}
+
+.registration-page__content.is-enhanced .registration-page__step-bar {
+    transition: background-color 200ms ease;
 }
 
 .registration-page__step.is-current .registration-page__step-bar,
@@ -150,6 +157,28 @@
 
 .registration-page__panel[hidden] {
     display: none;
+}
+
+.registration-page__form:not(.is-enhanced) .registration-page__panel + .registration-page__panel {
+    margin-top: var(--fc-space-12);
+}
+
+.registration-page__form.is-enhanced .registration-page__panel.is-entering-forward {
+    animation: fc-request-forward 200ms ease both;
+}
+
+.registration-page__form.is-enhanced .registration-page__panel.is-entering-backward {
+    animation: fc-request-backward 200ms ease both;
+}
+
+@keyframes fc-request-forward {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fc-request-backward {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 .registration-page__panel legend {
@@ -282,6 +311,61 @@
     overflow-wrap: anywhere;
 }
 
+.registration-page__feedback {
+    position: relative;
+    margin-bottom: var(--fc-space-6);
+    padding: var(--fc-space-4) 56px var(--fc-space-4) var(--fc-space-4);
+    border: 1px solid transparent;
+    border-radius: var(--fc-radius-sm);
+    overflow-wrap: anywhere;
+}
+
+.registration-page__feedback p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.registration-page__feedback ul {
+    margin: var(--fc-space-2) 0 0;
+    padding-left: 20px;
+}
+
+.registration-page__feedback.is-success {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.registration-page__feedback.is-error {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+.registration-page__dismiss {
+    position: absolute;
+    top: var(--fc-space-2);
+    right: var(--fc-space-2);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--fc-radius-pill);
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.registration-page__dismiss:hover {
+    background: rgb(0 0 0 / 7%);
+}
+
+.registration-page__dismiss:focus-visible,
+.registration-page__panel legend:focus-visible {
+    outline: 3px solid var(--fc-color-focus);
+    outline-offset: 2px;
+}
+
 @media (max-width: 900px) {
     .registration-page__shell {
         grid-template-columns: 1fr;
@@ -336,5 +420,14 @@
 @media (prefers-reduced-motion: reduce) {
     .registration-page__actions .fc-button {
         transition: none;
+    }
+
+    .registration-page__content.is-enhanced .registration-page__step-bar {
+        transition: none;
+    }
+
+    .registration-page__form.is-enhanced .registration-page__panel.is-entering-forward,
+    .registration-page__form.is-enhanced .registration-page__panel.is-entering-backward {
+        animation: none;
     }
 }

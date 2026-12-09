@@ -8,6 +8,32 @@
 
 defined('ABSPATH') || exit;
 
+// Periksa ketersediaan layanan pendaftaran.
+$training = get_queried_object();
+
+$enrollment_available =
+    function_exists('fc_registration_take_flash')
+    && function_exists('fc_handle_enrollment')
+    && $training instanceof WP_Post
+    && $training->post_type === 'training'
+    && $training->post_status === 'publish'
+    && $training->post_password === ''
+    && !is_preview();
+
+$enrollment_feedback = null;
+
+if ($enrollment_available) {
+    // Halaman memuat nonce dan kemungkinan data pribadi.
+    nocache_headers();
+
+    $enrollment_feedback = fc_registration_take_flash(
+        'enrollment',
+        (int) $training->ID
+    );
+}
+
+$enrollment_old = $enrollment_feedback['old'] ?? [];
+
 get_header();
 ?>
 
@@ -233,22 +259,201 @@ get_header();
                     <?php endif; ?>
                 </div>
 
-                <aside id="enrollment-form" class="training-detail__registration" aria-labelledby="enrollment-form-title">
-                    <h2 id="enrollment-form-title">Pendaftaran Peserta</h2>
-                    <p>Daftar sebagai peserta untuk pelatihan ini. Formulir belum aktif dan data belum dapat dikirim.</p>
-                    <form>
-                        <fieldset disabled>
-                            <legend class="training-detail__sr-only">Pratinjau formulir pendaftaran peserta</legend>
-                            <?php foreach (['Nama Lengkap', 'Nama Perusahaan', 'Email', 'No. HP', 'Judul Pelatihan'] as $index => $label) : ?>
+                <aside
+                    id="enrollment-form"
+                    class="training-detail__registration"
+                    aria-labelledby="enrollment-form-title">
+                    <h2 id="enrollment-form-title">
+                        Pendaftaran Peserta
+                    </h2>
+
+                    <?php if (!$enrollment_available) : ?>
+
+                        <p>
+                            Pendaftaran online untuk pelatihan ini
+                            belum tersedia.
+                        </p>
+
+                    <?php else : ?>
+
+                        <p>
+                            Daftar sebagai peserta untuk pelatihan ini.
+                        </p>
+
+                        <?php if ($enrollment_feedback) : ?>
+
+                            <?php
+                            $is_success =
+                                $enrollment_feedback['status'] === 'success';
+                            ?>
+
+                            <div
+                                class="training-detail__feedback <?php
+                                                                    echo $is_success
+                                                                        ? 'is-success'
+                                                                        : 'is-error';
+                                                                    ?>"
+                                role="<?php
+                                        echo $is_success ? 'status' : 'alert';
+                                        ?>"
+                                data-registration-notice>
+                                <p>
+                                    <?php echo esc_html(
+                                        $enrollment_feedback['message']
+                                    ); ?>
+                                </p>
+
+                                <?php if (
+                                    !$is_success &&
+                                    !empty($enrollment_feedback['errors'])
+                                ) : ?>
+                                    <ul>
+                                        <?php foreach (
+                                            $enrollment_feedback['errors']
+                                            as $error
+                                        ) : ?>
+                                            <li>
+                                                <?php echo esc_html($error); ?>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                <?php endif; ?>
+                                <button
+                                    class="training-detail__feedback-dismiss"
+                                    type="button"
+                                    aria-label="Tutup notifikasi"
+                                    data-registration-dismiss
+                                    hidden>&times;</button>
+                            </div>
+
+                        <?php endif; ?>
+
+                        <form
+                            method="post"
+                            action="<?php echo esc_url(
+                                        admin_url('admin-post.php')
+                                    ); ?>">
+                            <input
+                                type="hidden"
+                                name="action"
+                                value="fc_submit_enrollment">
+
+                            <input
+                                type="hidden"
+                                name="training_id"
+                                value="<?php echo esc_attr($training_id); ?>">
+
+                            <?php wp_nonce_field(
+                                'fc_submit_enrollment',
+                                '_fc_nonce',
+                                false
+                            ); ?>
+
+                            <fieldset>
+                                <legend class="training-detail__sr-only">
+                                    Formulir pendaftaran peserta
+                                </legend>
+
+                                <?php
+                                $enrollment_fields = [
+                                    'contact_name' => [
+                                        'label'        => 'Nama Lengkap',
+                                        'type'         => 'text',
+                                        'maxlength'    => 200,
+                                        'autocomplete' => 'name',
+                                    ],
+                                    'company_name' => [
+                                        'label'        => 'Nama Perusahaan',
+                                        'type'         => 'text',
+                                        'maxlength'    => 200,
+                                        'autocomplete' => 'organization',
+                                    ],
+                                    'contact_email' => [
+                                        'label'        => 'Email',
+                                        'type'         => 'email',
+                                        'maxlength'    => 254,
+                                        'autocomplete' => 'email',
+                                    ],
+                                    'contact_phone' => [
+                                        'label'        => 'No. HP',
+                                        'type'         => 'tel',
+                                        'maxlength'    => 40,
+                                        'autocomplete' => 'tel',
+                                    ],
+                                ];
+                                ?>
+
+                                <?php foreach (
+                                    $enrollment_fields as $name => $field
+                                ) : ?>
+
+                                    <div class="training-detail__field">
+                                        <label for="enrollment-<?php
+                                                                echo esc_attr($name);
+                                                                ?>">
+                                            <?php echo esc_html(
+                                                $field['label']
+                                            ); ?> *
+                                        </label>
+
+                                        <input
+                                            id="enrollment-<?php
+                                                            echo esc_attr($name);
+                                                            ?>"
+                                            name="<?php echo esc_attr($name); ?>"
+                                            type="<?php echo esc_attr(
+                                                        $field['type']
+                                                    ); ?>"
+                                            maxlength="<?php echo esc_attr(
+                                                            $field['maxlength']
+                                                        ); ?>"
+                                            autocomplete="<?php echo esc_attr(
+                                                                $field['autocomplete']
+                                                            ); ?>"
+                                            value="<?php echo esc_attr(
+                                                        $enrollment_old[$name] ?? ''
+                                                    ); ?>"
+                                            required>
+                                    </div>
+
+                                <?php endforeach; ?>
+
                                 <div class="training-detail__field">
-                                    <label for="preview-field-<?php echo esc_attr($index); ?>"><?php echo esc_html($label); ?></label>
-                                    <input id="preview-field-<?php echo esc_attr($index); ?>" type="<?php echo $label === 'Email' ? 'email' : 'text'; ?>" value="<?php echo $label === 'Judul Pelatihan' ? esc_attr($training_title) : ''; ?>">
+                                    <label for="enrollment-training-title">
+                                        Judul Pelatihan
+                                    </label>
+
+                                    <input
+                                        id="enrollment-training-title"
+                                        type="text"
+                                        value="<?php echo esc_attr(
+                                                    $training_title
+                                                ); ?>"
+                                        readonly>
                                 </div>
-                            <?php endforeach; ?>
-                            <div class="training-detail__field"><label for="preview-message">Pesan</label><textarea id="preview-message" rows="3"></textarea></div>
-                            <button type="button" class="fc-button">Daftar Pelatihan Sekarang</button>
-                        </fieldset>
-                    </form>
+
+                                <div class="training-detail__field">
+                                    <label for="enrollment-message">
+                                        Pesan *
+                                    </label>
+
+                                    <textarea
+                                        id="enrollment-message"
+                                        name="message"
+                                        rows="3"
+                                        maxlength="2000"
+                                        required><?php echo esc_textarea(
+                                                        $enrollment_old['message'] ?? ''
+                                                    ); ?></textarea>
+                                </div>
+
+                                <button type="submit" class="fc-button">
+                                    Kirim Pendaftaran
+                                </button>
+                            </fieldset>
+                        </form>
+
+                    <?php endif; ?>
                 </aside>
             </div>
         </article>
