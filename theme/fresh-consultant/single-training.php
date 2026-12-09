@@ -33,6 +33,7 @@ if ($enrollment_available) {
 }
 
 $enrollment_old = $enrollment_feedback['old'] ?? [];
+$enrollment_submission_token = !empty($enrollment_old['fc_submission_token']) ? $enrollment_old['fc_submission_token'] : wp_generate_uuid4();
 
 get_header();
 ?>
@@ -336,6 +337,7 @@ get_header();
 
                         <form
                             method="post"
+                            data-registration-submit-once
                             action="<?php echo esc_url(
                                         admin_url('admin-post.php')
                                     ); ?>">
@@ -343,6 +345,8 @@ get_header();
                                 type="hidden"
                                 name="action"
                                 value="fc_submit_enrollment">
+
+                            <input type="hidden" name="fc_submission_token" value="<?php echo esc_attr($enrollment_submission_token); ?>">
 
                             <input
                                 type="hidden"

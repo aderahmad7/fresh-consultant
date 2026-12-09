@@ -26,6 +26,7 @@ if ($request_available) {
 }
 
 $request_old = $request_feedback['old'] ?? [];
+$request_submission_token = !empty($request_old['fc_submission_token']) ? $request_old['fc_submission_token'] : wp_generate_uuid4();
 $worker_image = '/assets/images/Industrial Worker Using Tablet.webp';
 $has_worker_image = is_file(get_theme_file_path($worker_image));
 
@@ -79,8 +80,9 @@ get_header();
                         </ol>
                         <p class="registration-page__step-summary" aria-live="polite" data-registration-step-summary hidden>Langkah 1 dari 3 <span>Kebutuhan Pelatihan</span></p>
 
-                        <form id="registration-form" class="registration-page__form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" data-registration-form>
+                        <form id="registration-form" class="registration-page__form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" data-registration-form data-registration-submit-once>
                             <input type="hidden" name="action" value="fc_submit_training_request">
+                            <input type="hidden" name="fc_submission_token" value="<?php echo esc_attr($request_submission_token); ?>">
                             <?php wp_nonce_field('fc_submit_training_request', '_fc_nonce', false); ?>
 
                             <fieldset class="registration-page__panel" data-registration-panel>

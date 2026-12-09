@@ -1,6 +1,6 @@
 # Requirements
 
-Status: Fitur Phase 7 dan penyempurnaan visual Phase 8 telah diimplementasikan serta diuji developer. Developer melaporkan 200/200 butir checklist Phase 7 dan 155/155 butir kumulatif Phase 8, keduanya termasuk pemeriksaan berulang; angka tersebut bukan kasus uji unik atau kelulusan seluruh acceptance criteria. Phase 8 belum di-commit. Phase 9–10 tetap pending.
+Status update (Phase 9 Step 9.7): The developer confirmed fresh-installation QA and 134/134 cumulative Phase 9 checklist items with overlap, after Phase 7 and Phase 8 testing. This is neither 134 unique cases nor completion of every master acceptance criterion. Phase 9 changes remain uncommitted; Phase 10 documentation and submission remain pending. See `QA-REPORT.md` for the tested environment and limits. The functional requirements below are unchanged.
 
 ## Project overview
 
@@ -62,6 +62,8 @@ Out of scope: payment, accounts/member portal, LMS/course delivery, automated ce
 9. The developer configured LocalWP, the WordPress Page with slug `registration` and title “Pengajuan Pelatihan”, and the primary navigation item. Field rules, metadata formats, taxonomy policy, and temporary asset choices remain the reviewed scope; future functionality still requires implementation and testing.
 
 ## Keputusan desain dan pekerjaan tersisa setelah Phase 8
+
+**Later status update:** Developer QA in Phase 9 covered the fresh installation, demo import including BUG-001, data management, scoped hardening, and final integration. The historical Phase 8 plan below is retained as the plan at that time; its Phase 9 work list is superseded by the actual results and remaining limits in `QA-REPORT.md`. Phase 10 still requires final installation/submission documentation, asset-provenance decisions, and developer-controlled Git work.
 
 - **Keputusan Phase 8:** Beranda memakai redirect sementara ke training archive dengan fallback aman; post bawaan “Hello world” tidak menjadi tampilan utama. Developer memilih navbar putih konsisten pada seluruh halaman, meskipun referensi katalog menunjukkan variasi lain. Beranda dan Pelatihan menggunakan anchor katalog; auto-hide sticky header, aset lokal, perapian detail, dan UI pengajuan tidak mengubah alur bisnis. `training_certificate` tetap metadata opsional setelah koreksi manual developer dengan panduan ChatGPT; taxonomy klasifikasi dan banner kondisional tetap ada. Developer mengonfirmasi responsivitas katalog/detail/pengajuan pada 1440, 1024, 768, 393, dan 375 CSS px. Detail pengujian ada pada `AI-USAGE.md`.
 - **Phase 9:** QA fungsional dan keamanan yang lebih luas, regresi dan bug fixing: instalasi WordPress baru, pemasangan theme/plugin dari repository, demo importer pada database baru termasuk impor berurutan/bersamaan, aktivasi/deaktivasi plugin, database katalog kosong, kompatibilitas permalink, request editor yang dimanipulasi, validasi sertifikasi di luar REST API, edge case data, serta guest nonce, spam, replay, duplikasi submission, dan cache. Hak redistribusi aset harus diselesaikan sebelum publikasi.

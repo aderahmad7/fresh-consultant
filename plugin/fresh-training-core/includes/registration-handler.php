@@ -103,6 +103,8 @@ function fc_registration_old_input(
         $fields['participant_count'] = 5;
     }
 
+    $fields['fc_submission_token'] = 36;
+
     $old = [];
 
     foreach ($fields as $key => $limit) {
@@ -123,6 +125,44 @@ function fc_registration_old_input(
     }
 
     return $old;
+}
+
+function fc_create_registration_once(array $input, string $type, string $token)
+{
+    global $wpdb;
+
+    $token_hash = hash_hmac('sha256', $type . ':' . $token, wp_salt('auth'));
+    $lock_name = 'fc_registration_' . substr(hash('sha256', $wpdb->dbname . ':' . $wpdb->prefix . ':' . $token_hash), 0, 44);
+    $locked = $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock_name));
+    if ((string) $locked !== '1') {
+        return new WP_Error('registration_busy', 'Pengiriman sedang diproses. Coba lagi beberapa saat.');
+    }
+
+    try {
+        $existing = get_posts([
+            'post_type' => 'fc_registration',
+            'post_status' => ['private', 'trash'],
+            'posts_per_page' => 1,
+            'fields' => 'ids',
+            'suppress_filters' => true,
+            'meta_query' => [[
+                'key' => '_fc_submission_token',
+                'value' => $token_hash,
+                'compare' => '=',
+            ]],
+        ]);
+        if ($existing) {
+            return (int) $existing[0];
+        }
+
+        return fc_create_registration($input, $type, $token_hash);
+    } finally {
+        $owner = $wpdb->get_var($wpdb->prepare('SELECT IS_USED_LOCK(%s)', $lock_name));
+        $connection = $wpdb->get_var('SELECT CONNECTION_ID()');
+        if ($owner !== null && $connection !== null && (string) $owner === (string) $connection) {
+            $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock_name));
+        }
+    }
 }
 
 /**
@@ -287,6 +327,11 @@ function fc_handle_registration_submission(
         );
     }
 
+    $submission_token = fc_registration_request_string($_POST, 'fc_submission_token');
+    if (!preg_match('/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/D', $submission_token)) {
+        wp_die('Token pengiriman tidak valid. Muat ulang formulir.', 'Forbidden', ['response' => 403]);
+    }
+
     // Pastikan tujuan redirect tersedia.
     $destination = fc_registration_destination(
         $type,
@@ -302,7 +347,7 @@ function fc_handle_registration_submission(
     }
 
     // Validasi dan penyimpanan melalui service.
-    $result = fc_create_registration($_POST, $type);
+    $result = fc_create_registration_once($_POST, $type, $submission_token);
 
     $training_id = $type === 'enrollment'
         ? (int) fc_registration_request_string(

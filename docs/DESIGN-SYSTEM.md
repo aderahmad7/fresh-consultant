@@ -2,6 +2,8 @@
 
 ## Status final Phase 8
 
+**Phase 9 QA update:** The developer later confirmed fresh empty-catalog and plain-permalink behavior, dependency fallback/navigation, both form submission paths, and responsive regression at 1440px and 375px on the separate QA site. See `QA-REPORT.md` for environment and limits. The Phase 8 visual history below remains intact; Codex did not independently perform browser testing.
+
 Developer mengonfirmasi Step 8.6 lulus 30/30 dan Step 8.7 lulus 27/27. Matriks responsif Step 8.7 mencakup katalog, detail, dan pengajuan pada 1440, 1024, 768, 393, serta 375 CSS px; seluruh 15 kombinasi lulus. Navigasi keyboard, fokus terlihat, menu mobile/Escape, reduced motion, zoom 200%, fungsi utama tanpa JavaScript, dan cross-browser smoke test juga dikonfirmasi lulus tanpa rincian nama/versi browser. Ini adalah hasil developer, bukan browser test independen Codex. Catatan pending di bawah merekam status pada saat masing-masing step dikerjakan.
 
 Keputusan developer mempertahankan navbar putih pada seluruh halaman meskipun Design1.1 memakai tampilan header yang berbeda. Header sticky memakai ambang gerak 6px, `transform` 250ms, dan idle delay 300ms. Beranda dan Pelatihan memakai anchor lokal ketika pengunjung sudah berada di katalog; dari halaman lain tautan menuju root atau archive dengan anchor. State GET katalog untuk search, filter, sort, dan pagination tetap dikelola oleh form serta URL pagination, bukan oleh animasi navbar. Breakpoint utama: menu mobile pada 800px, panel detail/pengajuan bertumpuk pada 900px, field pengajuan satu kolom pada 600px, dan grid kartu katalog berkurang dari tiga ke dua lalu satu kolom pada 1000px/640px. Section/detail/feedback memakai offset scroll untuk header sticky dan Admin Bar.
@@ -96,7 +98,7 @@ The base styles are limited to box sizing, body margin and flex layout, responsi
 - Each section shows up to 12 published trainings per page and has its own pagination control. The interface includes previous/next links, a bounded five-number window, a current-page indication, visible-result information, and 44px minimum link targets that wrap on narrow screens. Pagination preserves filters and the other section's page. Filter submission resets both page counters to 1.
 - Page-1 empty results show a relevant no-results or conflicting-certification message. An out-of-range page has a first-page recovery link that preserves active criteria; its summary avoids claiming an unreliable total. Focus outlines cover active controls, reset, pagination, and recovery links. Detail links use WordPress permalinks and open the single training template. The catalog hero also links to the published training-request Page when available.
 
-The developer reported Step 6.5 frontend checks passed 21/21 after manually correcting the out-of-range summary, and Step 6.6 functional/integration checks passed 26/26. The checks included no-JavaScript interaction and no observed header/footer/mobile-navigation regression. Fresh empty-database and plain-permalink behavior still need Phase 9 testing; no independent Codex browser test is claimed.
+The developer reported Step 6.5 frontend checks passed 21/21 after manually correcting the out-of-range summary, and Step 6.6 functional/integration checks passed 26/26. The checks included no-JavaScript interaction and no observed header/footer/mobile-navigation regression. Fresh empty-catalog and plain-permalink behavior were later tested in Phase 9; no independent Codex browser test is claimed.
 
 ## Training detail components (Step 5.5)
 

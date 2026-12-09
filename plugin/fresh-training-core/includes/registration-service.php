@@ -17,13 +17,18 @@ defined('ABSPATH') || exit;
  */
 function fc_create_registration(
     array $input,
-    string $type
+    string $type,
+    string $token_hash = ''
 ) {
     // Validasi data sebelum melakukan penyimpanan.
     $data = fc_validate_registration($input, $type);
 
     if (is_wp_error($data)) {
         return $data;
+    }
+
+    if ($token_hash !== '') {
+        $data['_fc_submission_token'] = $token_hash;
     }
 
     // Gunakan judul generik tanpa informasi pribadi.

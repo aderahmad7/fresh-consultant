@@ -208,6 +208,25 @@ function fc_save_training_meta($post_id)
             $values['training_start_date'],
             $values['training_end_date']
         );
+        fc_training_admin_notice($post_id, 'Tanggal tidak valid atau tanggal selesai mendahului tanggal mulai. Nilai tanggal sebelumnya dipertahankan.');
+    }
+
+    if (isset($values['training_schedules']) && $values['training_schedules'] !== '') {
+        $schedule_valid = true;
+        foreach (preg_split('/\r\n|\r|\n/', $values['training_schedules']) as $line) {
+            if (trim($line) === '') {
+                continue;
+            }
+            $cells = array_map('trim', explode('|', $line));
+            if (count($cells) !== 3 || in_array('', $cells, true)) {
+                $schedule_valid = false;
+                break;
+            }
+        }
+        if (!$schedule_valid) {
+            unset($values['training_schedules']);
+            fc_training_admin_notice($post_id, 'Jadwal tidak disimpan. Gunakan satu baris per jadwal dengan format: Tanggal | Tempat | Lokasi. Nilai sebelumnya dipertahankan.');
+        }
     }
 
     // 6. Save validated metadata.

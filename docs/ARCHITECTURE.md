@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 7 sistem pendaftaran dan Phase 8 penyempurnaan visual telah diimplementasikan. Developer mengonfirmasi 200/200 butir checklist Phase 7 dan 155/155 butir kumulatif Phase 8, masing-masing termasuk pemeriksaan berulang; angka tersebut bukan jumlah kasus uji unik atau bukti keamanan produksi secara menyeluruh. Phase 8 belum di-commit; milestone commit terbaru yang dikonfirmasi adalah `a4eba94`. Phase 9–10 dan acceptance criteria yang belum tercakup tetap pending.
+Status update (Phase 9 Step 9.7): The developer confirmed the Phase 9 fresh-installation, hardening, and regression checks summarized in `QA-REPORT.md`: 134/134 cumulative checklist items with overlap, not unique cases or proof of production security. Phase 9 remains uncommitted; Phase 10 and uncovered master acceptance criteria remain pending. Earlier phase descriptions below are retained as historical implementation context.
 
 ## Confirmed planning decisions
 
@@ -96,7 +96,7 @@ Reviewed limits: names/company/title 200 characters, email 254, phone 40 with 7�
 
 Supported GET keys are `q`, `category`, `method`, `certification`, `location`, `sort`, `certified_page`, and `noncertified_page`. Taxonomy values are term slugs. Sort values are `newest` (publication date descending, then ID descending), `title_asc` (title ascending, then ID descending), and `start_date_asc` (nonempty `training_start_date` ascending, missing/empty dates last, then ID descending). Only the `sertifikasi` and `nonsertifikasi` sections are queried. A conflicting certification filter yields no results in the opposite section.
 
-The GET form submits to the dynamic training archive URL without old page counters, so changed criteria restart both sections at page 1. A plain-permalink action retains the `post_type=training` routing parameter through a hidden field. The reset link uses the archive URL without catalog parameters. Pagination links use the plugin URL helper and preserve the other section's page. The theme presents visible counts, result ranges when posts are shown, and a bounded page-number window. For an out-of-range page, it does not infer an empty dataset or claim an unreliable total; a first-page recovery link preserves current criteria and the other page counter. A genuine page-1 empty result receives a no-results or certification-conflict message. Developer testing confirmed normal catalog flows; fresh empty-database and plain-permalink checks remain Phase 9 work.
+The GET form submits to the dynamic training archive URL without old page counters, so changed criteria restart both sections at page 1. A plain-permalink action retains the `post_type=training` routing parameter through a hidden field. The reset link uses the archive URL without catalog parameters. Pagination links use the plugin URL helper and preserve the other section's page. The theme presents visible counts, result ranges when posts are shown, and a bounded page-number window. For an out-of-range page, it does not infer an empty dataset or claim an unreliable total; a first-page recovery link preserves current criteria and the other page counter. A genuine page-1 empty result receives a no-results or certification-conflict message. The developer later confirmed fresh empty-catalog and plain-permalink behavior in Phase 9; see `QA-REPORT.md`.
 
 ## Form submission flow
 
@@ -104,10 +104,10 @@ The GET form submits to the dynamic training archive URL without old page counte
 flowchart TD
     A[Quick form or full form steps] --> B[POST to WordPress admin-post.php]
     B --> C[Plugin handler: logged-in and guest actions]
-    C --> D[Verify nonce, source and field schema]
+    C --> D[Verify nonce, submission token, source and field schema]
     D --> E{Valid input?}
     E -->|No| F[Show safe field errors and retain entered values]
-    E -->|Yes| G[Insert private registration and metadata]
+    E -->|Yes| G[Lock token, find prior record or insert private registration and metadata]
     G --> H{Saved successfully?}
     H -->|No| F
     H -->|Yes| I[Safe redirect to success notification]
@@ -115,7 +115,7 @@ flowchart TD
 
 Form enrollment aktif berada pada sidebar `single-training.php`; `training_id` dikirim sebagai hidden field dan diverifikasi ulang oleh server. Form training request aktif pada Page `registration`: tahap 1 judul bebas/jumlah peserta/perusahaan, tahap 2 kontak/pesan, dan tahap 3 ringkasan dengan `textContent`. JavaScript mengelola validasi per tahap, fokus, progress, dan transisi singkat. Tanpa JavaScript, seluruh input tahap 1–2 dan tombol kirim tetap tersedia. Kedua form memakai satu POST ke `admin-post.php`; tidak ada data pribadi pada URL atau browser storage.
 
-`registration-handler.php` mendaftarkan aksi `admin_post_*` dan `admin_post_nopriv_*` untuk `fc_submit_enrollment` serta `fc_submit_training_request`. Handler menolak selain POST (405), memverifikasi `action` dan nonce sesuai form, menentukan tujuan redirect dari pelatihan atau Page yang valid, lalu memanggil `fc_create_registration()`. Service tersebut menyimpan CPT `fc_registration` berstatus `private` lewat WordPress API, dengan metadata hasil validasi saja. Jika penulisan metadata gagal, service mencoba menghapus record yang belum lengkap; ini compensating cleanup, bukan transaksi database atomik.
+`registration-handler.php` mendaftarkan aksi `admin_post_*` dan `admin_post_nopriv_*` untuk `fc_submit_enrollment` serta `fc_submit_training_request`. Handler menolak selain POST (405), memverifikasi `action`, nonce, dan UUID token pengiriman yang terpisah dari nonce. Token di-hash dengan HMAC; named lock MySQL per token menserialkan lookup record privat yang sudah berhasil tersimpan dan pembuatan baru. Token hash disimpan sebagai metadata privat `_fc_submission_token` pada record, sehingga replay token yang sama mengembalikan record itu; token baru mewakili pengajuan baru. Form mempertahankan token untuk retry setelah validation/storage failure, dan JavaScript menahan submit ganda setelah validasi serta memulihkan tombol pada browser history. Handler memakai `fc_create_registration_once()` untuk memanggil service bila belum ada record. Service menyimpan CPT `fc_registration` berstatus `private` lewat WordPress API dengan metadata hasil validasi. Jika penulisan metadata gagal, service mencoba menghapus record yang belum lengkap; ini compensating cleanup, bukan transaksi database atomik. Hash bertahan selama record privat ada dan hilang saat record dihapus permanen; tidak ada token sementara terpisah untuk dibersihkan.
 
 Hasil sukses atau error disimpan sebagai flash transient berumur lima menit, diakses melalui cookie token acak `HttpOnly` dan `SameSite=Lax`, lalu diambil dan dihapus oleh template sebelum output HTML. Flash mencakup status, pesan, daftar error, serta input lama yang disanitasi saat validasi gagal. Redirect aman memakai status 303 (Post/Redirect/Get) dan anchor form; `fc_feedback` pada URL sendiri tidak menentukan sukses. Kedua form memiliki notifikasi yang dapat ditutup dengan JavaScript tanpa mengubah input. Jika penyimpanan flash gagal, handler menampilkan hasil secara langsung tanpa meminta pengiriman ulang ketika data telah tersimpan.
 
@@ -177,6 +177,8 @@ The developer created the LocalWP site and connected theme and plugin directorie
 
 ## Security and trade-offs
 
+Phase 9 source update: `admin.php` retains REST certification validation and adds post-save, relationship, and term-change checks for published/scheduled trainings on handled WordPress paths. A draft may lack certification; an invalid published classification is restored to the prior single valid term where possible or returned to draft with Admin feedback. This is not a database constraint. `meta-boxes.php` now validates each nonblank schedule line as three nonempty pipe-separated values and reports malformed schedule or calendar/range dates without overwriting the previous valid metadata. `functions.php` displays an authorized Admin dependency notice, while `header.php` omits known broken catalog links when the training CPT is unavailable. The demo importer still creates drafts, assigns terms/metadata, then publishes. BUG-001 allows empty optional `training_certificate` without writing that metadata, while `training_certification` taxonomy remains the classification source. The developer tested these paths as described in `QA-REPORT.md`.
+
 - Validate and sanitize independently of browser checks; escape HTML, attributes and URLs in their output contexts. Use Core data APIs and check errors.
 - Nonces verify requests, not authorization or spam prevention. Admin saves also require capability checks, autosave/revision guards, and valid post types.
 - Do not expose registrations through REST, search, feeds, archives, sitemaps, or public query helpers; verify unauthorized access directly. Return no PII in URLs or logs; never store credentials/real applicant data in Git.
@@ -186,8 +188,8 @@ The developer created the LocalWP site and connected theme and plugin directorie
 
 ### Batasan dan pengujian lanjutan
 
-- Nonce WordPress untuk guest tidak terikat secara individual ke setiap sesi. Rate limiting dan anti-spam belum diimplementasikan. Idempotency atau perlindungan duplikasi dari pengiriman bersamaan juga belum tersedia.
+- Nonce WordPress untuk guest tidak terikat secara individual ke setiap sesi. Rate limiting dan anti-spam belum diimplementasikan. Token dan database named lock kini melindungi pengiriman ulang pada jalur yang diuji, tetapi tidak membentuk constraint unik di database. Reconnect database saat lock aktif belum diuji; storage/cleanup failure setelah perubahan ini belum diuji ulang secara menyeluruh.
 - Penghapusan record setelah kegagalan metadata adalah compensating cleanup, bukan transaksi atomik. Kedaluwarsa transient tidak menjamin penghapusan fisik segera, dan konsumsi flash secara bersamaan belum diuji menyeluruh.
 - Deployment produksi memerlukan HTTPS serta pengecualian cache untuk halaman/form dan respons yang menampilkan nonce atau flash. Tidak ada klaim kesiapan produksi sebelum konfigurasi tersebut diverifikasi.
 - Detail Admin yang read-only bukan immutability database. Request update editor yang dimanipulasi secara langsung masih perlu pengujian keamanan tambahan.
-- Phase 9 tetap mencakup instalasi WordPress baru, pemasangan theme/plugin dari repository, demo import pada database baru (berurutan dan bersamaan), aktivasi/deaktivasi plugin, kompatibilitas permalink, katalog dengan database kosong, edge case pengelolaan data Phase 4, validasi sertifikasi di luar REST API, dan QA keamanan pendaftaran yang lebih luas. Tinjau guest nonce, spam, replay, pengiriman duplikat, dan cache. Hak redistribusi aset harus dipastikan sebelum publikasi. Hasil uji Phase 7–8 tidak menggantikan pemeriksaan ini.
+- Phase 9 QA yang dikonfirmasi developer mencakup instalasi WordPress baru, import dan replay berurutan, lock contention/recovery, aktivasi/deaktivasi plugin, permalink, katalog kosong, data edge cases, sejumlah jalur sertifikasi non-REST, replay/concurrent submission token yang sama, serta security smoke checks. Detail dan batasnya ada di `QA-REPORT.md`. Dua importer penuh yang berjalan bersamaan, reconnect database di tengah lock, manipulated Admin requests secara menyeluruh, dan konfigurasi cache produksi belum diuji. Hak redistribusi aset harus didokumentasikan sebelum publikasi.

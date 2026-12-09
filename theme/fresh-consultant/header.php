@@ -72,8 +72,16 @@ defined('ABSPATH') || exit;
                             return $items;
                         }
 
-                        foreach ($items as $item) {
+                        foreach ($items as $index => $item) {
                             $label = trim(wp_strip_all_tags($item->title));
+                            if (!$training_archive_url && (
+                                ($item->type === 'post_type_archive' && $item->object === 'training')
+                                || ($item->type === 'post_type' && $item->object === 'training')
+                                || $label === 'Pelatihan'
+                            )) {
+                                unset($items[$index]);
+                                continue;
+                            }
                             $item_url = untrailingslashit(explode('#', (string) $item->url, 2)[0]);
                             $is_home = $label === 'Beranda' && $item_url === untrailingslashit($home_link);
                             $is_training = $training_archive_url && (
@@ -98,7 +106,7 @@ defined('ABSPATH') || exit;
                             }
                         }
 
-                        return $items;
+                        return array_values($items);
                     };
                     add_filter('wp_nav_menu_objects', $adjust_primary_menu, 10, 2);
                     wp_nav_menu([

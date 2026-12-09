@@ -1,6 +1,28 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("submit", (event) => {
+    const submissionForm = event.target.closest("[data-registration-submit-once]");
+    if (!submissionForm || event.defaultPrevented) return;
+    if (submissionForm.dataset.submitting === "1") {
+      event.preventDefault();
+      return;
+    }
+    submissionForm.dataset.submitting = "1";
+    submissionForm.querySelectorAll('button[type="submit"]').forEach((button) => {
+      button.disabled = true;
+    });
+  });
+
+  window.addEventListener("pageshow", () => {
+    document.querySelectorAll("[data-registration-submit-once]").forEach((submissionForm) => {
+      delete submissionForm.dataset.submitting;
+      submissionForm.querySelectorAll('button[type="submit"]').forEach((button) => {
+        button.disabled = false;
+      });
+    });
+  });
+
   document.querySelectorAll("[data-registration-dismiss]").forEach((button) => {
     button.hidden = false;
   });

@@ -66,7 +66,8 @@ function fc_validate_demo_dataset($trainings)
         }
         $counts[$status]++;
         foreach ($training['meta'] as $key => $value) {
-            if (!is_string($value) || trim($value) === '') {
+            $empty_certificate = $key === 'training_certificate' && $value === '';
+            if (!is_string($value) || (trim($value) === '' && !$empty_certificate)) {
                 return new WP_Error('fc_demo_dataset', $demo_id . ': metadata ' . $key . ' kosong.');
             }
         }
@@ -208,6 +209,10 @@ function fc_import_demo_trainings()
             }
             if ($failure === '') {
                 foreach ($training['meta'] as $key => $value) {
+                    // An empty certificate is optional and has no postmeta row, as in the admin meta box.
+                    if ($key === 'training_certificate' && $value === '') {
+                        continue;
+                    }
                     if (!update_post_meta($post_id, $key, wp_slash($value))) {
                         $failure = 'Gagal menyimpan metadata ' . $key . '.';
                         break;
