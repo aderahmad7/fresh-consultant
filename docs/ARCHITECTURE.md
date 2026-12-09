@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Phase 5 frontend and page implementation completed through Step 5.8, with developer-reported manual verification (19/19 after the business-flow correction). The training CPT, taxonomies, metadata, demo importer, and catalog/detail/request presentation exist. Search/filter/pagination and registration processing remain planned. This status does not mark the master acceptance criteria complete.
+Status: Phase 6 catalog search, combined filtering, sorting, and independent pagination are implemented and developer-tested through Step 6.6. The developer reported 94/94 checklist items passed across Steps 6.1â€“6.6, with overlapping checks. This is not a claim of 94 unique tests or complete application acceptance. Enrollment and training-request processing remain planned for Phase 7.
 
 ## Confirmed planning decisions
 
@@ -78,7 +78,20 @@ Reviewed limits: names/company/title 200 characters, email 254, phone 40 with 7â
 - Catalog -> apply GET search/filter/sort -> open a card -> detail -> anchor to the sidebar enrollment form for that published training.
 - Catalog or primary navigation -> published WordPress Page with slug `registration` -> free-text training request -> contact details -> confirmation -> submit -> result notification. The Page has no `training_id` dependency.
 - Admin -> create terms and training -> enter metadata/photo -> publish -> inspect public output; separately review private requests and enrollments. Admin may manually create a training after approving a request; no automatic creation or publication occurs.
-- Plugin query helper builds two WP_Query instances with 12 posts each and separate positive integer parameters, e.g. certified_page and noncertified_page. Shared search/taxonomy/sort state is allowlisted; intersect certification filter with section status rather than overwrite it. Use deterministic ID tie-breaking; proposed missing-date items appear last in date sorting. Reset both counters on changed criteria; preserve the other section counter on pagination; invalid/out-of-range pages receive a clear empty/reset state.
+- The implemented plugin helpers validate catalog state and build query arguments; the theme runs one `WP_Query` per certification section, with 12 published trainings per page. Search, taxonomy filters, and sorting share a validated state. The two page counters remain independent. The technical contract is below.
+
+### Implemented catalog query contract (Phase 6)
+
+| Function | Responsibility |
+| --- | --- |
+| `fc_get_catalog_state(array $input): array` | Sanitize search text, validate existing taxonomy-term slugs, allowlist sorting, and normalize both positive page numbers |
+| `fc_get_catalog_query_args(array $state, string $section): array` | Build published-training query arguments for `sertifikasi` or `nonsertifikasi`, 12 posts per page, combined AND filters, certification conflict handling, and selected sort |
+| `fc_catalog_start_date_orderby(string $orderby, WP_Query $query): string` | Apply start-date ordering only to marked training queries; missing/empty dates sort last and IDs break ties descending |
+| `fc_get_catalog_page_url(array $state, string $section, int $page): string` | Build a section page URL while retaining validated search, filters, sorting, and the other section's page |
+
+Supported GET keys are `q`, `category`, `method`, `certification`, `location`, `sort`, `certified_page`, and `noncertified_page`. Taxonomy values are term slugs. Sort values are `newest` (publication date descending, then ID descending), `title_asc` (title ascending, then ID descending), and `start_date_asc` (nonempty `training_start_date` ascending, missing/empty dates last, then ID descending). Only the `sertifikasi` and `nonsertifikasi` sections are queried. A conflicting certification filter yields no results in the opposite section.
+
+The GET form submits to the dynamic training archive URL without old page counters, so changed criteria restart both sections at page 1. A plain-permalink action retains the `post_type=training` routing parameter through a hidden field. The reset link uses the archive URL without catalog parameters. Pagination links use the plugin URL helper and preserve the other section's page. The theme presents visible counts, result ranges when posts are shown, and a bounded page-number window. For an out-of-range page, it does not infer an empty dataset or claim an unreliable total; a first-page recovery link preserves current criteria and the other page counter. A genuine page-1 empty result receives a no-results or certification-conflict message. Developer testing confirmed normal catalog flows; fresh empty-database and plain-permalink checks remain Phase 9 work.
 
 ## Form submission flow
 
@@ -135,10 +148,11 @@ fresh-consultant/
     includes/admin.php
     includes/demo-seeder.php
     includes/demo-admin.php
+    includes/catalog-query.php
     demo-data/trainings.php
 ```
 
-The listed files exist in the current workspace. The WordPress Page and assigned navigation menu are database configuration performed by the developer, not repository files. `fc_registration` registration, private storage, submission handlers, and dedicated query helpers for Phase 6 are planned; they are not represented by current plugin files. The existing demo-data files serve import and review, not public registration.
+The listed files exist in the current workspace. The WordPress Page and assigned navigation menu are database configuration performed by the developer, not repository files. `catalog-query.php` and its inclusion from `fresh-training-core.php` are implemented. `fc_registration` registration, private storage, and submission handlers remain planned for Phase 7; they are not represented by current plugin files. The existing demo-data files serve import and review, not public registration.
 
 ## Local development strategy
 

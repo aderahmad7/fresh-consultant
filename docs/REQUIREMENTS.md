@@ -1,6 +1,6 @@
 # Requirements
 
-Status: Phase 5 frontend and page implementation is complete through Step 5.8. The developer confirmed 19/19 manual checks after approving the enrollment/training-request correction. Submission and later-phase functionality remain pending; this is not a blanket pass of the master acceptance criteria.
+Status: Phase 6 catalog search, combined filtering, sorting, reset, empty-result handling, and independent pagination are implemented and developer-tested through Step 6.6. The developer reported 94/94 checklist items passed across Steps 6.1–6.6; some checks overlap. Registration processing and later phases remain pending, and the master acceptance criteria are only partially verified.
 
 ## Project overview
 
@@ -52,17 +52,16 @@ Out of scope: payment, accounts/member portal, LMS/course delivery, automated ce
 1. Actual references are Design1.1.png, Design1.2.png, Design1.3.png; keep these filenames unchanged. References remain local and must not be published without permission.
 2. The developer confirms no additional assets beyond the three PNGs. Use a text-based logo, neutral image placeholders, inline SVG dummy icons, CSS gradients/decorative shapes, and system fonts. Do not search for or download external assets at this stage. Consider replacing main visuals during UI refinement only if time permits and usage permission is clear. Do not create certification logos or unverified certification claims. Mobile designs, structured content, and exact typography specifications remain unavailable.
 3. Reviewed taxonomy classification: exactly one certification status per training, using certified/non-certified terms. Certificate display text is separate metadata. Review vocabulary before data entry.
-4. Proposed sorting: newest publication by default, title A–Z, and start date ascending. Include past courses by default because screenshots contain sample dates; no automatic expiry requirement is supplied. Review missing-date placement.
+4. Implemented sorting: newest publication by default, title A–Z, and start date ascending with missing dates last. Include past courses by default because screenshots contain sample dates; no automatic expiry requirement is supplied.
 5. Reviewed filters apply to both sections with AND between taxonomies; certification may leave the opposite section empty. A search/filter/sort change resets both page counters. Pagination changes only its own counter and preserves the other state.
 6. Reviewed related items: up to three published trainings sharing a category, excluding the current item; no unrelated fallback unless approved.
 7. Step navigation retains values within the current page. Reload/browser-close recovery is not required; avoid persistent browser storage of contact data.
 8. Time budget is tight for the requested scope. Use simple native meta boxes and focused manual acceptance tests; do not silently drop features.
 9. The developer configured LocalWP, the WordPress Page with slug `registration` and title “Pengajuan Pelatihan”, and the primary navigation item. Field rules, metadata formats, taxonomy policy, and temporary asset choices remain the reviewed scope; future functionality still requires implementation and testing.
 
-## Pending work after Phase 5
+## Pending work after Phase 6
 
-- **Phase 6:** Working search, combined taxonomy filtering, sorting, reset, empty states, and independent pagination for the two catalog sections.
 - **Phase 7:** Single-step enrollment and three-step training-request interaction; submission handlers, server-side validation, nonces, private `fc_registration` storage, administrator access/review, and success/error notifications. Requests must not automatically create or publish `training` posts.
 - **Phase 8:** Responsive refinement, closer visual consistency with the references, and improvements using only available or authorized assets.
-- **Phase 9:** Comprehensive functional and security QA, regression testing, and bug fixing.
+- **Phase 9:** Comprehensive functional and security QA, regression testing, and bug fixing, including fresh installation, an empty training database, plain-permalink compatibility, and remaining Phase 4 validation edge cases.
 - **Phase 10:** Tested installation documentation, final AI disclosure review, and developer-controlled submission.

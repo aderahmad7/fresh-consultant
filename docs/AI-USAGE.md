@@ -296,6 +296,41 @@ For Step 5.8, the developer confirmed the Page title and `registration` slug, me
 
 The forms remain disabled previews. Phase 6 catalog interactions, Phase 7 submission/validation/private records, Phase 8 visual refinement, Phase 9 comprehensive QA/security testing, and Phase 10 installation documentation/final submission are pending. No Phase 5 commit or push is claimed.
 
+## Entry 20: Phase 6 catalog query foundation and frontend integration
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 6, Steps 6.1–6.5.
+- **Contribution category:** Developer manual implementation with ChatGPT-assisted guidance for Steps 6.1–6.4; Codex-generated scoped frontend implementation for Step 6.5.
+- **Developer contribution:** Implemented the catalog state, combined search and taxonomy filtering, sorting, and independent pagination helpers in `plugin/fresh-training-core/includes/catalog-query.php` with ChatGPT guidance and code examples. The developer reported Step 6.1 passed 10/10, Step 6.2 passed 12/12, Step 6.3 passed 10/10, and Step 6.4 passed 15/15. These are developer-reported checks, not Codex browser or database tests.
+- **ChatGPT contribution:** Supplied learning guidance and implementation examples for the developer-owned backend functions and performed static review of the latest `catalog-query.php`, reporting no issue blocking frontend integration. AI-derived examples are not characterized as wholly independent developer implementation.
+- **Codex contribution:** Read the backend contract and inspected the catalog reference and existing theme; connected `archive-training.php` to validated state and plugin query/page-URL helpers; enabled the GET search/filter/sort controls; added reset, result counts, bounded independent pagination, and empty/out-of-range messages; updated only `assets/css/catalog.css` for these controls. The catalog request CTA and training-card partial were retained. No plugin logic, database records, or Phase 7 form behavior was changed.
+- **Verification and limits:** PHP lint, static parameter/routing/escaping/pagination/CSS review, and `git diff --check` are reported in the Step 6.5 response. Browser behavior, real database result counts, plain-permalink routing, and responsive layout need developer testing after integration. Phase 5 was committed by the developer as `0042e3e`; no Step 6.5 commit or push is claimed.
+
+## Entry 21: Phase 6 final documentation and developer testing
+
+- **Date:** 2026-12-09 (Asia/Makassar).
+- **Development phase:** Phase 6, Step 6.7, documentation only.
+- **Contribution category:** Developer manual backend implementation and testing with ChatGPT-assisted guidance; Codex-generated frontend integration and documentation; developer-applied manual correction.
+- **Developer contribution:** Manually implemented `plugin/fresh-training-core/includes/catalog-query.php` and included it from `fresh-training-core.php` with ChatGPT explanations and code examples. The work covers request sanitization and validation, search and combined taxonomy filtering, sort allowlisting, scoped `posts_orderby` start-date sorting with missing dates last and deterministic ID ties, independent pagination, and pagination URL state retention. The developer performed WP-CLI, PHP lint, browser, and functional integration checks and controls Git operations. AI-derived examples are not represented as wholly independent developer authorship.
+- **ChatGPT contribution:** Provided implementation explanations, examples, testing guidance, and static review of the backend helper. During static review of Step 6.5, ChatGPT identified that the out-of-range summary could show an inaccurate zero total from `found_posts` even when matches existed, and guided the correction.
+- **Codex contribution:** Implemented the Step 6.5 frontend integration in `archive-training.php`, the search/filter/sort/reset controls, validated state persistence, result information, independent pagination UI, empty/out-of-range states, scoped `catalog.css` styling, and the corresponding AI disclosure. In Step 6.7 Codex changed only Phase 6 documentation: `docs/AI-USAGE.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`, `docs/DESIGN-SYSTEM.md`, and supported items in `docs/ACCEPTANCE-CRITERIA.md`.
+- **Manual correction:** The developer changed the out-of-range result summary to state only that no training is displayed on the requested page, without asserting an unknown total. This correction followed ChatGPT's review and was applied by the developer, not Codex. The developer then confirmed PHP lint and all 21 Step 6.5 checks passed.
+
+### Developer-confirmed Phase 6 testing
+
+| Step | Reported result | Scope |
+| --- | --- | --- |
+| 6.1 | 10/10 passed | Query parameter management |
+| 6.2 | 12/12 passed | Search and taxonomy filtering |
+| 6.3 | 10/10 passed | Sorting logic |
+| 6.4 | 15/15 passed | Independent pagination |
+| 6.5 | 21/21 passed | Frontend form integration, after the manual out-of-range correction |
+| 6.6 | 26/26 passed | Functional and integration testing |
+
+The sum is **94/94 checklist items across the six steps**, with overlapping checks; these are not 94 unique test cases. The developer confirmed individual and combined taxonomy filters, search plus sort, reset, three sorting modes without duplicate posts across pages, independent pagination and full result reachability, criteria changes resetting both counters, invalid/array/HTML inputs, out-of-range recovery preserving filters, exclusion of draft/private posts, guest access, catalog use without JavaScript, no observed regressions in cards/detail/accordion/related items/enrollment and request CTAs/header/footer/mobile navigation, removal of temporary test data, PHP lint of three relevant files, `git diff --check`, and no observed PHP or database errors. These are developer-reported outcomes, not independent Codex runtime or browser tests.
+
+Phase 5 was committed by the developer as `0042e3e`. Phase 6 has not been committed or pushed. Phase 7 registration, Phase 8 visual refinement, Phase 9 comprehensive QA (including fresh install, empty catalog, plain permalinks, security, and Phase 4 edge cases), and Phase 10 final installation documentation/submission remain pending. The master acceptance checklist is only partially supported by the reported Phase 6 testing.
+
 ## Future updates
 
 Add dated entries distinguishing AI-generated implementation, AI-assisted guidance, manual implementation, and manual corrections. Record concrete files/tasks and actual test outcomes. Do not mark developer review, fixes, or acceptance complete without confirmation. Git operations remain under developer control.

@@ -1,6 +1,6 @@
 # Fresh Consultant design system
 
-Status: Phase 5 documentation finalized after Step 5.8. Values below are implementation estimates based on visual inspection of the three local PNG references, not supplied brand specifications. The developer confirmed browser checks through Step 5.8, including the corrected enrollment and training-request routes and desktop, tablet, and mobile layouts. Codex did not run those browser checks independently.
+Status: Phase 6 catalog controls and pagination are implemented and developer-tested through Step 6.6. Visual tokens remain estimates based on the three local PNG references, not supplied brand specifications. The developer confirmed Phase 5 and Phase 6 browser checks; Codex did not run those browser checks independently.
 
 ## Visual observations
 
@@ -48,14 +48,16 @@ The catalog has a dark photographic hero, then search/filter controls and white 
 
 The base styles are limited to box sizing, body margin and flex layout, responsive media bounds, and inherited form fonts. They do not restyle Gutenberg block classes or the WordPress Admin Bar. Footer and 404 rules remain in place. Future components should prefer these tokens without adding broad selectors that affect editor output.
 
-## Catalog components (Step 5.4)
+## Catalog components (Steps 5.4 and 6.5)
 
 - The training archive uses a full-width navy gradient hero with a blue heading rule. This substitutes for the unavailable source photograph in Design1.1; it is a locally authored CSS treatment, not a reproduced image.
-- The discovery area mirrors the reference's wide search field and five compact controls. All controls are explicitly disabled with an explanatory note until Phase 6 implements search, combined filters, sorting, and independent pagination. Taxonomy choices come from registered WordPress terms; missing or failed term lookups receive a neutral empty option.
+- The discovery area mirrors the reference's wide search field and five compact controls. The active GET form searches by `q` and combines category, method, certification, and location term-slug filters with one allowlisted sort choice. Selected controls retain validated state after submission; active selects use a blue-tinted treatment. A visible reset link returns to the archive URL without catalog parameters. Taxonomy choices come from registered WordPress terms; missing or failed term lookups leave the generic option available.
 - Two catalog sections use separate white and pale-blue surfaces and a card grid with three columns above `1000px`, two through tablet widths, and one at `640px` or below. These breakpoints are inferred because no mobile reference was supplied.
 - `.training-card` is a reusable horizontal card with a `4:5` image area, method pill over the image, certification classification badge, dynamic title/category/location/date, and a detail link. Its image fallback is local CSS. The card stylesheet is loaded for both the archive and training singles so related cards can reuse it.
-- The reference shows separate pagination controls, which are intentionally omitted until Phase 6 can supply working links and correct independent page state.
-- The catalog queries currently show the 12 newest published posts per section (`date DESC`, then `ID DESC`) and skip total-row counting. Phase 6 must add independent page state and total counts. Detail links use WordPress permalinks and open the implemented single training template. The catalog hero also links to the published training-request Page when available.
+- Each section shows up to 12 published trainings per page and has its own pagination control. The interface includes previous/next links, a bounded five-number window, a current-page indication, visible-result information, and 44px minimum link targets that wrap on narrow screens. Pagination preserves filters and the other section's page. Filter submission resets both page counters to 1.
+- Page-1 empty results show a relevant no-results or conflicting-certification message. An out-of-range page has a first-page recovery link that preserves active criteria; its summary avoids claiming an unreliable total. Focus outlines cover active controls, reset, pagination, and recovery links. Detail links use WordPress permalinks and open the single training template. The catalog hero also links to the published training-request Page when available.
+
+The developer reported Step 6.5 frontend checks passed 21/21 after manually correcting the out-of-range summary, and Step 6.6 functional/integration checks passed 26/26. The checks included no-JavaScript interaction and no observed header/footer/mobile-navigation regression. Fresh empty-database and plain-permalink behavior still need Phase 9 testing; no independent Codex browser test is claimed.
 
 ## Training detail components (Step 5.5)
 

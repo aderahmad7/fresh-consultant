@@ -1,6 +1,6 @@
 # Acceptance Criteria
 
-Phase 1 planning reviewed based on developer confirmation on 2026-12-08 (Asia/Makassar). All boxes remain pending. This is a future manual test plan, not a report of passing application tests. Reviewed behavior follows ARCHITECTURE.md; planning approval does not establish runtime, security, or responsive test results.
+Phase 1 planning was reviewed on 2026-12-08 (Asia/Makassar). Phase 6 developer testing supports only the checked catalog items below; other items remain pending or contain unverified parts. The developer reported 94/94 overlapping checklist items across Steps 6.1–6.6, not 94 unique master acceptance cases. Codex did not independently run browser or database tests.
 
 ## Installation
 
@@ -13,10 +13,10 @@ Phase 1 planning reviewed based on developer confirmation on 2026-12-08 (Asia/Ma
 - [ ] With at least 13 published records per certification status, each section shows exactly 12 on page 1 and remaining records on page 2; drafts/private items never appear.
 - [ ] Each card shows the correct title, photo/fallback, method, category, location, and date and opens its matching detail page.
 - [ ] Search using a known training title returns matching content; an unmatched query shows an explicit empty state.
-- [ ] Test category, method, certification, and location separately, then together: every displayed result satisfies all selected criteria and its section status.
+- [x] Test category, method, certification, and location separately, then together: every displayed result satisfies all selected criteria and its section status. (Developer-reported Step 6.6 checks 1–5.)
 - [ ] Selecting certified status does not leak records into the non-certified section; reset restores both sections.
 - [ ] Each sorting option produces its documented order, including ties and records without dates.
-- [ ] Changing one section page leaves the other page unchanged and preserves search/filter/sort selections; changing criteria resets both page counters.
+- [x] Changing one section page leaves the other page unchanged and preserves search/filter/sort selections; changing criteria resets both page counters. (Developer-reported Steps 6.4 and 6.6 checks 10–11.)
 - [ ] Zero, negative, nonnumeric, and out-of-range page values produce controlled results without warnings or broken links.
 - [ ] Reset clears criteria/page counters; with no published training, both sections show a useful empty state.
 

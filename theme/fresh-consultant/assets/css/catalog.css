@@ -48,12 +48,6 @@
     background: var(--fc-color-surface);
 }
 
-.training-catalog__notice {
-    margin: 0 0 var(--fc-space-4);
-    color: var(--fc-color-muted);
-    font-size: 0.875rem;
-}
-
 .training-catalog__controls {
     display: grid;
     gap: var(--fc-space-6);
@@ -84,11 +78,6 @@
     color: var(--fc-color-muted);
 }
 
-.training-catalog__controls :disabled {
-    cursor: not-allowed;
-    opacity: 0.7;
-}
-
 .training-catalog__filters {
     display: flex;
     flex-wrap: wrap;
@@ -108,6 +97,26 @@
     padding: 9px 34px 9px 16px;
 }
 
+.training-catalog__filter select:focus-visible,
+.training-catalog__search input:focus-visible,
+.training-catalog__reset:focus-visible,
+.training-catalog__pagination a:focus-visible,
+.training-catalog__empty a:focus-visible {
+    outline: 3px solid var(--fc-color-focus);
+    outline-offset: 3px;
+}
+
+.training-catalog__filter select.is-active {
+    border-color: var(--fc-color-blue);
+    background-color: var(--fc-color-blue-soft);
+}
+
+.training-catalog__reset {
+    justify-self: start;
+    color: var(--fc-color-blue-hover);
+    font-weight: 600;
+}
+
 .training-catalog__section {
     padding-block: var(--fc-space-16);
 }
@@ -117,10 +126,16 @@
 }
 
 .training-catalog__section-title {
-    margin: 0 0 var(--fc-space-12);
+    margin: 0 0 var(--fc-space-4);
     color: var(--fc-color-ink);
     font-size: clamp(1.8rem, 3vw, 2.5rem);
     line-height: 1.2;
+}
+
+.training-catalog__results {
+    margin: 0 0 var(--fc-space-8);
+    color: var(--fc-color-muted);
+    font-size: 0.875rem;
 }
 
 .training-catalog__grid {
@@ -136,6 +151,47 @@
     border-radius: var(--fc-radius-card);
     background: var(--fc-color-surface);
     color: var(--fc-color-muted);
+}
+
+.training-catalog__empty p {
+    margin: 0;
+}
+
+.training-catalog__empty a {
+    display: inline-block;
+    margin-top: var(--fc-space-3);
+    color: var(--fc-color-blue-hover);
+    font-weight: 600;
+}
+
+.training-catalog__pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--fc-space-2);
+    margin-top: var(--fc-space-12);
+}
+
+.training-catalog__pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: var(--fc-space-2);
+    border: 1px solid var(--fc-color-border);
+    border-radius: var(--fc-radius-pill);
+    background: var(--fc-color-surface);
+    color: var(--fc-color-blue-hover);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.training-catalog__pagination a:hover,
+.training-catalog__pagination a[aria-current="page"] {
+    border-color: var(--fc-color-blue);
+    background: var(--fc-color-blue);
+    color: #fff;
 }
 
 .training-catalog__visually-hidden {
@@ -319,8 +375,8 @@
         width: 100%;
     }
 
-    .training-catalog__section-title {
-        margin-bottom: var(--fc-space-8);
+    .training-catalog__pagination {
+        margin-top: var(--fc-space-8);
     }
 }
 

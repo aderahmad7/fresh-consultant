@@ -18,6 +18,7 @@ require_once plugin_dir_path(__FILE__) . 'includes/meta-boxes.php';
 require_once plugin_dir_path(__FILE__) . 'includes/admin.php';
 require_once plugin_dir_path(__FILE__) . 'includes/demo-seeder.php';
 require_once plugin_dir_path(__FILE__) . 'includes/demo-admin.php';
+require_once plugin_dir_path(__FILE__) . 'includes/catalog-query.php';
 function fc_training_core_activate()
 {
 
