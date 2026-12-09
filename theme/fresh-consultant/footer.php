@@ -61,7 +61,7 @@ defined('ABSPATH') || exit;
                         <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 4" />
                         <path d="M12 17h.01" />
                     </svg>
-                    <p>Contoh dari desain: (0274) 422-1986<br>fresh_consultant@yahoo.com</p>
+                    <p>(0274) 422-1986<br>fresh_consultant@yahoo.com</p>
                 </div>
             </div>
         </div>
